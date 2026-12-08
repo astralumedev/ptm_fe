@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface PageCtaBannerProps {
-  heading: string;
+  heading: ReactNode;
   text?: string;
   meta?: ReactNode;
   actions: ReactNode;

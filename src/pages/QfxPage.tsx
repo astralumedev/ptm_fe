@@ -56,11 +56,11 @@ export default function QfxPage() {
     return running.length > 0 ? running : movies;
   }, [movies]);
 
-  const pageTitle = !content.title || content.title === 'QFX Cinemas' ? 'Cinema' : content.title;
-  const pageSubtitle =
-    !content.subtitle || content.subtitle.startsWith('4K laser projection')
-      ? 'QFX Cinemas at Pokhara Trade Mall.'
-      : content.subtitle;
+  const pageTitle =
+    !content.title || content.title === 'Cinema' || content.title === 'QFX Cinemas'
+      ? 'Entertain'
+      : content.title;
+  const pageSubtitle = content.subtitle || 'QFX Cinemas at Pokhara Trade Mall.';
   const reserveLabel =
     !content.reserveLabel || content.reserveLabel === 'Reserve Seats' ? 'Book on QFX' : content.reserveLabel;
   const locationText =
@@ -81,7 +81,7 @@ export default function QfxPage() {
       <PageHeader
         title={pageTitle}
         subtitle={pageSubtitle}
-        breadcrumbs={[{ label: 'Cinema', href: '/qfx' }]}
+        breadcrumbs={[{ label: 'Entertain', href: '/entertain' }]}
       />
 
       <main className="flex-1">
@@ -89,9 +89,19 @@ export default function QfxPage() {
         <section className="py-12 md:py-16 bg-[#FAF7F2]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-8 border-b border-[#1A1715]/12">
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
-                {content.nowShowingHeading || 'Now Showing'}
-              </h2>
+              <div className="flex flex-wrap items-center gap-4">
+                <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
+                  {content.nowShowingHeading || 'Now Showing'}
+                </h2>
+                <span className="h-7 w-px bg-[#1A1715]/15 hidden sm:block" aria-hidden="true" />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="/stores/qfx/qfx-light.png"
+                  alt="QFX Cinemas"
+                  className="h-9 sm:h-11 w-auto object-contain"
+                />
+              </div>
 
               <a
                 href={QFX_URL}
@@ -177,7 +187,15 @@ export default function QfxPage() {
         <section className="py-12 md:py-16 bg-[#FAF7F2] border-t border-[#1A1715]/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <PageCtaBanner
-              heading="QFX Cinemas"
+              heading={
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src="/stores/qfx/qfx-dark.png"
+                  alt="QFX Cinemas"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
+              }
               text="Located on the top floor of Pokhara Trade Mall. View full showtimes and book tickets on the official QFX website."
               meta={
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs text-[#FAF7F2]/75">

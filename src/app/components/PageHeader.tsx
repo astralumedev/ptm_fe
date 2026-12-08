@@ -18,7 +18,7 @@ export interface BreadcrumbItem {
 
 export interface PageHeaderProps {
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   badge?: string;
   breadcrumbs?: BreadcrumbItem[];
   tabs?: PageHeaderTab[];

@@ -84,16 +84,13 @@ export default function QFXSection() {
 
   if (content.show === false) return null;
 
-  const sectionHeading =
-    !content.title || content.title === 'QFX Cinemas' || content.title.startsWith('QFX Cinemas')
-      ? 'Now Showing'
-      : content.title;
-  const sectionIntro =
+  const rawIntro =
     !content.intro ||
     content.intro.startsWith('Now showing on the top floor') ||
     content.intro.startsWith('Experience blockbusters')
-      ? 'QFX Cinemas · 4th Floor, Pokhara Trade Mall'
+      ? 'Now showing · 4th Floor, Pokhara Trade Mall'
       : content.intro;
+  const introText = rawIntro.replace(/^QFX Cinemas\s*[·\-–|]*\s*/i, '').trim() || 'Now showing · 4th Floor, Pokhara Trade Mall';
   const externalUrl = content.bookUrl?.startsWith('http') ? content.bookUrl : QFX_URL;
   const externalLabel =
     !content.bookLabel || content.bookLabel === 'All Showtimes' || content.bookLabel === 'Book Tickets'
@@ -108,19 +105,22 @@ export default function QFXSection() {
         {/* Heading Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-10 border-b border-[#1A1715]/12 gap-5">
           <div className="max-w-2xl">
-            <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A1715] tracking-[-0.02em] leading-[1.08]"
-              style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-            >
-              {sectionHeading}
+            <h2>
+              <img
+                loading="lazy"
+                decoding="async"
+                src="/stores/qfx/qfx-light.png"
+                alt="QFX Cinemas"
+                className="h-11 sm:h-14 lg:h-16 w-auto object-contain"
+              />
             </h2>
 
-            {sectionIntro && (
+            {introText && (
               <p
                 className="text-[#5C554E] text-sm md:text-base leading-relaxed mt-3 max-w-xl"
                 style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
               >
-                {sectionIntro}
+                {introText}
               </p>
             )}
           </div>

@@ -795,7 +795,7 @@ export const qfxPageBlock = defineBlock<QfxPageContent>({
     text('privateBookingPhone', 'Private bookings phone', { half: true }),
   ],
   defaults: {
-    title: 'Cinema',
+    title: 'Entertain',
     subtitle: 'QFX Cinemas at Pokhara Trade Mall.',
     badge: '',
     reserveLabel: 'Book on QFX',
