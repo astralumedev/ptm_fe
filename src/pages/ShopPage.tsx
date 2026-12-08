@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { FaClock, FaArrowRight, FaSearch, FaCompass } from 'react-icons/fa';
 import NavigationBar from '../app/components/NavigationBar';
 import PageHeader from '../app/components/PageHeader';
+import PageCtaBanner from '../app/components/PageCtaBanner';
 import Footer from '../app/components/Footer';
 import api from '../services/api';
 import { Store } from '../data/models/Store';
@@ -227,34 +228,26 @@ export default function ShopPage() {
         {/* ========================================================================= */}
         {/* SECTION 3: JUMP TO SEARCH DIRECTORY BANNER */}
         {/* ========================================================================= */}
-        <section className="bg-[#1E1916] text-[#FAF7F2] rounded-md p-8 sm:p-10 md:p-12 border border-[#A6844E]/25 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4">
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-normal text-[#FAF7F2] leading-tight tracking-[-0.015em]"
-              style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-            >
-              {t.bannerHeading}
-            </h2>
-            <p className="text-sm sm:text-base text-[#FAF7F2]/80 leading-relaxed max-w-2xl">
-              {t.bannerText}
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
-            {t.bannerPrimaryLabel && (
-              <CmsLink href={t.bannerPrimaryUrl} className="btn-primary">
-                <FaSearch className="w-3.5 h-3.5" />
-                <span>{t.bannerPrimaryLabel}</span>
-              </CmsLink>
-            )}
-            {t.bannerSecondaryLabel && (
-              <CmsLink href={t.bannerSecondaryUrl} className="btn-dark">
-                <FaCompass className="w-3.5 h-3.5 text-[#D4AF72]" />
-                <span>{t.bannerSecondaryLabel}</span>
-              </CmsLink>
-            )}
-          </div>
-        </section>
+        <PageCtaBanner
+          heading={t.bannerHeading}
+          text={t.bannerText}
+          actions={
+            <>
+              {t.bannerPrimaryLabel && (
+                <CmsLink href={t.bannerPrimaryUrl} className="btn-primary">
+                  <FaSearch className="w-3.5 h-3.5" />
+                  <span>{t.bannerPrimaryLabel}</span>
+                </CmsLink>
+              )}
+              {t.bannerSecondaryLabel && (
+                <CmsLink href={t.bannerSecondaryUrl} className="btn-dark">
+                  <FaCompass className="w-3.5 h-3.5 text-[#D4AF72]" />
+                  <span>{t.bannerSecondaryLabel}</span>
+                </CmsLink>
+              )}
+            </>
+          }
+        />
 
       </main>
 

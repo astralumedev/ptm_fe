@@ -96,7 +96,7 @@ function Label({ box, text, k, color, halo, sub, max = 46, weight = 650 }: { box
   const y0 = cy - total / 2 + size * 0.55;
   return (
     <text x={cx} textAnchor="middle" fill={color} fontSize={size} fontWeight={weight}
-      style={{ fontFamily: 'Montserrat, system-ui, sans-serif', paintOrder: 'stroke', stroke: halo, strokeWidth: size * 0.16, strokeLinejoin: 'round', pointerEvents: 'none', letterSpacing: '-0.01em' }}>
+      style={{ fontFamily: "'Plus Jakarta Sans', Montserrat, system-ui, sans-serif", paintOrder: 'stroke', stroke: halo, strokeWidth: size * 0.16, strokeLinejoin: 'round', pointerEvents: 'none', letterSpacing: '-0.01em' }}>
       {ls.map((l, i) => <tspan key={i} x={cx} y={y0 + i * size * 1.1} dominantBaseline="central">{l}</tspan>)}
       {sub && <tspan x={cx} y={y0 + ls.length * size * 1.1 - size * 0.05} dominantBaseline="central" fontSize={size * 0.62} fontWeight={500} opacity={0.75}>{sub}</tspan>}
     </text>

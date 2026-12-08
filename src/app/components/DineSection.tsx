@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useBlock } from '@/content/block';
 import { StoreVisual } from '@/app/components/StoreVisual';
 import { CmsLink } from '@/content/CmsLink';
@@ -8,7 +9,12 @@ import { FaArrowRight } from 'react-icons/fa';
 export default function DineSection() {
   const content = useBlock(homeDiningBlock);
   const cards = useStoreCards(content.items, 'eatery');
+  const [activeIndex, setActiveIndex] = useState(0);
+
   if (content.show === false || cards.length === 0) return null;
+
+  const spots = cards.slice(0, 6);
+  const activeSpot = spots[activeIndex] || spots[0];
 
   return (
     <section className="w-full py-16 md:py-24 bg-[#F1EBE1] border-y border-[#1A1715]/10">
@@ -22,12 +28,14 @@ export default function DineSection() {
             >
               {content.title}
             </h2>
-            <p
-              className="text-[#5C554E] text-sm md:text-base leading-relaxed mt-3 max-w-xl"
-              style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-            >
-              {content.intro}
-            </p>
+            {content.intro && (
+              <p
+                className="text-[#5C554E] text-sm md:text-base leading-relaxed mt-3 max-w-xl"
+                style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+              >
+                {content.intro}
+              </p>
+            )}
           </div>
 
           <div className="flex-shrink-0">
@@ -38,64 +46,140 @@ export default function DineSection() {
           </div>
         </div>
 
-        {/* Full-Bleed Atmospheric Culinary Grid */}
+        {/* Desktop: Interactive Split Index (Photo + Editorial Ledger) */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-12 items-start">
+          {/* Left: Featured Preview Photo */}
+          <div className="lg:col-span-6 lg:sticky lg:top-28">
+            <CmsLink
+              href={activeSpot.href}
+              className="group block w-full cursor-pointer !no-underline"
+              style={{ textDecoration: 'none' }}
+            >
+              <motion.div
+                key={activeSpot.key}
+                initial={{ opacity: 0.45 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-[#E6DDD0] border border-[#1A1715]/10"
+              >
+                <StoreVisual
+                  src={activeSpot.imageUrl}
+                  alt={activeSpot.name}
+                  category={activeSpot.categorySlug}
+                  className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                />
+              </motion.div>
+
+              <div
+                className="pt-4 flex items-baseline justify-between gap-4"
+                style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+              >
+                <div className="min-w-0">
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-[#5C554E] font-medium flex items-center gap-2">
+                    {activeSpot.floor && <span className="text-[#801424] font-semibold">{activeSpot.floor}</span>}
+                    {activeSpot.floor && activeSpot.category && <span aria-hidden="true">·</span>}
+                    {activeSpot.category && <span>{activeSpot.category}</span>}
+                  </div>
+                  <h3
+                    className="mt-1 text-2xl font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors truncate"
+                    style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                  >
+                    {activeSpot.name}
+                  </h3>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#801424] flex-shrink-0">
+                  <span>Explore</span>
+                  <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </div>
+            </CmsLink>
+          </div>
+
+          {/* Right: Hairline-Divided Venue Ledger */}
+          <div
+            className="lg:col-span-6 border-t border-b border-[#1A1715]/14 divide-y divide-[#1A1715]/12"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+          >
+            {spots.map((spot, index) => {
+              const isActive = index === activeIndex;
+              const meta = [spot.floor, spot.category].filter(Boolean).join(' · ');
+              return (
+                <CmsLink
+                  key={spot.key}
+                  href={spot.href}
+                  onMouseEnter={() => setActiveIndex(index)}
+                  onFocus={() => setActiveIndex(index)}
+                  className={`group flex items-center justify-between gap-6 py-5 px-4 transition-colors no-underline ${
+                    isActive ? 'bg-[#FAF7F2]/85' : 'hover:bg-[#FAF7F2]/50'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <h3
+                      className={`text-xl xl:text-2xl font-normal leading-snug transition-colors ${
+                        isActive ? 'text-[#801424]' : 'text-[#1A1715] group-hover:text-[#801424]'
+                      }`}
+                      style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                    >
+                      {spot.name}
+                    </h3>
+                    {meta && (
+                      <p className="mt-1 text-xs uppercase tracking-[0.12em] text-[#5C554E] truncate">
+                        {meta}
+                      </p>
+                    )}
+                  </div>
+
+                  <FaArrowRight
+                    className={`w-3.5 h-3.5 flex-shrink-0 transition-all ${
+                      isActive
+                        ? 'text-[#801424] translate-x-0.5'
+                        : 'text-[#5C554E] group-hover:text-[#801424] group-hover:translate-x-0.5'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </CmsLink>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile & Tablet: Swipeable Unboxed Photo Rail */}
         <div
-          className="m-rail grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7"
+          className="lg:hidden m-rail grid grid-cols-1 sm:grid-cols-2 gap-6"
           style={{ ['--rail-pad' as string]: '16px' }}
         >
-          {cards.map((spot, index) => (
-            <motion.div
-              key={spot.key}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.25), ease: [0.22, 1, 0.36, 1] }}
-              viewport={{ once: true, amount: 0.15 }}
-              className={`w-full ${spot.colSpanClass || (spot.wide ? 'md:col-span-2' : 'md:col-span-1')}`}
-            >
+          {spots.map((spot) => (
+            <div key={spot.key} className="w-full">
               <CmsLink
                 href={spot.href}
-                className="group relative block w-full overflow-hidden rounded-md cursor-pointer !no-underline bg-[#1E1916]"
+                className="group block w-full cursor-pointer !no-underline"
                 style={{ textDecoration: 'none' }}
               >
-                <div className={`relative w-full ${spot.tall ? 'h-68 sm:h-76 lg:h-84' : 'h-60 sm:h-68 lg:h-76'} overflow-hidden`}>
+                <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-[#E6DDD0] border border-[#1A1715]/8">
                   <StoreVisual
                     src={spot.imageUrl}
                     alt={spot.name}
                     category={spot.categorySlug}
-                    tone="dark"
-                    className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700 ease-out opacity-95 group-hover:opacity-100"
+                    className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
+                </div>
 
-                  {/* Warm Espresso Scrim at Bottom Only */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1410]/90 via-[#1A1410]/25 to-transparent" />
-
-                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6 flex items-end justify-between gap-4 z-10 text-left">
-                    <div>
-                      <div
-                        className="text-[11px] uppercase tracking-[0.15em] text-[#D4AF72] font-semibold mb-1"
-                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                      >
-                        {[spot.floor, spot.category].filter(Boolean).join(' · ')}
-                      </div>
-
-                      <h3
-                        className="text-xl md:text-2xl font-normal text-[#FAF7F2] leading-snug group-hover:text-white transition-colors"
-                        style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-                      >
-                        {spot.name}
-                      </h3>
-                    </div>
-
-                    <span
-                      className="text-[#FAF7F2]/75 group-hover:text-[#FAF7F2] group-hover:translate-x-1 transition-all text-base flex-shrink-0 pb-1"
-                      aria-hidden="true"
-                    >
-                      →
-                    </span>
+                <div className="pt-3.5 text-left" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
+                  <div className="text-[11px] uppercase tracking-[0.14em] text-[#5C554E] font-medium flex flex-wrap items-center gap-x-2">
+                    {spot.floor && <span className="text-[#801424] font-semibold">{spot.floor}</span>}
+                    {spot.floor && spot.category && <span aria-hidden="true">·</span>}
+                    {spot.category && <span>{spot.category}</span>}
                   </div>
+                  <h3
+                    className="mt-1 text-xl font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug"
+                    style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                  >
+                    {spot.name}
+                  </h3>
                 </div>
               </CmsLink>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

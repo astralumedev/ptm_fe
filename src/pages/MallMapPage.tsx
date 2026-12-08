@@ -44,7 +44,7 @@ export function QrScanRedirect() {
     if (!counted.current) { counted.current = true; countScan(c); }
     navigate(`/mall-map?qr=${encodeURIComponent(c)}`, { replace: true });
   }, [code, navigate]);
-  return <div className="min-h-screen bg-[#070914]" />;
+  return <div className="min-h-screen bg-[#EDE6DA]" />;
 }
 
 export const MallMapPage: React.FC = () => {
@@ -278,16 +278,16 @@ export const MallMapPage: React.FC = () => {
 
   if (!floors || !stores) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-[#070914] text-white">
+      <div className="flex items-center justify-center min-h-screen bg-[#EDE6DA] text-[#1A1715]">
         <div className="flex flex-col items-center gap-4">
           {error ? (
-            <p className="text-sm text-gray-300 max-w-xs text-center">{error}</p>
+            <p className="text-sm text-[#5C554E] max-w-xs text-center">{error}</p>
           ) : (
-            <div className="w-12 h-12 border-4 border-[#2e3094] border-t-[#801424] rounded-full animate-spin" />
+            <div className="w-12 h-12 border-4 border-[#1A1715]/15 border-t-[#801424] rounded-full animate-spin" />
           )}
           <div className="text-center">
-            <span className="text-base font-bold tracking-widest text-white uppercase block" style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}>{copy.loadingTitle}</span>
-            <span className="text-xs text-indigo-400 uppercase tracking-wider font-semibold">{copy.loadingText}</span>
+            <span className="text-base font-normal tracking-widest text-[#1A1715] uppercase block font-arizona-flare">{copy.loadingTitle}</span>
+            <span className="text-xs text-[#5C554E] uppercase tracking-wider font-semibold">{copy.loadingText}</span>
           </div>
         </div>
       </div>
@@ -298,8 +298,8 @@ export const MallMapPage: React.FC = () => {
   const activeStepIndex = route ? Math.max(0, route.steps.findIndex((s) => s.legIndex === activeLeg)) : 0;
 
   return (
-    <div className="flex flex-col h-[100dvh] overflow-hidden bg-[#070914] text-white selection:bg-[#801424] selection:text-white">
-      <div className="flex-shrink-0 z-40"><NavigationBar variant="dark" /></div>
+    <div className="flex flex-col h-[100dvh] overflow-hidden bg-[#EDE6DA] text-[#1A1715] selection:bg-[#801424] selection:text-white">
+      <div className="flex-shrink-0 z-40"><NavigationBar /></div>
 
       <main className="flex-1 min-h-0 w-full relative flex flex-col overflow-hidden">
         <div className={styles.container}>
@@ -329,16 +329,16 @@ export const MallMapPage: React.FC = () => {
                     onPointerDown={(e) => e.stopPropagation()}
                   >
                     {noRoute ? (
-                      <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-[#11142e]/95 border border-white/10 shadow-xl text-[13px] text-gray-200 max-w-sm">
+                      <div className="flex items-start gap-3 px-4 py-3 rounded-md bg-[#FAF7F2]/95 border border-[#1A1715]/15 shadow-lg text-[13px] text-[#1A1715] max-w-sm">
                         <span className="flex-1">{copy.noRoute}</span>
-                        <button onClick={() => setNoRoute(false)} className="p-0.5 text-gray-400 hover:text-white" aria-label="Dismiss"><X size={16} /></button>
+                        <button onClick={() => setNoRoute(false)} className="p-0.5 text-[#5C554E] hover:text-[#1A1715]" aria-label="Dismiss"><X size={16} /></button>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-[#11142e]/95 border border-[#2f7bf6]/40 shadow-xl text-[13px]">
-                        <Navigation size={14} className="text-[#60a5fa] shrink-0" />
+                      <div className="flex items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-[#FAF7F2]/95 border border-[#801424]/30 shadow-lg text-[13px] text-[#1A1715]">
+                        <Navigation size={14} className="text-[#801424] shrink-0" />
                         <span className="font-semibold truncate">{fill(copy.continuing, { name: continuing || '' })}</span>
-                        <button onClick={() => { setContinuing(null); setRoute(null); }} className="ml-1 px-2.5 py-1 rounded-full text-gray-300 hover:bg-white/10">{copy.changeTrip}</button>
-                        <button onClick={endTrip} className="px-2.5 py-1 rounded-full text-gray-300 hover:bg-white/10">{copy.endTrip}</button>
+                        <button onClick={() => { setContinuing(null); setRoute(null); }} className="ml-1 px-2.5 py-1 rounded-full text-[#5C554E] hover:text-[#1A1715] hover:bg-[#1A1715]/8">{copy.changeTrip}</button>
+                        <button onClick={endTrip} className="px-2.5 py-1 rounded-full text-[#5C554E] hover:text-[#1A1715] hover:bg-[#1A1715]/8">{copy.endTrip}</button>
                       </div>
                     )}
                   </motion.div>

@@ -36,8 +36,8 @@ interface Props {
   onLegFinished: () => void;
 }
 
-const THEME = { plate: '#151a2c', plateStroke: 'rgba(148,163,184,0.42)', label: '#f4f6fb', labelHalo: 'rgba(7,9,20,0.85)' };
-const ACCENT = '#e0314b';
+const THEME = { plate: '#FAF7F2', plateStroke: 'rgba(26,23,21,0.28)', label: '#1A1715', labelHalo: 'rgba(250,247,242,0.92)' };
+const ACCENT = '#801424';
 const AMENITY = new Set(['restroom', 'elevator', 'stairs', 'service', 'void', 'atrium']);
 
 export function floorBounds(floor: FloorData | null) {
@@ -98,15 +98,15 @@ export const VisitorMapStage = forwardRef<MapCanvasHandle, Props>(function Visit
     else if (selectedUnitId) opacity = selected ? 1 : 0.55;
 
     if (selected || onRoute) {
-      return { fill: `rgba(${r},${g},${b},0.78)`, stroke: '#ffffff', strokeWidth: 2.4, opacity, glow: true, labelColor: '#fff' };
+      return { fill: `rgba(${r},${g},${b},0.78)`, stroke: '#1A1715', strokeWidth: 2.4, opacity, glow: true, labelColor: '#FAF7F2' };
     }
-    if (vacant) return { fill: 'rgba(255,255,255,0.035)', stroke: 'rgba(255,255,255,0.13)', opacity, labelColor: 'rgba(226,232,240,0.38)' };
+    if (vacant) return { fill: 'rgba(26,23,21,0.035)', stroke: 'rgba(26,23,21,0.16)', opacity, labelColor: 'rgba(26,23,21,0.45)' };
     if (AMENITY.has(u.cat) && !occ) {
-      if (u.cat === 'void') return { fill: 'rgba(7,9,20,0.75)', stroke: 'rgba(255,255,255,0.08)', opacity };
-      if (u.cat === 'atrium') return { fill: 'rgba(232,161,58,0.07)', stroke: 'rgba(232,161,58,0.25)', opacity };
-      return { fill: `rgba(${r},${g},${b},0.2)`, stroke: `rgba(${r},${g},${b},0.75)`, opacity, labelColor: color };
+      if (u.cat === 'void') return { fill: '#E5DDD0', stroke: 'rgba(26,23,21,0.12)', opacity };
+      if (u.cat === 'atrium') return { fill: 'rgba(166,132,78,0.10)', stroke: 'rgba(166,132,78,0.35)', opacity };
+      return { fill: `rgba(${r},${g},${b},0.14)`, stroke: `rgba(${r},${g},${b},0.72)`, opacity, labelColor: color };
     }
-    return { fill: `rgba(${r},${g},${b},0.24)`, stroke: `rgba(${r},${g},${b},0.8)`, opacity };
+    return { fill: `rgba(${r},${g},${b},0.16)`, stroke: `rgba(${r},${g},${b},0.72)`, opacity };
   }, [categories, selectedStoreUnits, routeUnits, activeCategory, leg, selectedUnitId]);
 
   const fit = useMemo(() => floorBounds(floor), [floor]);

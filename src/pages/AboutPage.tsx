@@ -18,6 +18,7 @@ import {
 } from 'react-icons/fa';
 import NavigationBar from '../app/components/NavigationBar';
 import PageHeader, { PageHeaderTab } from '../app/components/PageHeader';
+import PageCtaBanner from '../app/components/PageCtaBanner';
 import Footer from '../app/components/Footer';
 import { useBlock } from '../content/block';
 import { CmsLink } from '../content/CmsLink';
@@ -802,30 +803,22 @@ export default function AboutPage() {
 
       {/* SECTION 8: INTERACTIVE CALL TO ACTION */}
       {!cta.hidden && (
-      <section className="py-14 md:py-20 bg-[#F1EBE1] relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#FAF7F2] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-md bg-[#540D18] text-[#FAF7F2] p-8 sm:p-14 md:p-16 border border-[#A6844E]/25">
-            <div className="max-w-3xl space-y-6">
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] font-arizona-flare leading-tight">
-                {cta.heading}
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#FAF7F2]/80 leading-relaxed max-w-2xl">
-                {cta.text}
-              </p>
-
-              {(cta.buttons || []).length > 0 && (
-                <div className="flex flex-wrap items-center gap-4 pt-4">
-                  {(cta.buttons || []).map((btn, idx) => (
-                    <CmsLink key={idx} href={btn.href} className={btn.style || 'btn-white'}>
-                      <CmsIcon name={btn.icon} className="w-4 h-4" />
-                      <span>{btn.label}</span>
-                    </CmsLink>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+          <PageCtaBanner
+            heading={cta.heading}
+            text={cta.text}
+            actions={
+              <>
+                {(cta.buttons || []).map((btn, idx) => (
+                  <CmsLink key={idx} href={btn.href} className={idx === 0 ? 'btn-primary' : 'btn-dark'}>
+                    <CmsIcon name={btn.icon} className={`w-3.5 h-3.5 ${idx === 0 ? '' : 'text-[#D4AF72]'}`} />
+                    <span>{btn.label}</span>
+                  </CmsLink>
+                ))}
+              </>
+            }
+          />
         </div>
       </section>
       )}

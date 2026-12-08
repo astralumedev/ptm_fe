@@ -211,7 +211,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
           {isNavigating && routeResult ? (
             <>
               <div className={styles.drawerPeekInfo}>
-                <div className="w-8 h-8 rounded-full bg-red-600/20 text-red-400 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-md bg-[#801424]/10 text-[#801424] flex items-center justify-center flex-shrink-0">
                   <Navigation size={15} className="animate-pulse" />
                 </div>
                 <div className="min-w-0">
@@ -250,8 +250,8 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
             <>
               <div className={styles.drawerPeekInfo}>
                 {selectedStore ? <EntryMark entry={selectedStore} size={32} radius={8} /> : (
-                  <div className="w-8 h-8 rounded-lg bg-[#801424]/20 border border-[#801424]/40 flex items-center justify-center flex-shrink-0">
-                    <MapPin size={15} className="text-red-300" />
+                  <div className="w-8 h-8 rounded-md bg-[#801424]/10 border border-[#801424]/25 flex items-center justify-center flex-shrink-0">
+                    <MapPin size={15} className="text-[#801424]" />
                   </div>
                 )}
                 <div className="min-w-0">
@@ -298,7 +298,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
           ) : (
             <>
               <div className={styles.drawerPeekInfo}>
-                <div className="w-8 h-8 rounded-lg bg-indigo-950/60 border border-indigo-800/40 text-indigo-300 flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-md bg-[#801424]/10 border border-[#801424]/25 text-[#801424] flex items-center justify-center flex-shrink-0">
                   <Layers size={16} />
                 </div>
                 <div className="min-w-0">
@@ -306,7 +306,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
                   <div className={styles.drawerPeekSubtitle}>
                     <span>{fill(copy.storesCount, { count: floorCounts.stores })}{floorCounts.places > 0 && ` · ${fill(copy.placesCount, { count: floorCounts.places })}`}</span>
                     <span>&bull;</span>
-                    <span className="text-indigo-400">{copy.tapToBrowse}</span>
+                    <span className="text-[#801424] font-semibold">{copy.tapToBrowse}</span>
                   </div>
                 </div>
               </div>
@@ -446,23 +446,23 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
               transition={{ duration: 0.2 }}
               className="space-y-3.5"
             >
-              <div className="flex items-start justify-between pb-3 border-b border-gray-800/80">
+              <div className="flex items-start justify-between pb-3 border-b border-[#1A1715]/12">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#f87171] mb-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#801424] mb-1">
                     <Navigation size={14} className="animate-pulse" />
                     <span>{copy.activeNavigation}</span>
                   </div>
                   <h3
-                    className="text-base sm:text-lg font-bold text-white leading-tight"
+                    className="text-base sm:text-lg font-normal text-[#1A1715] leading-tight"
                     style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                   >
                     {fill(copy.navTo, { name: selectedStore?.name || selectedLocation?.name || selectedLocation?.id || '' })}
                   </h3>
-                  <p className="text-xs text-gray-400 mt-1 flex items-center gap-1.5 flex-wrap">
+                  <p className="text-xs text-[#5C554E] mt-1 flex items-center gap-1.5 flex-wrap">
                     <Compass size={12} className="text-[#801424] flex-shrink-0" />
                     <span>{fill(copy.navFrom, { name: startLocation?.name || copy.mainEntrance })}</span>
                     <span className="opacity-40">&bull;</span>
-                    <span className="text-white font-semibold">
+                    <span className="text-[#1A1715] font-semibold">
                       {fill(copy.walkTime, { minutes: routeResult.estTimeMinutes })}
                     </span>
                   </p>
@@ -500,7 +500,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
                       </span>
                     </div>
                     {activeStepIndex === routeResult.steps.length - 1 && (
-                      <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                      <span className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">
                         {copy.destinationFloor}
                       </span>
                     )}
@@ -510,13 +510,13 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
                     {routeResult.steps[activeStepIndex].text}
                   </p>
                   {onReplay && (
-                    <button onClick={onReplay} className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#fca5a5] hover:text-white transition-colors">
+                    <button onClick={onReplay} className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#801424] hover:text-[#540D18] transition-colors cursor-pointer">
                       <RotateCcw size={12} /> {copy.replay}
                     </button>
                   )}
 
                   {/* Step Action Buttons */}
-                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-white/10">
+                  <div className="flex items-center gap-2 mt-3 pt-2.5 border-t border-[#1A1715]/10">
                     <button
                       className={styles.stepBtnSecondary}
                       onClick={onPrevStep}
@@ -543,9 +543,9 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
 
               {/* Turn-by-Turn Steps List */}
               <div>
-                <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                <div className="text-[11px] font-bold text-[#5C554E] uppercase tracking-wider mb-2 flex items-center justify-between">
                   <span>{copy.routeSteps}</span>
-                  <span className="text-gray-500 font-normal">{copy.routeStepsHint}</span>
+                  <span className="text-[#5C554E]/80 font-normal">{copy.routeStepsHint}</span>
                 </div>
 
                 <div className={styles.stepsList}>
@@ -567,7 +567,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
                               {FLOOR_LABELS[step.floorId] || step.floorId}
                             </span>
                             {isActive && (
-                              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                              <span className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">
                                 {copy.current}
                               </span>
                             )}
@@ -609,23 +609,23 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
             >
               {/* Header with Image if available */}
               {selectedStore?.image && (
-                <div className="relative h-28 w-full rounded-xl overflow-hidden bg-gray-900 border border-gray-800">
+                <div className="relative h-28 w-full rounded-md overflow-hidden bg-[#F1EBE1] border border-[#1A1715]/12">
                   <img loading="lazy" decoding="async"
                     src={selectedStore.image}
                     alt={selectedStore.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e122b] via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2]/60 via-transparent to-transparent" />
                 </div>
               )}
 
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
-                  {selectedStore && <EntryMark entry={selectedStore} size={48} radius={12} />}
+                  {selectedStore && <EntryMark entry={selectedStore} size={48} radius={10} />}
                   <div className="min-w-0">
                     {getCategoryBadge()}
                     <h2
-                      className="text-lg sm:text-xl font-bold text-white mt-1 leading-snug text-balance"
+                      className="text-lg sm:text-xl font-normal text-[#1A1715] mt-1 leading-snug text-balance"
                       style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                     >
                       {selectedStore?.name || selectedLocation?.name || selectedLocation?.id}
@@ -653,35 +653,35 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
 
               {/* Location & Floor Badges */}
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="flex items-center gap-2 bg-gray-900/80 p-2.5 rounded-xl border border-gray-800">
+                <div className="flex items-center gap-2 bg-white p-2.5 rounded-md border border-[#1A1715]/12">
                   <MapPin size={14} className="text-[#801424] flex-shrink-0" />
                   <div>
-                    <span className="text-gray-400 block text-[10px]">{copy.floorLevel}</span>
-                    <strong className="text-white">{FLOOR_LABELS[selectionFloor] || copy.notPlaced}</strong>
+                    <span className="text-[#5C554E] block text-[10px]">{copy.floorLevel}</span>
+                    <strong className="text-[#1A1715]">{FLOOR_LABELS[selectionFloor] || copy.notPlaced}</strong>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 bg-gray-900/80 p-2.5 rounded-xl border border-gray-800">
+                <div className="flex items-center gap-2 bg-white p-2.5 rounded-md border border-[#1A1715]/12">
                   <Building size={14} className="text-[#801424] flex-shrink-0" />
                   <div>
-                    <span className="text-gray-400 block text-[10px]">{copy.unitShutter}</span>
-                    <strong className="text-white">{unitText}</strong>
+                    <span className="text-[#5C554E] block text-[10px]">{copy.unitShutter}</span>
+                    <strong className="text-[#1A1715]">{unitText}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Description */}
               {selectedStore?.kind === 'place' && selectedStore.subtitle && (
-                <p className="text-[13px] text-gray-200 leading-relaxed">{selectedStore.subtitle}</p>
+                <p className="text-[13px] text-[#3D3833] leading-relaxed">{selectedStore.subtitle}</p>
               )}
               {selectedStore?.desc && (
-                <p className="text-xs text-gray-300 leading-relaxed line-clamp-4">
+                <p className="text-xs text-[#5C554E] leading-relaxed line-clamp-4">
                   {selectedStore.desc}
                 </p>
               )}
 
               {/* Hours & Phone */}
-              <div className="flex flex-wrap gap-4 text-xs text-gray-400 pt-1 border-t border-gray-800/80">
+              <div className="flex flex-wrap gap-4 text-xs text-[#5C554E] pt-1 border-t border-[#1A1715]/10">
                 {selectedStore?.hours && (
                   <div className="flex items-center gap-1.5">
                     <Clock size={13} className="text-[#801424]" />
@@ -691,7 +691,7 @@ export const StoreDetailsDrawer: React.FC<StoreDetailsDrawerProps> = ({
                 {selectedStore?.phone && (
                   <a
                     href={`tel:${selectedStore.phone}`}
-                    className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors"
+                    className="flex items-center gap-1.5 text-[#1A1715] hover:text-[#801424] transition-colors"
                   >
                     <Phone size={13} className="text-[#801424]" />
                     <span>{selectedStore.phone}</span>

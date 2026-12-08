@@ -10,6 +10,8 @@ export default function FeaturedStoresSection() {
   const cards = useStoreCards(content.items, 'retail');
   if (content.show === false || cards.length === 0) return null;
 
+  const displayCards = cards.slice(0, 6);
+
   return (
     <section className="w-full py-16 md:py-24 bg-[#FAF7F2]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10">
@@ -22,12 +24,14 @@ export default function FeaturedStoresSection() {
             >
               {content.title}
             </h2>
-            <p
-              className="text-[#5C554E] text-sm md:text-base leading-relaxed mt-3 max-w-xl"
-              style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-            >
-              {content.intro}
-            </p>
+            {content.intro && (
+              <p
+                className="text-[#5C554E] text-sm md:text-base leading-relaxed mt-3 max-w-xl"
+                style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+              >
+                {content.intro}
+              </p>
+            )}
           </div>
 
           <div className="flex-shrink-0">
@@ -38,31 +42,27 @@ export default function FeaturedStoresSection() {
           </div>
         </div>
 
-        {/* Architectural Lookbook Grid (horizontal rail on mobile, 3-col on desktop) */}
+        {/* Uniform 3-Column Lookbook (horizontal rail on mobile, balanced 3-col on desktop) */}
         <div
-          className="m-rail grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12"
+          className="m-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12"
           style={{ ['--rail-pad' as string]: '16px' }}
         >
-          {cards.map((store, index) => (
+          {displayCards.map((store, index) => (
             <motion.div
               key={store.key}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.25), ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
               viewport={{ once: true, amount: 0.15 }}
-              className={`w-full ${store.colSpanClass || (store.wide ? 'md:col-span-2' : 'md:col-span-1')}`}
+              className="w-full"
             >
               <CmsLink
                 href={store.href}
                 className="group block w-full cursor-pointer !no-underline"
                 style={{ textDecoration: 'none' }}
               >
-                {/* Clean Edge-to-Edge Architectural Photo Frame */}
-                <div
-                  className={`relative w-full rounded-md overflow-hidden bg-[#E6DDD0] ${
-                    store.tall ? 'h-64 sm:h-72 lg:h-80' : 'h-56 sm:h-64 lg:h-72'
-                  }`}
-                >
+                {/* Uniform 4:3 Architectural Photo Frame */}
+                <div className="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-[#E6DDD0] border border-[#1A1715]/8">
                   <StoreVisual
                     src={store.imageUrl}
                     alt={store.name}

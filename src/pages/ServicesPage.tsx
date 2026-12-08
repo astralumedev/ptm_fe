@@ -14,6 +14,7 @@ import {
 } from 'react-icons/fa';
 import NavigationBar from '../app/components/NavigationBar';
 import PageHeader, { PageHeaderTab } from '../app/components/PageHeader';
+import PageCtaBanner from '../app/components/PageCtaBanner';
 import Footer from '../app/components/Footer';
 import api from '../services/api';
 import { Store } from '../data/models/Store';
@@ -429,20 +430,11 @@ export default function ServicesPage() {
 
           {/* Get In Touch CTA Banner */}
           {!amenities.ctaHidden && (
-            <div className="bg-[#1E1916] text-[#FAF7F2] rounded-md p-8 sm:p-10 md:p-12 border border-[#A6844E]/25">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div className="space-y-2 max-w-2xl">
-                  <h3
-                    className="text-2xl sm:text-3xl font-normal"
-                    style={serif}
-                  >
-                    {amenities.ctaHeading}
-                  </h3>
-                  <p className="text-sm text-[#FAF7F2]/80">
-                    {amenities.ctaText}
-                  </p>
-                </div>
-                <div className="flex-shrink-0 flex flex-wrap gap-3">
+            <PageCtaBanner
+              heading={amenities.ctaHeading}
+              text={amenities.ctaText}
+              actions={
+                <>
                   {amenities.ctaButtonLabel && (
                     <CmsLink
                       href={amenities.ctaButtonHref}
@@ -459,13 +451,13 @@ export default function ServicesPage() {
                       aria-expanded={leasingOpen}
                       className="btn-dark"
                     >
-                      <FaHandshake className="w-3.5 h-3.5" />
+                      <FaHandshake className="w-3.5 h-3.5 text-[#D4AF72]" />
                       <span>{amenities.leasingButtonLabel}</span>
                     </button>
                   )}
-                </div>
-              </div>
-
+                </>
+              }
+            >
               {leasingOpen && amenities.leasingButtonLabel && (
                 <LeasingForm
                   heading={amenities.leasingHeading}
@@ -475,7 +467,7 @@ export default function ServicesPage() {
                   onClose={() => setLeasingOpen(false)}
                 />
               )}
-            </div>
+            </PageCtaBanner>
           )}
         </section>
         )}

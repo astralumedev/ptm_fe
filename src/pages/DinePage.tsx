@@ -12,6 +12,7 @@ import {
 } from 'react-icons/fa';
 import NavigationBar from '../app/components/NavigationBar';
 import PageHeader from '../app/components/PageHeader';
+import PageCtaBanner from '../app/components/PageCtaBanner';
 import Footer from '../app/components/Footer';
 import api from '../services/api';
 import { Store } from '../data/models/Store';
@@ -361,18 +362,11 @@ export default function DinePage() {
         {/* ========================================================================= */}
         {/* SECTION 3: CULINARY EXPERIENCE & GATHERINGS SPOTLIGHT */}
         {/* ========================================================================= */}
-        <section className="bg-[#1E1916] text-[#FAF7F2] rounded-md p-8 sm:p-10 md:p-12 border border-[#A6844E]/25">
-          <div className="max-w-3xl space-y-4">
-            <h2
-              className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.015em] leading-tight"
-              style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-            >
-              {t.spotlightHeading}
-            </h2>
-            <p className="text-sm sm:text-base text-[#FAF7F2]/80 leading-relaxed">
-              {t.spotlightText}
-            </p>
-            <div className="pt-4 flex flex-wrap items-center gap-4">
+        <PageCtaBanner
+          heading={t.spotlightHeading}
+          text={t.spotlightText}
+          actions={
+            <>
               {t.spotlightPrimaryLabel && (
                 <CmsLink href={t.spotlightPrimaryUrl} className="btn-primary">
                   <span>{t.spotlightPrimaryLabel}</span>
@@ -381,12 +375,13 @@ export default function DinePage() {
               )}
               {t.spotlightSecondaryLabel && (
                 <CmsLink href={t.spotlightSecondaryUrl} className="btn-dark">
+                  <FaMapMarkerAlt className="w-3.5 h-3.5 text-[#D4AF72]" />
                   <span>{t.spotlightSecondaryLabel}</span>
                 </CmsLink>
               )}
-            </div>
-          </div>
-        </section>
+            </>
+          }
+        />
 
       </main>
 

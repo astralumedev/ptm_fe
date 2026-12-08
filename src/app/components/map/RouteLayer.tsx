@@ -8,19 +8,19 @@ import './map.css';
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /** A small person walking, drawn around the feet at (0,0) in screen pixels. */
-export function Walker({ accent = '#e0314b' }: { accent?: string }) {
+export function Walker({ accent = '#801424' }: { accent?: string }) {
   return (
-    <g style={{ filter: 'drop-shadow(0 0 1.2px rgba(255,255,255,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.45))' }}>
-      <ellipse className="pm-shadow" cx={0} cy={1} rx={8} ry={2.6} fill="rgba(0,0,0,0.35)" />
+    <g style={{ filter: 'drop-shadow(0 0 1.2px rgba(255,255,255,0.95)) drop-shadow(0 2px 3px rgba(0,0,0,0.3))' }}>
+      <ellipse className="pm-shadow" cx={0} cy={1} rx={8} ry={2.6} fill="rgba(26,23,21,0.28)" />
       <g transform="translate(0 -1)">
-        <line className="pm-limb pm-leg-b" x1={1.6} y1={-12.5} x2={1.6} y2={0} stroke="#1f2170" strokeWidth={3.3} strokeLinecap="round" />
-        <line className="pm-limb pm-arm-b" x1={2.6} y1={-22} x2={2.6} y2={-14} stroke="#b8243a" strokeWidth={2.6} strokeLinecap="round" />
+        <line className="pm-limb pm-leg-b" x1={1.6} y1={-12.5} x2={1.6} y2={0} stroke="#1A1715" strokeWidth={3.3} strokeLinecap="round" />
+        <line className="pm-limb pm-arm-b" x1={2.6} y1={-22} x2={2.6} y2={-14} stroke="#540D18" strokeWidth={2.6} strokeLinecap="round" />
         <g className="pm-body">
           <rect x={-4.8} y={-24.5} width={9.6} height={13} rx={4} fill={accent} />
           <circle cx={0.4} cy={-29.2} r={4.4} fill="#f2c6a0" />
           <path d="M-4.1 -30.1 A4.5 4.5 0 0 1 4.6 -30.6 L 4.4 -29.3 Q 1 -31.6 -3.9 -28.6 Z" fill="#2b1d16" />
         </g>
-        <line className="pm-limb pm-leg-a" x1={-1.6} y1={-12.5} x2={-1.6} y2={0} stroke="#2e3094" strokeWidth={3.3} strokeLinecap="round" />
+        <line className="pm-limb pm-leg-a" x1={-1.6} y1={-12.5} x2={-1.6} y2={0} stroke="#3D3833" strokeWidth={3.3} strokeLinecap="round" />
         <line className="pm-limb pm-arm-a" x1={-2.4} y1={-22} x2={-2.4} y2={-14} stroke={accent} strokeWidth={2.6} strokeLinecap="round" />
       </g>
     </g>
@@ -28,17 +28,17 @@ export function Walker({ accent = '#e0314b' }: { accent?: string }) {
 }
 
 /** Pin with a soft landing, used for the destination once the shutter is up. */
-export function DestinationPin({ label, color = '#e0314b' }: { label?: string; color?: string }) {
+export function DestinationPin({ label, color = '#801424' }: { label?: string; color?: string }) {
   const w = label ? Math.min(220, 26 + label.length * 7.2) : 0;
   return (
     <g className="pm-pop">
-      <ellipse cx={0} cy={1} rx={7} ry={2.4} fill="rgba(0,0,0,0.35)" />
-      <path d="M0 0 C -3 -8 -12 -13 -12 -23 A12 12 0 1 1 12 -23 C 12 -13 3 -8 0 0 Z" fill={color} stroke="#fff" strokeWidth={2} />
-      <circle cx={0} cy={-23} r={4.6} fill="#fff" />
+      <ellipse cx={0} cy={1} rx={7} ry={2.4} fill="rgba(26,23,21,0.28)" />
+      <path d="M0 0 C -3 -8 -12 -13 -12 -23 A12 12 0 1 1 12 -23 C 12 -13 3 -8 0 0 Z" fill={color} stroke="#FAF7F2" strokeWidth={2} />
+      <circle cx={0} cy={-23} r={4.6} fill="#FAF7F2" />
       {label && (
         <g transform="translate(0 -46)">
-          <rect x={-w / 2} y={-14} width={w} height={26} rx={13} fill="rgba(12,14,34,0.94)" stroke={color} strokeWidth={1.4} />
-          <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={12.5} fontWeight={700} style={{ fontFamily: 'Montserrat, system-ui, sans-serif' }}>{label}</text>
+          <rect x={-w / 2} y={-14} width={w} height={26} rx={13} fill="rgba(26,23,21,0.94)" stroke={color} strokeWidth={1.4} />
+          <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#FAF7F2" fontSize={12.5} fontWeight={700} style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{label}</text>
         </g>
       )}
     </g>
@@ -90,7 +90,7 @@ interface Props {
  * One floor of a route: the line draws itself in behind a walking figure; at a lift the figure
  * steps in and a badge says where to go; at the destination the shutter rolls up and a pin drops.
  */
-export function RouteLayer({ leg, playKey, animate, destUnit, transitUnit, fromTransit, transitText, destLabel, accent = '#e0314b', onFinished }: Props) {
+export function RouteLayer({ leg, playKey, animate, destUnit, transitUnit, fromTransit, transitText, destLabel, accent = '#801424', onFinished }: Props) {
   const d = useMemo(() => roundedPath(leg.points), [leg.points]);
   const progRef = useRef<SVGPathElement>(null);
   const walkerRef = useRef<SVGGElement>(null);
@@ -159,22 +159,22 @@ export function RouteLayer({ leg, playKey, animate, destUnit, transitUnit, fromT
       )}
 
       {/* Route ahead (dotted) and travelled (solid, drawn in behind the walker). */}
-      <path d={d} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-      <path className="pm-route-ahead" d={d} fill="none" stroke="rgba(255,255,255,0.75)" strokeWidth={3} strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={d} fill="none" stroke="rgba(26,23,21,0.12)" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+      <path className="pm-route-ahead" d={d} fill="none" stroke="rgba(26,23,21,0.48)" strokeWidth={3} strokeDasharray="1 13" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       <path ref={progRef} d={d} fill="none" stroke={accent} strokeWidth={5.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
 
       <Fixed x={start.x} y={start.y}>
-        <circle r={6} fill="#fff" stroke={accent} strokeWidth={3} />
+        <circle r={6} fill="#FAF7F2" stroke={accent} strokeWidth={3} />
       </Fixed>
 
       {atTransit && transitUnit && (
         <Fixed x={transitUnit.x + transitUnit.w / 2} y={transitUnit.y + transitUnit.h / 2}>
-          <circle className="pm-pulse" r={26} fill="none" stroke="#f5b93a" strokeWidth={2.5} />
-          <circle className="pm-pulse pm-delay" r={26} fill="none" stroke="#f5b93a" strokeWidth={2.5} />
+          <circle className="pm-pulse" r={26} fill="none" stroke="#A6844E" strokeWidth={2.5} />
+          <circle className="pm-pulse pm-delay" r={26} fill="none" stroke="#A6844E" strokeWidth={2.5} />
           {!walking && transitText && (
             <g className="pm-badge" transform="translate(0 -30)">
-              <rect x={-(24 + transitText.length * 3.7)} y={-15} width={48 + transitText.length * 7.4} height={30} rx={15} fill="rgba(12,14,34,0.95)" stroke="#f5b93a" strokeWidth={1.5} />
-              <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={13} fontWeight={700} style={{ fontFamily: 'Montserrat, system-ui, sans-serif' }}>{transitText}</text>
+              <rect x={-(24 + transitText.length * 3.7)} y={-15} width={48 + transitText.length * 7.4} height={30} rx={15} fill="rgba(26,23,21,0.94)" stroke="#A6844E" strokeWidth={1.5} />
+              <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#FAF7F2" fontSize={13} fontWeight={700} style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{transitText}</text>
             </g>
           )}
         </Fixed>
@@ -209,8 +209,8 @@ export function YouAreHere({ x, y, heading, label }: { x: number; y: number; hea
       <circle r={7.5} fill="#2f7bf6" />
       {label && (
         <g transform="translate(0 32)">
-          <rect x={-(18 + label.length * 3.4)} y={-12} width={36 + label.length * 6.8} height={24} rx={12} fill="rgba(12,14,34,0.92)" stroke="rgba(96,165,250,0.9)" strokeWidth={1.2} />
-          <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize={11.5} fontWeight={700} style={{ fontFamily: 'Montserrat, system-ui, sans-serif', letterSpacing: '0.02em' }}>{label}</text>
+          <rect x={-(18 + label.length * 3.4)} y={-12} width={36 + label.length * 6.8} height={24} rx={12} fill="rgba(26,23,21,0.92)" stroke="rgba(96,165,250,0.9)" strokeWidth={1.2} />
+          <text x={0} y={0} textAnchor="middle" dominantBaseline="central" fill="#FAF7F2" fontSize={11.5} fontWeight={700} style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", letterSpacing: '0.02em' }}>{label}</text>
         </g>
       )}
     </Fixed>

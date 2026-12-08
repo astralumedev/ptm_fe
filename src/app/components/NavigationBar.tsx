@@ -280,11 +280,7 @@ const NavigationBar: React.FC<NavigationBarProps> = ({ variant = 'light' }) => {
               {/* Mall Map CTA */}
               <CmsLink
                 href={nav.mapLink}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-semibold uppercase tracking-[0.1em] no-underline hover:no-underline transition-colors whitespace-nowrap ${
-                  isDark
-                    ? 'bg-[#801424] text-[#FAF7F2] hover:bg-[#9E1A2E]'
-                    : 'bg-[#801424] text-[#FAF7F2] hover:bg-[#540D18]'
-                }`}
+                className="btn-primary-sm whitespace-nowrap"
               >
                 <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />

@@ -322,7 +322,7 @@ export function useStoreCards(items: StoreCardItem[] | undefined, defaultType?: 
           if (Boolean(b.cover?.data?.full_url) !== Boolean(a.cover?.data?.full_url)) return b.cover?.data?.full_url ? 1 : -1;
           return 0;
         });
-        const needed = 7 - itemsToProcess.length;
+        const needed = 6 - itemsToProcess.length;
         featuredRetail.slice(0, needed).forEach((s) => {
           itemsToProcess.push({ store: s.slug });
         });
@@ -337,58 +337,10 @@ export function useStoreCards(items: StoreCardItem[] | undefined, defaultType?: 
       }
     }
 
-    const total = itemsToProcess.length;
-
     itemsToProcess.forEach((item, i) => {
       const s = item.store ? stores?.find((x) => x.slug === item.store) : undefined;
       const name = (item.store && s ? (item.name || s.name) : item.name) || s?.name;
       if (!name) return;
-
-      // Adaptive layout rules depending on total items count to guarantee filled 3-column rows
-      let wide = false;
-      let colSpanClass = 'md:col-span-1';
-      let tall = false;
-
-      if (total === 1) {
-        wide = true;
-        colSpanClass = 'md:col-span-3';
-        tall = true;
-      } else if (total === 2) {
-        wide = i === 0;
-        colSpanClass = i === 0 ? 'md:col-span-2' : 'md:col-span-1';
-        tall = true;
-      } else if (total === 3) {
-        wide = false;
-        colSpanClass = 'md:col-span-1';
-        tall = true;
-      } else if (total === 4) {
-        // Row 1 (2 + 1), Row 2 (1 + 2)
-        if (i === 0) { wide = true; colSpanClass = 'md:col-span-2'; tall = true; }
-        else if (i === 1) { wide = false; colSpanClass = 'md:col-span-1'; tall = true; }
-        else if (i === 2) { wide = false; colSpanClass = 'md:col-span-1'; tall = false; }
-        else { wide = true; colSpanClass = 'md:col-span-2'; tall = false; }
-      } else if (total === 5) {
-        // Row 1 (2 + 1 = 2 items), Row 2 (1 + 1 + 1 = 3 items)
-        if (i === 0) { wide = true; colSpanClass = 'md:col-span-2'; tall = true; }
-        else if (i === 1) { wide = false; colSpanClass = 'md:col-span-1'; tall = true; }
-        else { wide = false; colSpanClass = 'md:col-span-1'; tall = false; }
-      } else if (total === 6) {
-        // 2 equal rows of 3 columns
-        wide = false;
-        colSpanClass = 'md:col-span-1';
-        tall = i < 3;
-      } else if (total === 7) {
-        // Signature 7-card layout: Row 1 (1 + 2), Row 2 (1 + 1 + 1), Row 3 (2 + 1)
-        if (i === 1 || i === 5) { wide = true; colSpanClass = 'md:col-span-2'; tall = i < 2 || i > 4; }
-        else { wide = false; colSpanClass = 'md:col-span-1'; tall = i < 2 || i > 4; }
-      } else {
-        // 8+ items: repeating staggered layout
-        const mod = i % 7;
-        const isWide = mod === 1 || mod === 5;
-        wide = item.wide !== undefined ? !!item.wide : isWide;
-        colSpanClass = wide ? 'md:col-span-2' : 'md:col-span-1';
-        tall = mod < 2 || mod > 4;
-      }
 
       out.push({
         key: `${item.store || 'item'}-${i}`,
@@ -398,9 +350,9 @@ export function useStoreCards(items: StoreCardItem[] | undefined, defaultType?: 
         imageUrl: (item.store && s ? (s.cover?.data?.full_url || item.imageUrl || s.logo?.data?.full_url) : item.imageUrl) || s?.cover?.data?.full_url || s?.logo?.data?.full_url || '',
         href: item.href || (s ? `/shops/details/${s.slug}` : ''),
         categorySlug: s?.categorySlug || s?.category,
-        wide,
-        colSpanClass,
-        tall,
+        wide: false,
+        colSpanClass: 'md:col-span-1',
+        tall: false,
       });
     });
     return out;
@@ -456,13 +408,13 @@ export const homeQfxBlock = defineBlock<QfxContent>({
   ],
   defaults: {
     show: true,
-    badge: 'Cinema',
+    badge: '',
     logoUrl: '/stores/qfx/qfx.png',
-    title: 'QFX Cinemas',
-    intro: 'Now showing on the top floor at Pokhara Trade Mall.',
-    bookLabel: 'All Showtimes',
-    bookUrl: '/qfx',
-    reserveLabel: 'Reserve Seats',
+    title: 'Now Showing',
+    intro: 'QFX Cinemas · 4th Floor, Pokhara Trade Mall',
+    bookLabel: 'Visit QFX Cinemas',
+    bookUrl: 'https://www.qfxcinemas.com',
+    reserveLabel: 'Book on QFX',
     movies: [
       {
         title: 'Digger',

@@ -57,7 +57,7 @@ export function EntryMark({ entry, size = 32, radius = 10, className = '' }: { e
         loading="lazy"
         decoding="async"
         onError={() => setFailed(true)}
-        className={`shrink-0 object-contain bg-white p-[3px] ${className}`}
+        className={`shrink-0 object-contain bg-white border border-[#1A1715]/10 p-[3px] ${className}`}
         style={box}
       />
     );

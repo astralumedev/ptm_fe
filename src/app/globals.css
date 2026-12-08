@@ -78,24 +78,26 @@
   font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
 }
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-  color: #1A1715;
-  background-color: #FAF7F2;
-  font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+@layer base {
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+    color: #1A1715;
+    background-color: #FAF7F2;
+    font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-* {
-  box-sizing: border-box;
-}
+  * {
+    box-sizing: border-box;
+  }
 
-/* Base link behavior */
-a {
-  color: inherit;
-  text-decoration: none;
+  /* Base link behavior inside @layer base so Tailwind color utilities always win */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 /* Restrained Dhaka-inspired geometric hairline accent (3-4px architectural trim) */
