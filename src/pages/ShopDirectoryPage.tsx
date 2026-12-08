@@ -191,7 +191,7 @@ export default function ShopDirectoryPage() {
   }, [allStores, selectedFloor, t.allFloorsLabel]);
 
   return (
-    <div className="min-h-screen bg-gray-50/50 flex flex-col" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1A1715] flex flex-col" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
       {/* Navigation */}
       <NavigationBar />
 
@@ -207,19 +207,20 @@ export default function ShopDirectoryPage() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-16 space-y-6 md:space-y-8">
 
         {/* Toolbar with Sector Pills, Search, Category, Floor & Sort */}
-        <div className="bg-white rounded-2xl border border-gray-200/90 shadow-sm p-4 sm:p-6 space-y-4">
+        <div className="bg-white rounded-md border border-[#1A1715]/12 p-4 sm:p-6 space-y-4">
           {/* Sector Switcher Pills */}
-          <div className="m-chips flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none border-b border-gray-100">
+          <div className="m-chips flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none border-b border-[#1A1715]/10">
             {sectorPills.map((pill) => {
               const isSelected = selectedSector === pill.id;
               return (
                 <button
                   key={pill.id}
+                  type="button"
                   onClick={() => handleSectorChange(pill.id)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wider whitespace-nowrap transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#801424] text-white shadow-md shadow-red-900/20'
-                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200/80'
+                      ? 'bg-[#801424] text-[#FAF7F2]'
+                      : 'bg-[#F1EBE1]/70 text-[#3D3833] hover:bg-[#F1EBE1] border border-[#1A1715]/10'
                   }`}
                 >
                   {pill.label}
@@ -232,19 +233,21 @@ export default function ShopDirectoryPage() {
           <div className="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-4">
             {/* Search Input */}
             <div className="col-span-2 lg:col-span-5 relative">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5C554E] w-4 h-4" />
               <input
                 type="search"
                 enterKeyHint="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
-                className="w-full pl-10 pr-10 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] transition-all"
+                className="w-full pl-10 pr-11 py-2.5 text-sm bg-[#FAF7F2] border border-[#1A1715]/15 rounded-md focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] transition-all"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-2.5 cursor-pointer" aria-label="Clear search"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 text-[#5C554E] hover:text-[#1A1715] w-10 h-10 flex items-center justify-center cursor-pointer"
+                  aria-label="Clear search"
                 >
                   <FaTimes className="w-3.5 h-3.5" />
                 </button>
@@ -256,7 +259,7 @@ export default function ShopDirectoryPage() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full py-2.5 px-3 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-gray-800 font-medium cursor-pointer"
+                className="w-full py-2.5 px-3 text-sm bg-[#FAF7F2] border border-[#1A1715]/15 rounded-md focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-[#1A1715] font-medium cursor-pointer"
               >
                 {visibleCategoryOptions.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -271,7 +274,7 @@ export default function ShopDirectoryPage() {
               <select
                 value={selectedFloor}
                 onChange={(e) => setSelectedFloor(e.target.value)}
-                className="w-full py-2.5 px-3 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-gray-800 font-medium cursor-pointer"
+                className="w-full py-2.5 px-3 text-sm bg-[#FAF7F2] border border-[#1A1715]/15 rounded-md focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-[#1A1715] font-medium cursor-pointer"
               >
                 {floorOptions.map((floor) => (
                   <option key={floor.id} value={floor.id}>
@@ -286,7 +289,7 @@ export default function ShopDirectoryPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="w-full py-2.5 px-3 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-gray-800 font-medium cursor-pointer"
+                className="w-full py-2.5 px-3 text-sm bg-[#FAF7F2] border border-[#1A1715]/15 rounded-md focus:outline-none focus:ring-2 focus:ring-[#801424]/20 focus:border-[#801424] text-[#1A1715] font-medium cursor-pointer"
               >
                 <option value="featured">{t.sortFeatured}</option>
                 <option value="name-asc">{t.sortNameAsc}</option>
@@ -297,44 +300,64 @@ export default function ShopDirectoryPage() {
           </div>
 
           {/* Filter Pills and View Mode Toggle */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-gray-100 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1A1715]/10 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-gray-500 font-medium flex items-center gap-1">
-                <FaSlidersH className="w-3 h-3 text-gray-400" />
+              <span className="text-[#5C554E] font-medium flex items-center gap-1">
+                <FaSlidersH className="w-3 h-3 text-[#5C554E]" />
                 {t.activeFiltersLabel}
               </span>
 
               {selectedSector !== 'all' && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-[#801424] font-semibold border border-red-200">
+                <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-md bg-[#F1EBE1] text-[#801424] font-semibold border border-[#801424]/25">
                   <span>Sector: {sectorPills.find((p) => p.id === selectedSector)?.label}</span>
-                  <button onClick={() => setSelectedSector('all')} className="hover:text-red-900 cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSector('all')}
+                    aria-label="Remove sector filter"
+                    className="w-7 h-7 flex items-center justify-center rounded-sm hover:bg-[#801424]/10 text-[#801424] cursor-pointer"
+                  >
                     <FaTimes className="w-2.5 h-2.5" />
                   </button>
                 </span>
               )}
 
               {searchQuery && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-[#801424] font-semibold border border-red-200">
-                  <span>Search: "{searchQuery}"</span>
-                  <button onClick={() => setSearchQuery('')} className="hover:text-red-900 cursor-pointer">
+                <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-md bg-[#F1EBE1] text-[#801424] font-semibold border border-[#801424]/25">
+                  <span>Search: &ldquo;{searchQuery}&rdquo;</span>
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search filter"
+                    className="w-7 h-7 flex items-center justify-center rounded-sm hover:bg-[#801424]/10 text-[#801424] cursor-pointer"
+                  >
                     <FaTimes className="w-2.5 h-2.5" />
                   </button>
                 </span>
               )}
 
               {selectedCategory !== 'all' && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-[#801424] font-semibold border border-red-200">
+                <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-md bg-[#F1EBE1] text-[#801424] font-semibold border border-[#801424]/25">
                   <span>Category: {find(selectedCategory)?.name || selectedCategory}</span>
-                  <button onClick={() => setSelectedCategory('all')} className="hover:text-red-900 cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory('all')}
+                    aria-label="Remove category filter"
+                    className="w-7 h-7 flex items-center justify-center rounded-sm hover:bg-[#801424]/10 text-[#801424] cursor-pointer"
+                  >
                     <FaTimes className="w-2.5 h-2.5" />
                   </button>
                 </span>
               )}
 
               {selectedFloor !== 'all' && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 text-[#801424] font-semibold border border-red-200">
+                <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-0.5 rounded-md bg-[#F1EBE1] text-[#801424] font-semibold border border-[#801424]/25">
                   <span>Floor: {floorOptions.find((f) => f.id === selectedFloor)?.name}</span>
-                  <button onClick={() => setSelectedFloor('all')} className="hover:text-red-900 cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedFloor('all')}
+                    aria-label="Remove floor filter"
+                    className="w-7 h-7 flex items-center justify-center rounded-sm hover:bg-[#801424]/10 text-[#801424] cursor-pointer"
+                  >
                     <FaTimes className="w-2.5 h-2.5" />
                   </button>
                 </span>
@@ -342,41 +365,46 @@ export default function ShopDirectoryPage() {
 
               {hasActiveFilters && (
                 <button
+                  type="button"
                   onClick={handleResetFilters}
-                  className="text-[#801424] hover:underline font-bold ml-1 cursor-pointer"
+                  className="text-[#801424] hover:underline font-bold px-2 py-1.5 cursor-pointer"
                 >
                   {t.clearAllLabel}
                 </button>
               )}
 
               {!hasActiveFilters && (
-                <span className="text-gray-400 italic">{t.noFiltersText}</span>
+                <span className="text-[#5C554E] italic">{t.noFiltersText}</span>
               )}
             </div>
 
             <div className="flex items-center gap-4">
-              <span className="text-gray-600 font-semibold text-xs">
+              <span className="text-[#5C554E] font-semibold text-xs">
                 {fillParts(t.showingText, {
                   shown: <strong key="shown" className="text-[#801424]">{filteredStores.length}</strong>,
                   total: allStores.length,
                 })}
               </span>
-              <div className="flex items-center space-x-1 bg-gray-100 p-1 rounded-xl">
+              <div className="flex items-center space-x-1 bg-[#F1EBE1] p-1 rounded-md border border-[#1A1715]/10">
                 <button
+                  type="button"
                   onClick={() => setViewMode('grid')}
-                  aria-label="Grid view" aria-pressed={viewMode === 'grid'}
-                  className={`p-2.5 sm:p-1.5 rounded-lg transition-colors cursor-pointer ${
-                    viewMode === 'grid' ? 'bg-white text-[#801424] shadow-xs' : 'text-gray-500 hover:text-gray-900'
+                  aria-label="Grid view"
+                  aria-pressed={viewMode === 'grid'}
+                  className={`w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-sm transition-colors cursor-pointer ${
+                    viewMode === 'grid' ? 'bg-white text-[#801424] shadow-xs' : 'text-[#5C554E] hover:text-[#1A1715]'
                   }`}
                   title="Grid View"
                 >
                   <FaThLarge className="w-3.5 h-3.5" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setViewMode('list')}
-                  aria-label="List view" aria-pressed={viewMode === 'list'}
-                  className={`p-2.5 sm:p-1.5 rounded-lg transition-colors cursor-pointer ${
-                    viewMode === 'list' ? 'bg-white text-[#801424] shadow-xs' : 'text-gray-500 hover:text-gray-900'
+                  aria-label="List view"
+                  aria-pressed={viewMode === 'list'}
+                  className={`w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-sm transition-colors cursor-pointer ${
+                    viewMode === 'list' ? 'bg-white text-[#801424] shadow-xs' : 'text-[#5C554E] hover:text-[#1A1715]'
                   }`}
                   title="List View"
                 >
@@ -391,20 +419,21 @@ export default function ShopDirectoryPage() {
         {loading ? (
           <div className="py-20 flex flex-col justify-center items-center space-y-4">
             <div className="w-10 h-10 border-4 border-[#801424] border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-500">{t.loadingText}</p>
+            <p className="text-sm text-[#5C554E]">{t.loadingText}</p>
           </div>
         ) : filteredStores.length === 0 ? (
-          <div className="bg-white rounded-3xl border border-gray-200/80 p-12 text-center space-y-4 max-w-md mx-auto shadow-sm">
-            <div className="w-16 h-16 bg-red-50 text-[#801424] rounded-full flex items-center justify-center mx-auto text-2xl">
+          <div className="bg-white rounded-md border border-[#1A1715]/12 p-12 text-center space-y-4 max-w-md mx-auto">
+            <div className="w-14 h-14 bg-[#F1EBE1] text-[#801424] rounded-md flex items-center justify-center mx-auto text-2xl">
               <FaStore />
             </div>
-            <h3 className="text-xl font-bold text-gray-900" style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}>
+            <h3 className="text-xl font-normal text-[#1A1715]" style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}>
               {t.emptyTitle}
             </h3>
-            <p className="text-sm text-gray-500 leading-relaxed">
+            <p className="text-sm text-[#5C554E] leading-relaxed">
               {t.emptyText}
             </p>
             <button
+              type="button"
               onClick={handleResetFilters}
               className="btn-primary text-xs"
             >
@@ -416,150 +445,159 @@ export default function ShopDirectoryPage() {
             {filteredStores.map((store, index) => (
               <motion.div
                 key={store.id}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: index * 0.03 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.2), ease: [0.22, 1, 0.36, 1] }}
                 className="h-full"
               >
-                <Link
-                  to={`/shops/details/${store.slug}`}
-                  className="group bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between h-full cursor-pointer !no-underline text-inherit block"
-                >
-                  {/* Cover Header */}
-                  <div className="relative h-48 w-full overflow-hidden bg-gray-100">
-                    <StoreVisual src={store.cover?.data?.full_url} alt={store.name} category={store.categorySlug || store.category} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
-
-                    <span className="absolute top-3 right-3 text-[11px] font-semibold text-gray-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-xs border border-gray-200/80 flex items-center gap-1">
-                      <FaMapMarkerAlt className="w-2.5 h-2.5 text-[#801424]" />
-                      {store.floor || t.fallbackFloor}
-                    </span>
-
-                    <span className="absolute bottom-3 left-3 text-[10px] font-bold uppercase tracking-widest text-white bg-[#801424]/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full shadow-xs">
-                      {store.category || store.type?.toUpperCase()}
-                    </span>
-
-                    {store.featured && (
-                      <span className="absolute top-3 left-3 text-[10px] font-bold text-amber-900 bg-amber-100/95 backdrop-blur-md px-2 py-0.5 rounded-full shadow-xs border border-amber-300 flex items-center gap-1">
-                        <FaCheckCircle className="w-2.5 h-2.5 text-amber-700" />
-                        {t.featuredBadge}
-                      </span>
-                    )}
+                <div className="group relative bg-white rounded-md border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors overflow-hidden flex flex-col justify-between h-full">
+                  {/* Cover Header (clean photography without badge soup) */}
+                  <div className="relative h-48 w-full overflow-hidden bg-[#E6DDD0]">
+                    <StoreVisual
+                      src={store.cover?.data?.full_url}
+                      alt={store.name}
+                      category={store.categorySlug || store.category}
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                   </div>
 
                   {/* Card Content */}
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                     <div>
+                      <div className="text-[11px] uppercase tracking-[0.12em] text-[#5C554E] font-medium flex flex-wrap items-center gap-x-2 mb-2.5">
+                        <span className="text-[#801424] font-semibold">{store.floor || t.fallbackFloor}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{store.category || store.type?.toUpperCase()}</span>
+                        {store.featured && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-[#A6844E] font-semibold inline-flex items-center gap-1">
+                              <FaCheckCircle className="w-2.5 h-2.5" />
+                              {t.featuredBadge}
+                            </span>
+                          </>
+                        )}
+                      </div>
+
                       <div className="flex items-start gap-3 mb-2">
-                        <div className="w-11 h-11 rounded-xl overflow-hidden border border-gray-200 bg-white flex-shrink-0 shadow-xs">
-                          <StoreVisual variant="logo" src={store.logo?.data?.full_url} alt={`${store.name} logo`} category={store.categorySlug || store.category} className="w-full h-full object-cover" />
+                        <div className="w-11 h-11 rounded-md overflow-hidden border border-[#1A1715]/12 bg-white flex-shrink-0">
+                          <StoreVisual
+                            variant="logo"
+                            src={store.logo?.data?.full_url}
+                            alt={`${store.name} logo`}
+                            category={store.categorySlug || store.category}
+                            className="w-full h-full object-cover"
+                          />
                         </div>
-                        <div className="flex-1">
+                        <div className="flex-1 min-w-0">
                           <h3
-                            className="text-lg font-bold text-gray-900 group-hover:text-[#801424] transition-colors leading-snug"
+                            className="text-lg font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug"
                             style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                           >
-                            {store.name}
+                            <Link
+                              to={`/shops/details/${store.slug}`}
+                              className="after:absolute after:inset-0 focus:outline-none !no-underline"
+                            >
+                              {store.name}
+                            </Link>
                           </h3>
                           {store.unitNumber && (
-                            <p className="text-[11px] text-gray-500 font-medium">{store.unitNumber}</p>
+                            <p className="text-[11px] text-[#5C554E] font-medium">Unit {store.unitNumber}</p>
                           )}
                         </div>
                       </div>
 
                       {store.subtitle && (
-                        <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mt-1">{store.subtitle}</p>
-                      )}
-
-                      {store.tags && store.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-3">
-                          {store.tags.slice(0, 3).map((tag, tIdx) => (
-                            <span key={tIdx} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium">
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
+                        <p className="text-xs text-[#5C554E] line-clamp-2 leading-relaxed mt-1">{store.subtitle}</p>
                       )}
                     </div>
 
                     {/* Card Footer */}
-                    <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <div className="pt-3 border-t border-[#1A1715]/10 flex items-center justify-between text-xs">
                       {store.operation_hours ? (
-                        <div className="flex items-center text-[11px] text-gray-500 gap-1">
+                        <div className="flex items-center text-[11px] text-[#5C554E] gap-1.5">
                           <FaClock className="w-3 h-3 text-[#801424]" />
                           <span>{store.operation_hours.split(';')[0]}</span>
                         </div>
                       ) : (
-                        <div className="flex items-center text-[11px] text-gray-500 gap-1">
+                        <div className="flex items-center text-[11px] text-[#5C554E] gap-1.5">
                           <FaMapMarkerAlt className="w-3 h-3 text-[#801424]" />
                           <span>{t.fallbackLocation}</span>
                         </div>
                       )}
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2">
                         {store.contact_number && (
                           <a
                             href={`tel:${store.contact_number}`}
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-gray-500 hover:text-[#801424] transition-colors p-2.5 -m-1.5"
+                            className="relative z-10 w-10 h-10 -my-2 flex items-center justify-center rounded-md text-[#5C554E] hover:text-[#801424] hover:bg-[#F1EBE1] transition-colors"
+                            aria-label={`Call ${store.name}`}
                             title={`Call ${store.name}`}
                           >
-                            <FaPhoneAlt className="w-3 h-3" />
+                            <FaPhoneAlt className="w-3.5 h-3.5" />
                           </a>
                         )}
-                        <span
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#801424] group-hover:translate-x-0.5 transition-all"
-                        >
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#801424]">
                           <span>{t.exploreLabel}</span>
-                          <FaArrowRight className="w-3 h-3" />
+                          <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                         </span>
                       </div>
                     </div>
                   </div>
-                </Link>
+                </div>
               </motion.div>
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-gray-200/90 shadow-sm overflow-hidden divide-y divide-gray-100">
+          <div className="bg-white rounded-md border border-[#1A1715]/12 overflow-hidden divide-y divide-[#1A1715]/10">
             {filteredStores.map((store) => (
-              <Link
+              <div
                 key={store.id}
-                to={`/shops/details/${store.slug}`}
-                className="p-4 sm:p-5 hover:bg-gray-50/80 active:bg-gray-50 transition-colors flex items-center justify-between gap-3 sm:gap-4 group !no-underline text-inherit cursor-pointer"
+                className="relative p-4 sm:p-5 hover:bg-[#FAF7F2] transition-colors flex items-center justify-between gap-3 sm:gap-4 group"
               >
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden border border-gray-200 bg-white flex-shrink-0 shadow-xs">
-                    <StoreVisual variant="logo" src={store.logo?.data?.full_url} alt={`${store.name} logo`} category={store.categorySlug || store.category} className="w-full h-full object-cover" />
+                  <div className="w-12 h-12 rounded-md overflow-hidden border border-[#1A1715]/12 bg-white flex-shrink-0">
+                    <StoreVisual
+                      variant="logo"
+                      src={store.logo?.data?.full_url}
+                      alt={`${store.name} logo`}
+                      category={store.categorySlug || store.category}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span
-                        className="text-base font-bold text-gray-900 group-hover:text-[#801424] transition-colors"
+                      <Link
+                        to={`/shops/details/${store.slug}`}
+                        className="after:absolute after:inset-0 text-base font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors !no-underline"
                         style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                       >
                         {store.name}
-                      </span>
+                      </Link>
                       {store.featured && (
-                        <span className="hidden sm:inline text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300">
-                          {t.featuredBadge}
+                        <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider text-[#A6844E]">
+                          · {t.featuredBadge}
                         </span>
                       )}
-                      <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-[#801424] bg-red-50 px-2 py-0.5 rounded-md border border-red-200">
+                      <span className="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider text-[#801424] bg-[#F1EBE1] px-2 py-0.5 rounded-sm">
                         {store.category || store.type}
                       </span>
                     </div>
-                    <p className="sm:hidden text-[11px] font-bold uppercase tracking-wider text-[#801424] truncate">{store.category || store.type}</p>
-                    {store.subtitle && <p className="hidden sm:block text-xs text-gray-600 line-clamp-1">{store.subtitle}</p>}
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500 pt-0.5">
-                      <span className="flex items-center gap-1 font-medium text-gray-700">
+                    <p className="sm:hidden text-[11px] font-semibold uppercase tracking-wider text-[#801424] truncate">
+                      {store.category || store.type}
+                    </p>
+                    {store.subtitle && (
+                      <p className="hidden sm:block text-xs text-[#5C554E] line-clamp-1">{store.subtitle}</p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5C554E] pt-0.5">
+                      <span className="flex items-center gap-1 font-medium text-[#1A1715]">
                         <FaMapMarkerAlt className="w-2.5 h-2.5 text-[#801424]" />
                         {store.floor} {store.unitNumber ? `(${store.unitNumber})` : ''}
                       </span>
                       {store.operation_hours && (
                         <span className="hidden sm:flex items-center gap-1">
-                          <FaClock className="w-2.5 h-2.5 text-gray-400" />
+                          <FaClock className="w-2.5 h-2.5 text-[#5C554E]" />
                           {store.operation_hours.split(';')[0]}
                         </span>
                       )}
@@ -567,12 +605,12 @@ export default function ShopDirectoryPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-3 flex-shrink-0">
+                <div className="flex items-center justify-end gap-2 flex-shrink-0">
                   {store.contact_number && (
                     <a
                       href={`tel:${store.contact_number}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="hidden sm:inline-flex p-2 text-gray-500 hover:text-[#801424] hover:bg-red-50 rounded-lg transition-colors"
+                      className="relative z-10 inline-flex w-10 h-10 items-center justify-center text-[#5C554E] hover:text-[#801424] hover:bg-[#F1EBE1] rounded-md transition-colors"
+                      aria-label={`Call ${store.name}`}
                       title={`Call ${store.name}`}
                     >
                       <FaPhoneAlt className="w-3.5 h-3.5" />
@@ -584,9 +622,9 @@ export default function ShopDirectoryPage() {
                       <FaArrowRight className="w-2.5 h-2.5" />
                     </span>
                   </span>
-                  <FaArrowRight className="sm:hidden w-3.5 h-3.5 text-gray-400 group-active:text-[#801424]" aria-hidden />
+                  <FaArrowRight className="sm:hidden w-3.5 h-3.5 text-[#5C554E]" aria-hidden />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         )}

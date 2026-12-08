@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2ECE2" />
+      <stop offset="100%" stop-color="#DFD5C5" />
+    </linearGradient>
+    <radialGradient id="glow2" cx="48%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#FAF7F2" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#DFD5C5" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="suit2" x1="200" y1="220" x2="200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D2252" />
+      <stop offset="100%" stop-color="#121536" />
+    </linearGradient>
+    <linearGradient id="head2" x1="170" y1="78" x2="232" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E415C" />
+      <stop offset="100%" stop-color="#25273D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="400" height="400" fill="url(#bg2)" />
+  <rect width="400" height="400" fill="url(#glow2)" />
+
+  <!-- Subtle architectural frame hairline -->
+  <rect x="18" y="18" width="364" height="364" stroke="#1A1715" stroke-opacity="0.08" stroke-width="1" />
+
+  <!-- Neck shadow -->
+  <path d="M175 198 C175 218, 173 232, 168 244 L232 244 C227 232, 225 218, 225 198 Z" fill="#25273D" />
+
+  <!-- Head silhouette -->
+  <path d="M200 80 C169 80, 149 102, 149 135 C149 168, 167 202, 200 202 C233 202, 251 168, 251 135 C251 102, 231 80, 200 80 Z" fill="url(#head2)" />
+
+  <!-- Tailored PTM navy suit torso & shoulders -->
+  <path d="M48 400 C52 326, 78 286, 134 264 L172 246 L200 328 L228 246 L266 264 C322 286, 348 326, 352 400 Z" fill="url(#suit2)" />
+
+  <!-- Crisp ivory shirt V-front -->
+  <path d="M171 244 L200 338 L229 244 L216 234 L184 234 Z" fill="#FAF7F2" />
+
+  <!-- Shirt collar points -->
+  <path d="M179 232 L198 258 L171 264 Z" fill="#EEE8DE" />
+  <path d="M221 232 L202 258 L229 264 Z" fill="#EEE8DE" />
+
+  <!-- Muted brass silk tie -->
+  <path d="M193 252 L207 252 L205 268 L195 268 Z" fill="#826537" />
+  <path d="M195 268 L205 268 L209 320 L200 338 L191 320 Z" fill="#A6844E" />
+
+  <!-- Tailored notched navy lapels -->
+  <path d="M172 246 L146 262 L156 280 L142 290 L196 348 L200 338 L168 258 Z" fill="#272D6B" />
+  <path d="M228 246 L254 262 L244 280 L258 290 L204 348 L200 338 L232 258 Z" fill="#272D6B" />
+
+  <!-- Subtle pocket square -->
+  <path d="M254 334 L286 326 L284 338 L254 338 Z" fill="#FAF7F2" fill-opacity="0.92" />
+  <line x1="252" y1="339" x2="290" y2="339" stroke="#0E1029" stroke-width="1.5" />
+</svg>

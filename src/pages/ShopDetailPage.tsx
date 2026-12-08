@@ -103,7 +103,7 @@ export default function ShopDetailPage() {
   ].filter((s): s is { url: string; icon: typeof FaGlobe; label: string } => Boolean(s.url && s.url.trim()));
 
   return (
-    <div className="min-h-screen font-montserrat bg-neutral-50/50 text-gray-900 pb-[76px] lg:pb-0">
+    <div className="min-h-screen font-sans-ui bg-[#FAF7F2] text-[#1A1715] pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0">
       <NavigationBar />
 
       <PageHeader
@@ -130,7 +130,7 @@ export default function ShopDetailPage() {
         </div>
 
         {/* Phones: the photo comes first, it's what people recognise the shop by. */}
-        <div className="lg:hidden mb-5 rounded-2xl overflow-hidden border border-gray-200/80 shadow-sm aspect-[16/10] bg-gray-100">
+        <div className="lg:hidden mb-5 rounded-md overflow-hidden border border-[#1A1715]/12 aspect-[16/10] bg-[#E6DDD0]">
           <StoreVisual eager src={shop.cover?.data?.full_url || shop.logo?.data?.full_url} alt={shop.name} category={shop.categorySlug || shop.category} className="w-full h-full object-cover" />
         </div>
 
@@ -139,27 +139,30 @@ export default function ShopDetailPage() {
           {/* Left Column: Details & Description */}
           <div className="lg:col-span-7 space-y-6 lg:space-y-8">
             
-            <div className="bg-white p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-xs space-y-5 sm:space-y-6">
+            <div className="bg-white p-5 sm:p-10 rounded-md border border-[#1A1715]/12 space-y-5 sm:space-y-6">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 pb-5 sm:pb-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 font-arizona-flare">
-                    {shop.name}
-                  </h2>
-                  {shop.subtitle && (
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#801424] mt-1">
-                      {shop.subtitle}
-                    </p>
+              {/* Concise Location, Unit & Category Metadata Row (avoids repeating PageHeader title/subtitle) */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1A1715]/10 pb-5">
+                <div className="flex items-center gap-3">
+                  {shop.logo?.data?.full_url && (
+                    <div className="w-12 h-12 rounded-md overflow-hidden border border-[#1A1715]/12 bg-white flex-shrink-0">
+                      <StoreVisual variant="logo" src={shop.logo?.data?.full_url} alt={`${shop.name} logo`} category={shop.categorySlug || shop.category} className="w-full h-full object-cover" />
+                    </div>
                   )}
+                  <div>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#801424] block">
+                      {shop.category || shop.type}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-[#801424] text-xs font-bold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#F1EBE1] border border-[#1A1715]/12 text-[#801424] text-xs font-semibold">
                     <FaMapMarkerAlt className="w-3.5 h-3.5" />
                     <span>{fill(t.floorLabel, { floor: shop.floor || t.floorFallback })}</span>
                   </div>
                   {shop.unitNumber && t.unitLabel && (
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-gray-700 text-xs font-bold">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FAF7F2] border border-[#1A1715]/12 text-[#1A1715] text-xs font-semibold">
                       <span>{fill(t.unitLabel, { unit: shop.unitNumber })}</span>
                     </div>
                   )}
@@ -167,16 +170,16 @@ export default function ShopDetailPage() {
               </div>
 
               {/* Description */}
-              <div className="cms-prose cms-prose-sm text-gray-600">
+              <div className="cms-prose cms-prose-sm text-[#3D3833]">
                 <div dangerouslySetInnerHTML={{ __html: shop.store_description || fill(t.descriptionFallback, { name: shop.name }) }} />
               </div>
 
               {/* Tags */}
               {tags.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  {t.tagsHeading && <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mr-2">{t.tagsHeading}</span>}
+                  {t.tagsHeading && <span className="text-xs font-bold uppercase tracking-wider text-[#5C554E] mr-2">{t.tagsHeading}</span>}
                   {tags.map((tag, i) => (
-                    <span key={i} className="text-[11px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium">
+                    <span key={i} className="text-[11px] bg-[#F1EBE1] text-[#3D3833] px-2.5 py-0.5 rounded-sm font-medium">
                       #{tag}
                     </span>
                   ))}
@@ -185,8 +188,8 @@ export default function ShopDetailPage() {
 
               {/* Social Channels */}
               {socials.length > 0 && (
-                <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-gray-400 mr-2">{t.connectLabel}</span>
+                <div className="pt-4 border-t border-[#1A1715]/10 flex flex-wrap items-center gap-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#5C554E] mr-2">{t.connectLabel}</span>
                   {socials.map(({ url, icon: Icon, label }) => (
                     <a
                       key={label}
@@ -195,7 +198,7 @@ export default function ShopDetailPage() {
                       rel="noopener noreferrer"
                       aria-label={`${shop.name} ${label}`}
                       title={label}
-                      className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-700 hover:text-[#801424] hover:bg-red-50 transition-colors"
+                      className="w-10 h-10 rounded-md bg-[#FAF7F2] border border-[#1A1715]/15 flex items-center justify-center text-[#1A1715] hover:text-[#801424] hover:border-[#801424]/40 transition-colors"
                     >
                       <Icon className="w-4 h-4" />
                     </a>
@@ -206,17 +209,17 @@ export default function ShopDetailPage() {
             </div>
 
             {/* Practical Info Card */}
-            <div className="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
-              <h3 className="text-base font-bold text-gray-900 font-arizona-flare uppercase tracking-wider">
+            <div className="bg-white p-5 sm:p-8 rounded-md border border-[#1A1715]/12 space-y-4">
+              <h3 className="text-base font-normal text-[#1A1715] font-arizona-flare uppercase tracking-wider">
                 {t.infoHeading}
               </h3>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
                 {hours && (
-                  <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-                    <span className="font-semibold text-gray-500 uppercase tracking-wider block">{t.hoursLabel}</span>
+                  <div className="p-4 rounded-md bg-[#FAF7F2] border border-[#1A1715]/10 space-y-1">
+                    <span className="font-semibold text-[#5C554E] uppercase tracking-wider block">{t.hoursLabel}</span>
                     {hours.split(';').map((line, i) => (
-                      <p key={i} className="font-bold text-gray-800">
+                      <p key={i} className="font-semibold text-[#1A1715]">
                         {line.trim()}
                       </p>
                     ))}
@@ -224,9 +227,9 @@ export default function ShopDetailPage() {
                 )}
 
                 {phone && (
-                  <div className="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-                    <span className="font-semibold text-gray-500 uppercase tracking-wider block">{t.phoneLabel}</span>
-                    <p className="font-bold text-[#801424]">
+                  <div className="p-4 rounded-md bg-[#FAF7F2] border border-[#1A1715]/10 space-y-1">
+                    <span className="font-semibold text-[#5C554E] uppercase tracking-wider block">{t.phoneLabel}</span>
+                    <p className="font-semibold text-[#801424]">
                       {phone}
                     </p>
                   </div>
@@ -266,26 +269,26 @@ export default function ShopDetailPage() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Primary Cover Image */}
-            <div className="hidden lg:block bg-white p-3 rounded-3xl border border-gray-200/80 shadow-md overflow-hidden aspect-[4/3] group">
-              <StoreVisual src={shop.cover?.data?.full_url || shop.logo?.data?.full_url} alt={shop.name} category={shop.categorySlug || shop.category} className="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition-transform duration-500" />
+            <div className="hidden lg:block bg-white p-2.5 rounded-md border border-[#1A1715]/12 overflow-hidden aspect-[4/3] group">
+              <StoreVisual src={shop.cover?.data?.full_url || shop.logo?.data?.full_url} alt={shop.name} category={shop.categorySlug || shop.category} className="w-full h-full object-cover rounded-sm group-hover:scale-[1.03] transition-transform duration-500" />
             </div>
 
             {/* Gallery Grid if available */}
             {gallery.length > 0 && (
-              <div className="bg-white p-5 sm:p-6 rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-xs space-y-4">
-                <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
+              <div className="bg-white p-5 sm:p-6 rounded-md border border-[#1A1715]/12 space-y-4">
+                <h4 className="text-xs font-bold text-[#1A1715] uppercase tracking-wider">
                   {t.galleryHeading}
                 </h4>
                 <div className="grid grid-cols-2 gap-3">
                   {gallery.map((image, index) => (
                     <div
                       key={index}
-                      className="rounded-xl overflow-hidden aspect-square bg-gray-100 border border-gray-200"
+                      className="rounded-sm overflow-hidden aspect-square bg-[#E6DDD0] border border-[#1A1715]/10"
                     >
                       <img loading="lazy" decoding="async"
                         src={image.directus_files_id.data.full_url}
                         alt={`${shop.name} photo ${index + 1}`}
-                        className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   ))}
@@ -294,10 +297,9 @@ export default function ShopDetailPage() {
             )}
 
             {/* Wayfinding Card */}
-            <div className="bg-gradient-to-br from-gray-900 to-gray-950 text-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xl space-y-4">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-red-400">{t.mapEyebrow}</span>
-              <h3 className="text-xl font-bold font-arizona-flare">{t.mapHeading}</h3>
-              <p className="text-xs text-gray-300 leading-relaxed">
+            <div className="bg-[#1E1916] text-[#FAF7F2] p-6 sm:p-8 rounded-md border border-[#A6844E]/25 space-y-4">
+              <h3 className="text-xl font-normal font-arizona-flare">{t.mapHeading}</h3>
+              <p className="text-xs text-[#FAF7F2]/80 leading-relaxed">
                 {fill(t.mapText, { name: shop.name })}
               </p>
               <Link
@@ -315,7 +317,7 @@ export default function ShopDetailPage() {
       </section>
 
       {/* Phones: the two things a visitor in the mall wants, always in reach. */}
-      <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-[0_-6px_20px_rgba(0,0,0,0.06)] flex gap-2.5">
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#1A1715]/12 shadow-[0_-4px_16px_rgba(26,23,21,0.08)] flex gap-2.5">
         <Link to={mapHref} className="btn-primary flex-1 min-w-0 justify-center">
           <FaMapMarkerAlt className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">{t.mapButton}</span>

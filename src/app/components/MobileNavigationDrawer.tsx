@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useMenuItems } from './navData';
 import { useSiteNav, useMallHours } from '@/content/blocks/site';
 import { CmsLink } from '@/content/CmsLink';
+import { getMallLiveStatus } from '@/lib/mallStatus';
 
 interface MobileNavigationDrawerProps {
   isOpen: boolean;
@@ -16,10 +17,14 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
   const hours = useMallHours();
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const location = useLocation();
+  const liveStatus = getMallLiveStatus();
+
+  const onCloseRef = React.useRef(onClose);
+  onCloseRef.current = onClose;
 
   // Close menu on route change
   useEffect(() => {
-    onClose();
+    onCloseRef.current();
   }, [location.pathname]);
 
   // Lock body scroll when drawer is open
@@ -59,7 +64,7 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#14110F]/60 backdrop-blur-xs"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -69,51 +74,54 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
-            transition={{ type: 'spring', damping: 26, stiffness: 260 }}
-            className="relative w-[86vw] max-w-sm sm:max-w-md h-full h-[100dvh] bg-white text-gray-900 shadow-2xl flex flex-col z-10 overflow-hidden"
-            style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+            className="relative w-[86vw] max-w-sm sm:max-w-md h-full h-[100dvh] bg-[#FAF7F2] text-[#1A1715] shadow-2xl flex flex-col z-10 overflow-hidden"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
           >
+            <div className="ptm-dhaka-trim flex-shrink-0" aria-hidden="true" />
+
             {/* Drawer Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-gray-50/90 flex-shrink-0">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1A1715]/10 bg-[#F1EBE1] flex-shrink-0">
               <Link to="/" onClick={onClose} className="flex items-center no-underline">
-                <img loading="lazy" decoding="async"
+                <img
+                  loading="lazy"
+                  decoding="async"
                   src={nav.logoUrl}
                   alt={nav.logoAlt}
-                  className="h-10 sm:h-12 w-auto object-contain"
+                  className="h-10 sm:h-11 w-auto object-contain"
                 />
               </Link>
 
               <button
+                type="button"
                 onClick={onClose}
-                className="p-2 rounded-full text-gray-600 hover:text-red-700 hover:bg-gray-200/70 transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-md text-[#1A1715] hover:text-[#801424] hover:bg-[#1A1715]/8 transition-colors cursor-pointer flex items-center justify-center"
                 aria-label="Close menu"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
             {/* Quick Status / Mall Timings Badge */}
-            <div
-              className="px-5 py-2.5 bg-red-50/60 border-b border-red-100 flex items-center justify-between text-xs flex-shrink-0"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
-            >
-              <div className="flex items-center gap-1.5 text-red-800 font-semibold">
-                <svg className="w-3.5 h-3.5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+            <div className="px-5 py-2.5 bg-[#F1EBE1]/60 border-b border-[#1A1715]/10 flex items-center justify-between gap-2 text-xs flex-shrink-0">
+              <div className="flex items-center gap-2 text-[#1A1715] font-medium">
+                <span
+                  className={`w-2 h-2 rounded-full flex-shrink-0 ${
+                    liveStatus.isOpen ? 'bg-emerald-600' : 'bg-amber-600'
+                  }`}
+                  aria-hidden="true"
+                />
                 <span>{hours.todayHours}</span>
               </div>
-              {hours.badge && (
-              <span className="text-[11px] font-bold text-red-700 uppercase tracking-wider bg-red-100/80 px-2 py-0.5 rounded-full">
-                {hours.badge}
+              <span className="text-[11px] font-semibold text-[#801424] uppercase tracking-wider">
+                {hours.badge || liveStatus.label}
               </span>
-              )}
             </div>
 
             {/* Navigation List (Scrollable) */}
-            <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
+            <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-1">
               {menuItems.map((item) => {
                 const hasSub = !!item.subGroups;
                 const isSubOpen = openSubmenu === item.label;
@@ -125,43 +133,45 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
                       key={item.label}
                       href={item.href || '#'}
                       onClick={onClose}
-                      className={`flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm tracking-wider transition-all no-underline ${
+                      className={`flex items-center justify-between px-4 py-3.5 rounded-md font-semibold text-sm tracking-[0.06em] uppercase transition-colors no-underline ${
                         isCurrent
-                          ? 'bg-red-700 text-white shadow-md'
-                          : 'text-gray-800 hover:text-red-700 hover:bg-gray-100'
+                          ? 'bg-[#801424] text-[#FAF7F2]'
+                          : 'text-[#1A1715] hover:text-[#801424] hover:bg-[#F1EBE1]'
                       }`}
                     >
-                      <span>{item.label.toUpperCase()}</span>
+                      <span>{item.label}</span>
                       <svg
-                        className={`w-4 h-4 ${isCurrent ? 'text-white' : 'text-gray-400'}`}
+                        className={`w-4 h-4 ${isCurrent ? 'text-[#FAF7F2]' : 'text-[#5C554E]'}`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </CmsLink>
                   );
                 }
 
                 return (
-                  <div key={item.label} className="rounded-xl overflow-hidden border border-gray-100 bg-gray-50/50">
+                  <div key={item.label} className="rounded-md overflow-hidden border border-[#1A1715]/10 bg-[#F1EBE1]/45">
                     <button
+                      type="button"
                       onClick={() => setOpenSubmenu(isSubOpen ? null : item.label)}
-                      className={`w-full flex items-center justify-between px-4 py-3 font-bold text-sm tracking-wider transition-colors cursor-pointer ${
-                        isSubOpen ? 'text-red-700 bg-red-50/70' : 'text-gray-800 hover:text-red-700 hover:bg-gray-100/60'
+                      aria-expanded={isSubOpen}
+                      className={`w-full flex items-center justify-between px-4 py-3.5 font-semibold text-sm tracking-[0.06em] uppercase transition-colors cursor-pointer ${
+                        isSubOpen ? 'text-[#801424] bg-[#F1EBE1]' : 'text-[#1A1715] hover:text-[#801424] hover:bg-[#F1EBE1]/80'
                       }`}
                     >
-                      <span>{item.label.toUpperCase()}</span>
+                      <span>{item.label}</span>
                       <svg
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isSubOpen ? 'rotate-180 text-red-700' : 'text-gray-500'
+                          isSubOpen ? 'rotate-180 text-[#801424]' : 'text-[#5C554E]'
                         }`}
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
 
@@ -172,15 +182,12 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.2 }}
-                          className="overflow-hidden bg-white px-3 py-2 space-y-3 border-t border-gray-100"
+                          className="overflow-hidden bg-[#FAF7F2] px-3 py-2.5 space-y-3 border-t border-[#1A1715]/10"
                         >
                           {item.subGroups?.map((group, gIdx) => (
                             <div key={gIdx} className="space-y-1">
                               {group.title && (
-                                <div
-                                  className="text-[11px] font-bold tracking-widest text-red-700 uppercase pt-1 pb-1 px-2 border-b border-gray-100"
-                                  style={{ fontFamily: "'Montserrat', sans-serif" }}
-                                >
+                                <div className="text-[11px] font-bold tracking-[0.12em] text-[#801424] uppercase pt-1 pb-1.5 px-2.5 border-b border-[#1A1715]/10">
                                   {group.title}
                                 </div>
                               )}
@@ -190,9 +197,9 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
                                     key={subItem.label}
                                     href={subItem.href}
                                     onClick={onClose}
-                                    className="flex items-center px-3 py-2.5 text-sm text-gray-700 hover:text-red-700 hover:bg-red-50/60 rounded-lg font-medium transition-colors no-underline"
+                                    className="flex items-center px-3 py-2.5 text-sm text-[#3D3833] hover:text-[#801424] hover:bg-[#F1EBE1]/70 rounded-md font-medium transition-colors no-underline"
                                   >
-                                    <span className="w-1.5 h-1.5 rounded-full bg-red-600 mr-2 flex-shrink-0" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#801424] mr-2.5 flex-shrink-0" />
                                     <span>{subItem.label}</span>
                                   </CmsLink>
                                 ))}
@@ -208,14 +215,11 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
             </nav>
 
             {/* Bottom Quick Action Footer */}
-            <div
-              className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-gray-200 bg-gray-50 flex flex-col gap-2 flex-shrink-0"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
-            >
+            <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#1A1715]/10 bg-[#F1EBE1] flex flex-col gap-2.5 flex-shrink-0">
               <CmsLink
                 href={nav.mapLink}
                 onClick={onClose}
-                className="btn-primary w-full text-center py-2.5 justify-center flex items-center gap-2"
+                className="btn-primary w-full text-center justify-center flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -223,9 +227,9 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
                 </svg>
                 <span>{nav.drawerMapLabel}</span>
               </CmsLink>
-              <div className="flex items-center justify-between text-xs text-gray-600 px-1 pt-1">
+              <div className="flex items-center justify-between text-xs text-[#5C554E] px-1">
                 <span>{nav.drawerLocation}</span>
-                <CmsLink href={nav.drawerContactLink} onClick={onClose} className="text-red-700 font-bold hover:underline">
+                <CmsLink href={nav.drawerContactLink} onClick={onClose} className="text-[#801424] font-semibold hover:underline py-1">
                   {nav.drawerContactLabel}
                 </CmsLink>
               </div>

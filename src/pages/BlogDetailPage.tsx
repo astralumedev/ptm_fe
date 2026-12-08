@@ -103,13 +103,11 @@ export default function BlogDetailPage() {
   }
 
   return (
-    <div className="font-montserrat min-h-screen bg-neutral-50/50 text-gray-900">
+    <div className="font-sans-ui min-h-screen bg-[#FAF7F2] text-[#1A1715]">
       <NavigationBar />
 
       <PageHeader
         title={blog.title}
-        subtitle={c.subtitle}
-        badge={c.badge}
         breadcrumbs={[
           { label: c.breadcrumbParent, href: '/latest#blogs' },
           { label: blog.title }
@@ -128,14 +126,10 @@ export default function BlogDetailPage() {
               <FaArrowLeft className="w-3.5 h-3.5" />
               <span>{c.backLink}</span>
             </Link>
-
-            <span className="hidden sm:inline text-xs font-semibold text-gray-400">
-              {c.sideLabel}
-            </span>
           </div>
 
           {/* Article Header Card */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80 p-5 sm:p-12 shadow-sm space-y-6 sm:space-y-8">
+          <div className="bg-white rounded-md border border-[#1A1715]/12 p-5 sm:p-12 space-y-6 sm:space-y-8">
             
             {/* Meta tags */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-gray-500 pb-4 border-b border-gray-100">
@@ -155,7 +149,7 @@ export default function BlogDetailPage() {
 
             {/* Featured Image */}
             {blog.cover_image?.data?.full_url && (
-              <div className="-mx-5 sm:mx-0 sm:rounded-2xl overflow-hidden aspect-[16/9] sm:shadow-md border-y sm:border border-gray-100 bg-gray-100">
+              <div className="-mx-5 sm:mx-0 sm:rounded-md overflow-hidden aspect-[16/9] border-y sm:border border-[#1A1715]/10 bg-[#E6DDD0]">
                 <img loading="lazy" decoding="async"
                   src={blog.cover_image.data.full_url}
                   alt={blog.title}

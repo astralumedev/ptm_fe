@@ -144,7 +144,7 @@ export const LatestPage: React.FC = () => {
   const gridBlogs = blogs.slice(1);
 
   return (
-    <div className="min-h-screen bg-gray-50/50 flex flex-col" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1A1715] flex flex-col" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
       {/* Universal Mall Navigation Bar */}
       <NavigationBar />
 
@@ -171,22 +171,20 @@ export const LatestPage: React.FC = () => {
         {(activeTab === 'all' || activeTab === 'blogs') && (
           <section id="blogs" className="scroll-mt-24 space-y-8">
             {/* Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#1A1715]/12">
               <div>
-                <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-[#801424] uppercase mb-1">
-                  <FaBookOpen className="w-3.5 h-3.5" />
-                  <span>{c.blogsEyebrow}</span>
-                </div>
                 <h2
-                  className="text-2xl sm:text-3xl font-bold text-gray-900 uppercase tracking-wide"
+                  className="text-2xl sm:text-3xl font-normal text-[#1A1715] tracking-[-0.015em]"
                   style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                 >
                   {c.blogsHeading}
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-gray-500 max-w-md">
-                {c.blogsIntro}
-              </p>
+              {c.blogsIntro && (
+                <p className="text-xs sm:text-sm text-[#5C554E] max-w-md">
+                  {c.blogsIntro}
+                </p>
+              )}
             </div>
 
             {loadingBlogs ? (
@@ -204,7 +202,7 @@ export const LatestPage: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
-                    className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-md hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 group"
+                    className="bg-white rounded-md overflow-hidden border border-[#1A1715]/12 transition-colors grid grid-cols-1 lg:grid-cols-12 group"
                   >
                     <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-full overflow-hidden bg-gray-900">
                       <img loading="lazy" decoding="async"
@@ -278,7 +276,7 @@ export const LatestPage: React.FC = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1, duration: 0.4 }}
-                      className="bg-white rounded-2xl overflow-hidden border border-gray-200/80 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                      className="bg-white rounded-md overflow-hidden border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col justify-between group"
                     >
                       <div>
                         {/* Image */}
@@ -341,22 +339,20 @@ export const LatestPage: React.FC = () => {
         {(activeTab === 'all' || activeTab === 'events') && (
           <section id="events" className="scroll-mt-24 space-y-8">
             {/* Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#1A1715]/12">
               <div>
-                <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-blue-700 uppercase mb-1">
-                  <FaCalendarAlt className="w-3.5 h-3.5" />
-                  <span>{c.eventsEyebrow}</span>
-                </div>
                 <h2
-                  className="text-2xl sm:text-3xl font-bold text-gray-900 uppercase tracking-wide"
+                  className="text-2xl sm:text-3xl font-normal text-[#1A1715] tracking-[-0.015em]"
                   style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                 >
                   {c.eventsHeading}
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-gray-500 max-w-md">
-                {c.eventsIntro}
-              </p>
+              {c.eventsIntro && (
+                <p className="text-xs sm:text-sm text-[#5C554E] max-w-md">
+                  {c.eventsIntro}
+                </p>
+              )}
             </div>
 
             {/* Events Grid */}
@@ -371,7 +367,7 @@ export const LatestPage: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.4 }}
-                    className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row"
+                    className="bg-white rounded-md overflow-hidden border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col sm:flex-row"
                   >
                     {/* Left Event Image + Date Badge */}
                     <div className="sm:w-5/12 relative min-h-[220px] sm:min-h-full bg-gray-900 overflow-hidden">
@@ -476,22 +472,20 @@ export const LatestPage: React.FC = () => {
         {(activeTab === 'all' || activeTab === 'offers') && (
           <section id="offers" className="scroll-mt-24 space-y-8">
             {/* Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#1A1715]/12">
               <div>
-                <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-emerald-700 uppercase mb-1">
-                  <FaTags className="w-3.5 h-3.5" />
-                  <span>{c.offersEyebrow}</span>
-                </div>
                 <h2
-                  className="text-2xl sm:text-3xl font-bold text-gray-900 uppercase tracking-wide"
+                  className="text-2xl sm:text-3xl font-normal text-[#1A1715] tracking-[-0.015em]"
                   style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                 >
                   {c.offersHeading}
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-gray-500 max-w-md">
-                {c.offersIntro}
-              </p>
+              {c.offersIntro && (
+                <p className="text-xs sm:text-sm text-[#5C554E] max-w-md">
+                  {c.offersIntro}
+                </p>
+              )}
             </div>
 
             {/* Offer Cards Grid */}
@@ -506,7 +500,7 @@ export const LatestPage: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1, duration: 0.4 }}
-                    className="relative bg-white rounded-3xl overflow-hidden border border-gray-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                    className="relative bg-white rounded-md overflow-hidden border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col justify-between"
                   >
                     {/* Top Image + Discount Badge */}
                     <div className="relative aspect-16/9 bg-gray-900 overflow-hidden">
@@ -605,7 +599,7 @@ export const LatestPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200"
+              className="bg-[#FAF7F2] rounded-md max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#1A1715]/15"
             >
               <div className="relative aspect-16/9 bg-gray-900">
                 <img loading="lazy" decoding="async"

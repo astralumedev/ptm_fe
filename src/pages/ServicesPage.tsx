@@ -4,11 +4,9 @@ import { StoreVisual } from '@/app/components/StoreVisual';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  FaMapMarkerAlt,
   FaPhoneAlt,
   FaClock,
   FaArrowRight,
-  FaInfoCircle,
   FaEnvelope,
   FaHandshake,
   FaPaperPlane,
@@ -230,106 +228,92 @@ export default function ServicesPage() {
 
   const renderServiceCards = (stores: Store[]) =>
     stores.length === 0 ? (
-      <p className="py-8 text-center text-sm text-gray-500 bg-white rounded-2xl border border-dashed border-gray-200">{page.emptyText}</p>
+      <p className="py-8 text-center text-sm text-[#5C554E] bg-white rounded-md border border-dashed border-[#1A1715]/15">{page.emptyText}</p>
     ) : (
-    <div className="m-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="m-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" style={{ ['--rail-pad' as string]: '16px' }}>
       {stores.map((store, index) => (
         <motion.div
           key={store.id}
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
+          transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
           className="h-full"
         >
-          <Link
-            to={`/shops/details/${store.slug}`}
-            className="group bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between h-full cursor-pointer !no-underline text-inherit block"
-          >
-            <div className="relative h-44 w-full overflow-hidden bg-gray-100">
-              <StoreVisual src={store.cover?.data?.full_url} alt={store.name} category={store.categorySlug || store.category} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
-
-              <span className="absolute top-3 right-3 text-[11px] font-semibold text-gray-900 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full shadow-xs border border-gray-200/80 flex items-center gap-1">
-                <FaMapMarkerAlt className="w-2.5 h-2.5 text-[#801424]" />
-                {store.floor || '3rd Floor'}
-              </span>
-
-              <span className="absolute bottom-3 left-3 text-[10px] font-bold uppercase tracking-widest text-white bg-[#801424]/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full shadow-xs">
-                {store.category || 'Service'}
-              </span>
+          <div className="group relative bg-white rounded-md border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors overflow-hidden flex flex-col justify-between h-full">
+            <div className="relative h-44 w-full overflow-hidden bg-[#E6DDD0]">
+              <StoreVisual src={store.cover?.data?.full_url} alt={store.name} category={store.categorySlug || store.category} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
             </div>
 
             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div>
+                <div className="text-[11px] uppercase tracking-[0.12em] text-[#5C554E] font-medium flex flex-wrap items-center gap-x-2 mb-2.5">
+                  <span className="text-[#801424] font-semibold">{store.floor || '3rd Floor'}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{store.category || 'Service'}</span>
+                </div>
+
                 <div className="flex items-start gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden border border-gray-200 bg-white flex-shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-md overflow-hidden border border-[#1A1715]/12 bg-white flex-shrink-0">
                     <StoreVisual variant="logo" src={store.logo?.data?.full_url} alt={`${store.name} logo`} category={store.categorySlug || store.category} className="w-full h-full object-cover" />
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <h3
-                      className="text-base font-bold text-gray-900 group-hover:text-[#801424] transition-colors leading-snug"
+                      className="text-base font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug"
                       style={serif}
                     >
-                      {store.name}
+                      <Link
+                        to={`/shops/details/${store.slug}`}
+                        className="after:absolute after:inset-0 focus:outline-none !no-underline"
+                      >
+                        {store.name}
+                      </Link>
                     </h3>
                     {store.unitNumber && (
-                      <p className="text-[11px] text-gray-500 font-medium">{store.unitNumber}</p>
+                      <p className="text-[11px] text-[#5C554E] font-medium">Unit {store.unitNumber}</p>
                     )}
                   </div>
                 </div>
 
                 {store.subtitle && (
-                  <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mt-1">{store.subtitle}</p>
-                )}
-
-                {store.tags && store.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-3">
-                    {store.tags.slice(0, 3).map((tag, tIdx) => (
-                      <span key={tIdx} className="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-medium">
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-xs text-[#5C554E] line-clamp-2 leading-relaxed mt-1">{store.subtitle}</p>
                 )}
               </div>
 
-              <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-[#1A1715]/10 flex items-center justify-between text-xs">
                 {store.operation_hours && (
-                  <div className="flex items-center text-[11px] text-gray-500 gap-1">
+                  <div className="flex items-center text-[11px] text-[#5C554E] gap-1">
                     <FaClock className="w-3 h-3 text-[#801424]" />
                     <span>{store.operation_hours.split(';')[0]}</span>
                   </div>
                 )}
 
-                <div className="flex items-center gap-3 ml-auto">
+                <div className="flex items-center gap-2 ml-auto">
                   {store.contact_number && (
                     <a
                       href={`tel:${store.contact_number}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="text-gray-500 hover:text-[#801424] transition-colors p-2.5 -m-1.5"
+                      className="relative z-10 w-10 h-10 -my-2 flex items-center justify-center rounded-md text-[#5C554E] hover:text-[#801424] hover:bg-[#F1EBE1] transition-colors"
+                      aria-label={`Call ${store.name}`}
                       title={`Call ${store.name}`}
                     >
-                      <FaPhoneAlt className="w-3 h-3" />
+                      <FaPhoneAlt className="w-3.5 h-3.5" />
                     </a>
                   )}
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#801424] group-hover:translate-x-0.5 transition-all"
-                  >
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#801424]">
                     <span>{page.cardLinkLabel}</span>
-                    <FaArrowRight className="w-3 h-3" />
+                    <FaArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
               </div>
             </div>
-          </Link>
+          </div>
         </motion.div>
       ))}
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-gray-50/50 flex flex-col" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+    <div className="min-h-screen bg-[#FAF7F2] text-[#1A1715] flex flex-col" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
       {/* Navigation */}
       <NavigationBar />
 
@@ -351,23 +335,17 @@ export default function ServicesPage() {
         {/* One section per "Services" category */}
         {groups.map((group) => (
           <section key={group.cat.slug} id={group.id} className="scroll-mt-28 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#1A1715]/12">
               <div>
-                {group.eyebrow && (
-                  <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-[#801424] uppercase mb-1">
-                    <CmsIcon name={group.cat.icon} className="w-3.5 h-3.5" />
-                    <span>{group.eyebrow}</span>
-                  </div>
-                )}
                 <h2
-                  className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 uppercase tracking-wide"
+                  className="text-2xl sm:text-3xl md:text-4xl font-normal text-[#1A1715] tracking-[-0.015em]"
                   style={serif}
                 >
                   {group.heading}
                 </h2>
               </div>
               {group.intro && (
-                <p className="text-xs sm:text-sm text-gray-500 max-w-md">
+                <p className="text-xs sm:text-sm text-[#5C554E] max-w-md">
                   {group.intro}
                 </p>
               )}
@@ -384,43 +362,41 @@ export default function ServicesPage() {
         {/* MALL SERVICES, PARKING & GUEST CONVENIENCES */}
         {!amenities.hidden && (
         <section id={amenityId} className="scroll-mt-28 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#1A1715]/12">
             <div>
-              <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-[#801424] uppercase mb-1">
-                <FaInfoCircle className="w-3.5 h-3.5" />
-                <span>{amenities.eyebrow}</span>
-              </div>
               <h2
-                className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 uppercase tracking-wide"
+                className="text-2xl sm:text-3xl md:text-4xl font-normal text-[#1A1715] tracking-[-0.015em]"
                 style={serif}
               >
                 {amenities.heading}
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-gray-500 max-w-md">
-              {amenities.intro}
-            </p>
+            {amenities.intro && (
+              <p className="text-xs sm:text-sm text-[#5C554E] max-w-md">
+                {amenities.intro}
+              </p>
+            )}
           </div>
 
           {/* Amenities Breakdown */}
           {cards.length > 0 && (
-            <div className="m-rail grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="m-rail grid grid-cols-1 md:grid-cols-3 gap-6" style={{ ['--rail-pad' as string]: '16px' }}>
               {cards.map((card, idx) => {
                 const bullets = card.bullets || [];
                 const hasDetails = card.showHotline || card.hours;
                 return (
-                  <div key={idx} className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#801424] flex items-center justify-center text-xl">
+                  <div key={idx} className="bg-white rounded-md p-6 sm:p-8 border border-[#1A1715]/12 space-y-4">
+                    <div className="w-11 h-11 rounded-md bg-[#F1EBE1] text-[#801424] flex items-center justify-center text-lg">
                       <CmsIcon name={card.icon} fallback="info" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900" style={serif}>
+                    <h3 className="text-xl font-normal text-[#1A1715]" style={serif}>
                       {card.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
                       {card.body}
                     </p>
                     {bullets.length > 0 && (
-                      <ul className="text-xs text-gray-600 space-y-2 pt-2 border-t border-gray-100">
+                      <ul className="text-xs text-[#5C554E] space-y-2 pt-2 border-t border-[#1A1715]/10">
                         {bullets.map((b, bIdx) => (
                           <li key={bIdx} className="flex items-center gap-2">
                             <CmsIcon name={b.icon} fallback="star" className="w-3.5 h-3.5 text-[#801424]" /> {b.text}
@@ -429,10 +405,10 @@ export default function ServicesPage() {
                       </ul>
                     )}
                     {card.linkLabel && card.linkHref && (
-                      <div className="pt-2 border-t border-gray-100">
+                      <div className="pt-2 border-t border-[#1A1715]/10">
                         <CmsLink
                           href={card.linkHref}
-                          className="inline-flex items-center gap-2 py-2.5 -my-2.5 text-xs font-bold text-[#801424] hover:text-[#5a0c18] no-underline"
+                          className="inline-flex items-center gap-2 py-2.5 -my-2.5 text-xs font-semibold text-[#801424] hover:text-[#540D18] no-underline"
                         >
                           <span>{card.linkLabel}</span>
                           <FaArrowRight className="w-3 h-3" />
@@ -440,7 +416,7 @@ export default function ServicesPage() {
                       </div>
                     )}
                     {hasDetails && (
-                      <div className="pt-2 border-t border-gray-100 text-xs text-gray-600 space-y-1">
+                      <div className="pt-2 border-t border-[#1A1715]/10 text-xs text-[#5C554E] space-y-1">
                         {card.showHotline && hotline && <p><strong>{card.hotlineLabel}</strong> {hotline}</p>}
                         {card.hours && <p><strong>{card.hoursLabel}</strong> {card.hours}</p>}
                       </div>
@@ -453,17 +429,16 @@ export default function ServicesPage() {
 
           {/* Get In Touch CTA Banner */}
           {!amenities.ctaHidden && (
-            <div className="bg-gradient-to-r from-gray-900 via-[#1a1215] to-gray-900 text-white rounded-3xl p-8 sm:p-10 md:p-12 relative overflow-hidden shadow-xl border border-gray-800">
+            <div className="bg-[#1E1916] text-[#FAF7F2] rounded-md p-8 sm:p-10 md:p-12 border border-[#A6844E]/25">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="space-y-2 max-w-2xl">
-                  <span className="text-xs uppercase tracking-widest text-red-400 font-bold">{amenities.ctaEyebrow}</span>
                   <h3
-                    className="text-2xl sm:text-3xl font-bold"
+                    className="text-2xl sm:text-3xl font-normal"
                     style={serif}
                   >
                     {amenities.ctaHeading}
                   </h3>
-                  <p className="text-sm text-gray-300 font-light">
+                  <p className="text-sm text-[#FAF7F2]/80">
                     {amenities.ctaText}
                   </p>
                 </div>

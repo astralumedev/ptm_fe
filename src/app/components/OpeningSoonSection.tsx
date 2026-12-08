@@ -4,7 +4,6 @@ import { useBlock } from '@/content/block';
 import { CmsLink } from '@/content/CmsLink';
 import { liveOnly } from '@/content/visibility';
 import { homeOpeningSoonBlock } from '@/content/blocks/home';
-import { FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 
 export default function OpeningSoonSection() {
   const content = useBlock(homeOpeningSoonBlock);
@@ -12,101 +11,94 @@ export default function OpeningSoonSection() {
   if (content.show === false || upcoming.length === 0) return null;
 
   return (
-    <section className="w-full py-12 md:py-20 bg-gray-900 text-white relative overflow-hidden border-t border-gray-800">
-      {/* Background Subtle Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-[#4a020d]/40 pointer-events-none" />
-      
-      <div className="container mx-auto px-3 sm:px-6 relative z-10">
-        
-        {/* Heading Section */}
-        <div className="mb-8 md:mb-12 text-center md:text-left max-w-3xl mx-auto md:mx-0">
+    <section className="w-full py-16 md:py-24 bg-[#1E1916] text-[#FAF7F2] border-t border-white/10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10">
+        <div className="pb-6 mb-10 border-b border-white/12 max-w-2xl">
+          <span
+            className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4AF72] block mb-2.5"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+          >
+            Arriving at PTM
+          </span>
           <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-medium text-white tracking-wider mb-2 uppercase"
+            className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#FAF7F2] tracking-[-0.02em] leading-[1.08]"
             style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
           >
             {content.title}
           </h2>
-          <div className="flex items-center justify-center md:justify-start gap-2 my-3">
-            <div className="w-8 h-0.5 bg-[#801424] rounded-full" />
-            <div className="w-2 h-2 rotate-45 bg-[#801424] rounded-xs" />
-            <div className="w-8 h-0.5 bg-[#801424] rounded-full" />
-          </div>
-
           <p
-            className="text-gray-300 text-sm md:text-base leading-relaxed"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
+            className="text-[#FAF7F2]/70 text-sm md:text-base leading-relaxed mt-3"
+            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
           >
             {content.intro}
           </p>
         </div>
 
-        {/* Upcoming Cards Grid */}
-        <div className="m-rail grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8" style={{ ['--rail-pad' as string]: '12px' }}>
-          {upcoming.map((store, index) => {
-            return (
-              <motion.div
-                key={`${store.name}-${index}`}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-gray-800/80 backdrop-blur-md rounded-2xl overflow-hidden border border-gray-700/60 hover:border-[#801424]/60 shadow-xl transition-all duration-300 flex flex-col sm:flex-row"
+        <div
+          className="m-rail grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+          style={{ ['--rail-pad' as string]: '16px' }}
+        >
+          {upcoming.map((store, index) => (
+            <motion.div
+              key={`${store.name}-${index}`}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.25), ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="bg-[#27211D] rounded-md overflow-hidden border border-white/10 hover:border-[#A6844E]/50 transition-colors flex flex-col sm:flex-row"
+            >
+              <div className="relative w-full sm:w-2/5 h-48 sm:h-auto overflow-hidden bg-[#121010]">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={store.imageUrl}
+                  alt={store.name}
+                  className="object-cover w-full h-full hover:scale-[1.03] transition-transform duration-700"
+                />
+                <span
+                  className="absolute top-3 left-3 bg-[#801424] text-[#FAF7F2] text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-sm"
+                  style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                >
+                  {content.badge}
+                </span>
+              </div>
+
+              <div
+                className="p-5 md:p-6 sm:w-3/5 flex flex-col justify-between"
+                style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
               >
-                {/* Image Side */}
-                <div className="relative w-full sm:w-2/5 h-48 sm:h-auto overflow-hidden bg-gray-950">
-                  <img loading="lazy" decoding="async"
-                    src={store.imageUrl}
-                    alt={store.name}
-                    className="object-cover w-full h-full hover:scale-105 transition-transform duration-700 opacity-85"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent sm:hidden" />
-                  
-                  {/* Badge Ribbon */}
-                  <span className="absolute top-3 left-3 bg-[#801424] text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-                    {content.badge}
-                  </span>
-                </div>
-
-                {/* Content Side */}
-                <div className="p-5 md:p-6 sm:w-3/5 flex flex-col justify-between" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] text-rose-300 font-bold tracking-wider uppercase">
-                        {store.category}
-                      </span>
-                      <span className="text-[11px] text-gray-300 font-medium flex items-center bg-gray-900/60 px-2.5 py-1 rounded-full border border-gray-700">
-                        <FaClock className="w-2.5 h-2.5 mr-1.5 text-rose-300" />
-                        {store.expectedDate}
-                      </span>
-                    </div>
-
-                    <h3
-                      className="text-lg md:text-xl font-semibold text-white mb-2 tracking-wide uppercase !no-underline"
-                      style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif", textDecoration: 'none' }}
-                    >
-                      {store.href ? <CmsLink href={store.href} className="text-white hover:text-rose-200 transition-colors !no-underline">{store.name}</CmsLink> : store.name}
-                    </h3>
-
-                    <p className="text-xs text-gray-300 leading-relaxed mb-4 font-light">
-                      {store.teaser}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t border-gray-700/60 flex items-center justify-between">
-                    <span className="text-xs text-gray-300 flex items-center">
-                      <FaMapMarkerAlt className="w-3 h-3 mr-1.5 text-rose-400" />
-                      {store.floor}
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-[11px]">
+                    <span className="text-[#D4AF72] font-semibold tracking-[0.12em] uppercase">
+                      {store.category}
                     </span>
+                    <span className="text-[#FAF7F2]/75 font-medium">{store.expectedDate}</span>
                   </div>
 
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                  <h3
+                    className="text-xl font-normal text-[#FAF7F2] mb-2 leading-snug"
+                    style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                  >
+                    {store.href ? (
+                      <CmsLink href={store.href} className="text-[#FAF7F2] hover:text-[#D4AF72] transition-colors !no-underline">
+                        {store.name}
+                      </CmsLink>
+                    ) : (
+                      store.name
+                    )}
+                  </h3>
 
+                  <p className="text-xs text-[#FAF7F2]/75 leading-relaxed mb-4">{store.teaser}</p>
+                </div>
+
+                <div className="pt-3 border-t border-white/10 text-xs text-[#FAF7F2]/70">
+                  {store.floor}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
-

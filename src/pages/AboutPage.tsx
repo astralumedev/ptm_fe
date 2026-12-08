@@ -9,14 +9,12 @@ import {
   FaArrowRight,
   FaChevronDown,
   FaExternalLinkAlt,
-  FaQuoteLeft,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
   FaLightbulb,
-  FaCheckCircle,
   FaCompass,
-  FaHeart
+  FaQuoteLeft
 } from 'react-icons/fa';
 import NavigationBar from '../app/components/NavigationBar';
 import PageHeader, { PageHeaderTab } from '../app/components/PageHeader';
@@ -27,20 +25,30 @@ import { CmsIcon } from '../content/icons';
 import { liveOnly } from '../content/visibility';
 import {
   aboutHeroBlock,
+  aboutFounderMessageBlock,
   aboutHistoryBlock,
   aboutMediaBlock,
   aboutLeadershipBlock,
   aboutFeaturesBlock,
   aboutFaqBlock,
   aboutCtaBlock,
-  PRESS_COLORS,
 } from '../content/blocks/pages';
 
 const visible = <T extends { hidden?: boolean }>(items: T[] | undefined) => (items || []).filter((i) => !i.hidden);
 
+const LEGACY_PORTRAITS: Record<string, string> = {
+  '/square_silhouette_1.jpeg': '/board_suit_1.svg',
+  '/square_silhouette_2.jpeg': '/board_suit_2.svg',
+};
+
+const hasLegacyPillars = (items: { title: string }[]) =>
+  items.some((p) => p.title === 'Safety & Rigor') &&
+  items.every((p) => ['Community First', 'Safety & Rigor', 'Modern Culture'].includes(p.title));
+
 export default function AboutPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const hero = useBlock(aboutHeroBlock);
+  const founderMessage = useBlock(aboutFounderMessageBlock);
   const history = useBlock(aboutHistoryBlock);
   const media = useBlock(aboutMediaBlock);
   const leadership = useBlock(aboutLeadershipBlock);
@@ -48,20 +56,92 @@ export default function AboutPage() {
   const faq = useBlock(aboutFaqBlock);
   const cta = useBlock(aboutCtaBlock);
 
-  const timelineEvents = visible(history.events);
+  // Override untouched pre-redesign seed strings from existing CMS databases while preserving custom edits.
+  const isLegacyHero = hero.title === 'About Pokhara Trade Mall';
+  const heroTitle = isLegacyHero ? aboutHeroBlock.defaults.title : hero.title;
+  const heroSubtitle = hero.subtitle?.startsWith('Discover the story, resilience, vision')
+    ? aboutHeroBlock.defaults.subtitle
+    : hero.subtitle;
+  const isLegacyHeading =
+    hero.headingStart === 'A Landmark Born from ' && hero.headingHighlight === 'Collective Vision';
+  const heroHeadingStart = isLegacyHeading ? aboutHeroBlock.defaults.headingStart : hero.headingStart;
+  const heroHeadingHighlight = isLegacyHeading ? aboutHeroBlock.defaults.headingHighlight : hero.headingHighlight;
+  const heroHeadingEnd = isLegacyHeading ? aboutHeroBlock.defaults.headingEnd : hero.headingEnd;
+  const heroIntro = hero.intro?.startsWith('Standing tall at the historic intersection of')
+    ? aboutHeroBlock.defaults.intro
+    : hero.intro;
+  const heroBody = hero.body?.startsWith('Across 6 expansive levels, PTM houses over')
+    ? aboutHeroBlock.defaults.body
+    : hero.body;
+
+  const rawPillars = hero.pillars || [];
+  const pillars = hasLegacyPillars(rawPillars)
+    ? aboutHeroBlock.defaults.pillars
+    : rawPillars.map((p) =>
+        p.title === 'Safety & Rigor' ? aboutHeroBlock.defaults.pillars[1] : p
+      );
+
+  const statsHeading =
+    hero.statsHeading === 'Scaling Retail & Entertainment in Gandaki'
+      ? aboutHeroBlock.defaults.statsHeading
+      : hero.statsHeading;
+  const stats = (hero.stats || []).map((stat) => {
+    if (stat.label === 'Investment' && (stat.value === 'NPR 1B+' || stat.value === 'NPR 2B+')) {
+      return aboutHeroBlock.defaults.stats[0];
+    }
+    if (stat.label === 'Seismic Safety' && stat.value === '100%') {
+      return aboutHeroBlock.defaults.stats[5];
+    }
+    return stat;
+  });
+
+  const isLegacyHistory = history.heading === 'The Journey of Pokhara Trade Mall';
+  const historyTabLabel = isLegacyHistory ? aboutHistoryBlock.defaults.tabLabel : history.tabLabel;
+  const historyHeading = isLegacyHistory ? aboutHistoryBlock.defaults.heading : history.heading;
+  const historyIntro = history.intro?.startsWith('From an ambitious collaborative initiative')
+    ? aboutHistoryBlock.defaults.intro
+    : history.intro;
+  const timelineEvents = visible(
+    isLegacyHistory && history.events?.[1]?.description?.includes('NPR 1 Billion')
+      ? aboutHistoryBlock.defaults.events
+      : history.events
+  );
+
   const mediaMentions = liveOnly(media.mentions);
-  const leadershipTeam = visible(leadership.members);
-  const mallFeatures = visible(features.features);
+
+  const isLegacyLeadership = leadership.heading === 'The Board & Executive Team';
+  const leadershipTabLabel = isLegacyLeadership ? aboutLeadershipBlock.defaults.tabLabel : leadership.tabLabel;
+  const leadershipHeading = isLegacyLeadership ? aboutLeadershipBlock.defaults.heading : leadership.heading;
+  const leadershipIntro = leadership.intro?.startsWith('Guided by experienced business pioneers')
+    ? aboutLeadershipBlock.defaults.intro
+    : leadership.intro;
+  const leadershipTeam = visible(leadership.members).map((member) => ({
+    ...member,
+    image: LEGACY_PORTRAITS[member.image] || member.image,
+  }));
+
+  const isLegacyFeatures = features.heading === 'Built for Safety, Comfort & Convenience';
+  const featuresTabLabel = isLegacyFeatures ? aboutFeaturesBlock.defaults.tabLabel : features.tabLabel;
+  const featuresHeading = isLegacyFeatures ? aboutFeaturesBlock.defaults.heading : features.heading;
+  const featuresIntro = features.intro?.startsWith('Every square meter of Pokhara Trade Mall')
+    ? aboutFeaturesBlock.defaults.intro
+    : features.intro;
+  const mallFeatures = visible(
+    isLegacyFeatures && features.features?.[0]?.title === 'Earthquake-Resistant Engineering'
+      ? aboutFeaturesBlock.defaults.features
+      : features.features
+  );
+
   const faqs = visible(faq.faqs);
-  const stats = hero.stats || [];
-  const pillars = hero.pillars || [];
+  const founderParagraphs = (founderMessage.message || '').split(/\n\s*\n/).filter(Boolean);
 
   const tabs: PageHeaderTab[] = [
     { id: 'overview', label: hero.tabLabel, icon: <FaBuilding className="w-3.5 h-3.5" /> },
-    ...(!history.hidden ? [{ id: 'history', label: history.tabLabel, icon: <FaHistory className="w-3.5 h-3.5" /> }] : []),
+    ...(!founderMessage.hidden ? [{ id: 'founder-message', label: founderMessage.tabLabel, icon: <FaQuoteLeft className="w-3.5 h-3.5" /> }] : []),
+    ...(!history.hidden ? [{ id: 'history', label: historyTabLabel, icon: <FaHistory className="w-3.5 h-3.5" /> }] : []),
     ...(!media.hidden ? [{ id: 'media', label: media.tabLabel, icon: <FaNewspaper className="w-3.5 h-3.5" /> }] : []),
-    ...(!leadership.hidden ? [{ id: 'leadership', label: leadership.tabLabel, icon: <FaUsers className="w-3.5 h-3.5" /> }] : []),
-    ...(!features.hidden ? [{ id: 'features', label: features.tabLabel, icon: <FaAward className="w-3.5 h-3.5" /> }] : []),
+    ...(!leadership.hidden ? [{ id: 'leadership', label: leadershipTabLabel, icon: <FaUsers className="w-3.5 h-3.5" /> }] : []),
+    ...(!features.hidden ? [{ id: 'features', label: featuresTabLabel, icon: <FaAward className="w-3.5 h-3.5" /> }] : []),
     ...(!faq.hidden && faqs.length > 0 ? [{ id: 'faq', label: faq.tabLabel, icon: <FaLightbulb className="w-3.5 h-3.5" /> }] : []),
   ];
 
@@ -73,23 +153,23 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="font-montserrat min-h-screen bg-neutral-50/50 text-gray-900 selection:bg-[#801424] selection:text-white">
+    <div className="font-sans-ui min-h-screen bg-[#FAF7F2] text-[#1A1715] selection:bg-[#801424] selection:text-white">
       <NavigationBar />
 
       {/* Hero Header */}
       <PageHeader
-        title={hero.title}
-        subtitle={hero.subtitle}
+        title={heroTitle}
+        subtitle={heroSubtitle}
         badge={hero.badge}
         breadcrumbs={[
-          { label: 'About Us', href: '/page/about_us' }
+          { label: 'About', href: '/about' }
         ]}
         tabs={tabs}
         onTabChange={handleTabClick}
       />
 
       {/* SECTION 1: MALL INFORMATION & HERO OVERVIEW */}
-      <section id="overview" className="relative py-12 md:py-24 bg-white border-b border-gray-100 overflow-hidden">
+      <section id="overview" className="relative py-12 md:py-24 bg-[#FAF7F2] border-b border-[#1A1715]/10 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -102,28 +182,21 @@ export default function AboutPage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7 space-y-6"
             >
-              {hero.eyebrow && (
-                <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#801424]" />
-                  {hero.eyebrow}
-                </div>
-              )}
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 leading-tight font-arizona-flare">
-                {hero.headingStart}<span className="text-[#801424]">{hero.headingHighlight}</span>{hero.headingEnd}
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] leading-tight font-arizona-flare">
+                {heroHeadingStart}<span className="text-[#801424]">{heroHeadingHighlight}</span>{heroHeadingEnd}
               </h2>
 
-              {hero.intro && (
+              {heroIntro && (
                 <p
                   className="text-base sm:text-lg text-gray-600 leading-relaxed [&_strong]:text-gray-900 [&_a]:text-[#801424] [&_a]:font-semibold"
-                  dangerouslySetInnerHTML={{ __html: hero.intro }}
+                  dangerouslySetInnerHTML={{ __html: heroIntro }}
                 />
               )}
 
-              {hero.body && (
+              {heroBody && (
                 <p
                   className="text-sm sm:text-base text-gray-600 leading-relaxed [&_strong]:font-semibold [&_strong]:text-gray-900 [&_a]:text-[#801424] [&_a]:font-semibold"
-                  dangerouslySetInnerHTML={{ __html: hero.body }}
+                  dangerouslySetInnerHTML={{ __html: heroBody }}
                 />
               )}
 
@@ -131,14 +204,16 @@ export default function AboutPage() {
               {pillars.length > 0 && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
                   {pillars.map((pillar, idx) => (
-                    <div key={idx} className="flex sm:block gap-3.5 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-red-200 hover:bg-red-50/30 transition-all duration-300">
-                      <div className="w-10 h-10 shrink-0 rounded-lg bg-[#801424]/10 flex items-center justify-center text-[#801424] sm:mb-3">
-                        <CmsIcon name={pillar.icon} className="w-5 h-5" />
+                    <div key={idx} className="flex sm:block gap-3.5 p-4 rounded-md bg-white border border-[#1A1715]/12">
+                      <div className="w-9 h-9 shrink-0 rounded-md bg-[#F1EBE1] flex items-center justify-center text-[#801424] sm:mb-3">
+                        <CmsIcon name={pillar.icon} className="w-4 h-4" />
                       </div>
-                      <h4 className="font-bold text-gray-900 text-sm mb-1">{pillar.title}</h4>
-                      <p className="text-xs text-gray-500 leading-normal">
-                        {pillar.text}
-                      </p>
+                      <div>
+                        <h4 className="font-semibold text-[#1A1715] text-sm mb-1">{pillar.title}</h4>
+                        <p className="text-xs text-[#5C554E] leading-normal">
+                          {pillar.text}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -180,55 +255,24 @@ export default function AboutPage() {
               <div className="relative mx-auto max-w-md lg:max-w-none">
 
                 {/* Main Hero Image */}
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] group">
+                <div className="relative rounded-md overflow-hidden shadow-md border border-[#1A1715]/12 aspect-[4/5] group">
                   <img loading="lazy" decoding="async"
                     src={hero.image}
                     alt={hero.imageAlt}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110F]/85 via-[#14110F]/20 to-transparent" />
 
                   <div className="absolute bottom-6 left-6 right-6 text-white">
-                    {hero.imageTag && (
-                      <span className="inline-block px-2.5 py-1 rounded-md bg-[#801424] text-[10px] font-bold tracking-wider uppercase mb-2">
-                        {hero.imageTag}
-                      </span>
-                    )}
-                    <h3 className="text-xl font-bold font-arizona-flare">{hero.imageTitle}</h3>
+                    <h3 className="text-xl font-normal font-arizona-flare">{hero.imageTitle}</h3>
                     {hero.imageLocation && (
-                      <p className="text-xs text-gray-200 mt-1 flex items-center gap-1.5">
-                        <FaMapMarkerAlt className="text-red-400" />
+                      <p className="text-xs text-[#E6DDD0] mt-1 flex items-center gap-1.5">
+                        <FaMapMarkerAlt className="text-[#D4AF72]" />
                         {hero.imageLocation}
                       </p>
                     )}
                   </div>
                 </div>
-
-                {/* Floating Inset Badge 1 */}
-                {hero.badgeValue && (
-                  <div className="absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 bg-white p-4 sm:p-5 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-4 max-w-xs animate-bounce-slow">
-                    <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-[#801424] font-bold text-xl flex-shrink-0">
-                      {hero.badgeValue}
-                    </div>
-                    <div>
-                      <h5 className="text-xs font-bold text-gray-900 uppercase tracking-wider">{hero.badgeTitle}</h5>
-                      <p className="text-[11px] text-gray-500">{hero.badgeText}</p>
-                    </div>
-                  </div>
-                )}
-
-                {/* Floating Inset Badge 2 */}
-                {hero.ratingValue && (
-                  <div className="absolute -top-6 -right-4 sm:-top-6 sm:-right-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-lg border border-gray-100 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
-                      <FaCheckCircle className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">{hero.ratingLabel}</span>
-                      <span className="text-xs font-extrabold text-gray-900">{hero.ratingValue}</span>
-                    </div>
-                  </div>
-                )}
 
               </div>
             </motion.div>
@@ -237,31 +281,30 @@ export default function AboutPage() {
 
           {/* Key Statistics Grid */}
           {stats.length > 0 && (
-            <div className="mt-20 pt-12 border-t border-gray-200">
+            <div className="mt-20 pt-12 border-t border-[#1A1715]/12">
               <div className="text-center max-w-2xl mx-auto mb-10">
-                <h3 className="text-xs font-bold text-[#801424] uppercase tracking-widest">{hero.statsEyebrow}</h3>
-                <p className="text-2xl font-bold text-gray-900 mt-1 font-arizona-flare">
-                  {hero.statsHeading}
+                <p className="text-2xl sm:text-3xl font-normal text-[#1A1715] font-arizona-flare">
+                  {statsHeading}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 {stats.map((stat, idx) => (
                   <motion.div
                     key={idx}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: idx * 0.08 }}
-                    className="p-5 rounded-2xl bg-gray-50/80 border border-gray-200/80 text-center hover:bg-white hover:shadow-lg hover:border-red-200 transition-all duration-300"
+                    transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+                    className="p-5 rounded-md bg-[#F1EBE1]/75 border border-[#1A1715]/10 text-center"
                   >
-                    <span className="text-xs font-medium text-gray-500 uppercase tracking-wider block mb-1">
+                    <span className="text-[11px] font-semibold text-[#5C554E] uppercase tracking-[0.12em] block mb-1.5">
                       {stat.label}
                     </span>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#801424] font-arizona-flare">
+                    <div className="text-2xl sm:text-3xl font-normal text-[#801424] font-arizona-flare">
                       {stat.value}
                     </div>
-                    <span className="text-[11px] text-gray-500 mt-1 block">
+                    <span className="text-[11px] text-[#5C554E] mt-1 block">
                       {stat.sub}
                     </span>
                   </motion.div>
@@ -273,153 +316,165 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 2: MALL HISTORY TIMELINE */}
-      {!history.hidden && (
-      <section id="history" className="py-14 md:py-28 bg-gradient-to-b from-gray-50 via-white to-gray-50 border-b border-gray-200/80 relative overflow-hidden">
+      {/* SECTION 2: MESSAGE FROM OUR FOUNDER & CHAIRMAN */}
+      {!founderMessage.hidden && (
+      <section id="founder-message" className="py-14 md:py-24 bg-[#F1EBE1] border-b border-[#1A1715]/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-4"
+            >
+              <div className="rounded-md overflow-hidden bg-[#FAF7F2] border border-[#1A1715]/12 aspect-[4/5]">
+                {founderMessage.image && (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={founderMessage.image}
+                    alt={founderMessage.imageAlt || founderMessage.author}
+                    className="w-full h-full object-cover object-top"
+                  />
+                )}
+              </div>
+              <div className="mt-4 pt-4 border-t border-[#1A1715]/12">
+                <p className="text-lg font-normal text-[#1A1715] font-arizona-flare">
+                  {founderMessage.author}
+                </p>
+                {founderMessage.authorRole && (
+                  <p className="text-xs font-semibold text-[#801424] mt-0.5">
+                    {founderMessage.authorRole}
+                  </p>
+                )}
+                {founderMessage.authorAffiliation && (
+                  <p className="text-xs text-[#5C554E] mt-0.5">
+                    {founderMessage.authorAffiliation}
+                  </p>
+                )}
+              </div>
+            </motion.div>
 
-        {/* Background decorative elements */}
-        <div className="absolute top-1/3 left-0 w-72 h-72 bg-red-100/40 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-            <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-2">
-              <FaHistory className="w-3.5 h-3.5" />
-              {history.eyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 font-arizona-flare">
-              {history.heading}
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-              {history.intro}
-            </p>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-8"
+            >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare leading-tight">
+                {founderMessage.heading}
+              </h2>
+              <div className="w-16 h-px bg-[#801424] my-6" />
+              <div className="space-y-4 text-base sm:text-lg text-[#3D3732] leading-relaxed">
+                {founderParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#1A1715]/12">
+                <p className="font-semibold text-[#1A1715] text-sm">{founderMessage.author}</p>
+                {founderMessage.authorRole && (
+                  <p className="text-xs text-[#5C554E] mt-0.5">{founderMessage.authorRole}</p>
+                )}
+              </div>
+            </motion.div>
           </div>
-
-          {/* Timeline Tree */}
-          <div className="relative pl-7 md:pl-0">
-            {/* Phones: a line down the left with a dot per milestone */}
-            {timelineEvents.length > 0 && <div className="md:hidden absolute left-[7px] top-3 bottom-3 w-0.5 bg-gradient-to-b from-[#801424]/15 via-[#801424]/50 to-[#801424]/15" />}
-            {/* Center Line */}
-            {timelineEvents.length > 0 && (
-              <div className="hidden md:block absolute left-1/2 top-8 bottom-8 w-0.5 bg-gradient-to-b from-[#801424]/20 via-[#801424] to-[#801424]/20 -translate-x-1/2" />
-            )}
-
-            <div className="space-y-8 md:space-y-16">
-              {timelineEvents.map((event, index) => {
-                const isEven = index % 2 === 0;
-
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className={`relative flex flex-col md:flex-row items-center ${
-                      isEven ? 'md:flex-row-reverse' : ''
-                    } gap-0 md:gap-12`}
-                  >
-                    <div className="md:hidden absolute -left-[27px] top-5 w-3.5 h-3.5 rounded-full bg-[#801424] ring-4 ring-gray-50" />
-
-                    {/* Center Node Dot */}
-                    <div className="hidden md:flex absolute left-1/2 top-10 -translate-x-1/2 z-20 items-center justify-center w-8 h-8 rounded-full bg-white border-4 border-[#801424] shadow-md">
-                      <div className="w-2 h-2 rounded-full bg-[#801424]" />
-                    </div>
-
-                    {/* Timeline Image Card */}
-                    <div className="w-full md:w-1/2">
-                      <div className="group relative rounded-t-2xl md:rounded-2xl overflow-hidden md:shadow-lg border border-b-0 md:border-b border-gray-200/80 bg-white aspect-[16/9] md:aspect-[16/10]">
-                        {event.image && (
-                          <img loading="lazy" decoding="async"
-                            src={event.image}
-                            alt={event.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        )}
-                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-
-                        {event.category && (
-                          <div className="absolute top-4 left-4">
-                            <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-bold text-[#801424] shadow-xs">
-                              {event.category}
-                            </span>
-                          </div>
-                        )}
-
-                        <div className="hidden md:block absolute bottom-4 left-4 right-4 text-white">
-                          <span className="text-xs font-semibold text-red-300 uppercase tracking-wider block">
-                            {history.milestoneLabel}
-                          </span>
-                          <h4 className="text-lg font-bold drop-shadow-sm font-arizona-flare">{event.title}</h4>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Timeline Content Description Card */}
-                    <div className="w-full md:w-1/2">
-                      <div className="bg-white p-5 sm:p-8 rounded-b-2xl md:rounded-3xl border border-gray-200/80 shadow-sm hover:shadow-md transition-shadow">
-
-                        {/* Year Badge */}
-                        {event.year && (
-                          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#801424] text-white text-xs font-extrabold tracking-wider mb-3">
-                            <span>{event.year}</span>
-                          </div>
-                        )}
-
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 font-arizona-flare mb-3">
-                          {event.title}
-                        </h3>
-
-                        <p className="text-sm text-gray-600 leading-relaxed mb-5">
-                          {event.description}
-                        </p>
-
-                        {/* Bullet Highlights */}
-                        {(event.highlights || []).length > 0 && (
-                          <div className="space-y-2 border-t border-gray-100 pt-4">
-                            {(event.highlights || []).map((item, hIdx) => (
-                              <div key={hIdx} className="flex items-center gap-2.5 text-xs font-medium text-gray-700">
-                                <FaCheckCircle className="text-[#801424] flex-shrink-0 w-3.5 h-3.5" />
-                                <span>{item}</span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-
-                      </div>
-                    </div>
-
-                  </motion.div>
-                );
-              })}
-            </div>
-
-          </div>
-
         </div>
       </section>
       )}
 
-      {/* SECTION 3: MEDIA & PRESS MENTIONS */}
+      {/* SECTION 3: ARCHITECTURAL CHRONOLOGY */}
+      {!history.hidden && (
+      <section id="history" className="py-14 md:py-24 bg-[#FAF7F2] border-b border-[#1A1715]/10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
+              {historyHeading}
+            </h2>
+            {historyIntro && (
+              <p className="text-sm sm:text-base text-[#5C554E] max-w-md leading-relaxed">
+                {historyIntro}
+              </p>
+            )}
+          </div>
+
+          <div className="divide-y divide-[#1A1715]/12 border-t border-b border-[#1A1715]/12">
+            {timelineEvents.map((event, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 py-8 md:py-10 items-start"
+              >
+                {/* Year & Category */}
+                <div className="md:col-span-3 space-y-1">
+                  {event.year && (
+                    <div className="text-2xl sm:text-3xl font-normal text-[#801424] font-arizona-flare leading-tight">
+                      {event.year}
+                    </div>
+                  )}
+                  {event.category && (
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C554E]">
+                      {event.category}
+                    </div>
+                  )}
+                </div>
+
+                {/* Clean Photo */}
+                <div className="md:col-span-4">
+                  {event.image && (
+                    <div className="rounded-md overflow-hidden bg-[#E6DDD0] aspect-[16/10] border border-[#1A1715]/10">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={event.image}
+                        alt={event.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Title, Concise Summary & Inline Facts */}
+                <div className="md:col-span-5 space-y-2.5">
+                  <h3 className="text-xl sm:text-2xl font-normal text-[#1A1715] font-arizona-flare leading-snug">
+                    {event.title}
+                  </h3>
+                  <p className="text-sm text-[#5C554E] leading-relaxed">
+                    {event.description}
+                  </p>
+                  {(event.highlights || []).length > 0 && (
+                    <p className="text-xs text-[#1A1715]/75 pt-3 mt-3 border-t border-[#1A1715]/10 font-medium">
+                      {(event.highlights || []).join(' · ')}
+                    </p>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* SECTION 4: MEDIA & PRESS MENTIONS */}
       {!media.hidden && (
-      <section id="media" className="py-14 md:py-28 bg-white border-b border-gray-200/80 relative">
+      <section id="media" className="py-14 md:py-24 bg-[#F1EBE1] border-b border-[#1A1715]/10 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 pb-6 border-b border-[#1A1715]/12">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-2">
-                <FaNewspaper className="w-3.5 h-3.5" />
-                {media.eyebrow}
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 font-arizona-flare">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
                 {media.heading}
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-gray-600 leading-relaxed">
-                {media.intro}
-              </p>
+              {media.intro && (
+                <p className="mt-3 text-sm sm:text-base text-[#5C554E] leading-relaxed">
+                  {media.intro}
+                </p>
+              )}
             </div>
 
             {media.inquiryLabel && media.inquiryHref && (
@@ -436,83 +491,60 @@ export default function AboutPage() {
           </div>
 
           {/* Press Mentions Grid */}
-          <div className="m-rail grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="m-rail grid grid-cols-1 md:grid-cols-2 gap-6" style={{ ['--rail-pad' as string]: '16px' }}>
             {mediaMentions.map((item, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="group p-8 rounded-3xl bg-neutral-50/70 border border-gray-200 hover:border-red-300 hover:bg-white hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                className="group p-6 sm:p-8 rounded-md bg-white border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col justify-between"
               >
                 <div>
-
-                  {/* Top Bar */}
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gray-900 text-white flex items-center justify-center font-bold text-xs">
-                        PTM
-                      </div>
-                      <div>
-                        <span className="font-bold text-gray-900 text-sm block">
-                          {item.publisher}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          {item.date}
-                        </span>
-                      </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-[#5C554E]">
+                    <div>
+                      <span className="font-semibold text-[#1A1715]">{item.publisher}</span>
+                      {item.date && <span className="ml-2">· {item.date}</span>}
                     </div>
-
                     {item.tag && (
-                      <span className={`text-[11px] font-bold px-3 py-1 rounded-full border ${PRESS_COLORS[item.color] || PRESS_COLORS.blue}`}>
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#801424]">
                         {item.tag}
                       </span>
                     )}
                   </div>
 
-                  {/* Headline */}
-                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 group-hover:text-[#801424] transition-colors leading-snug font-arizona-flare">
-                    "{item.headline}"
+                  <h3 className="text-lg sm:text-xl font-normal text-[#1A1715] mb-3 group-hover:text-[#801424] transition-colors leading-snug font-arizona-flare">
+                    &ldquo;{item.headline}&rdquo;
                   </h3>
 
-                  {/* Quote Callout */}
                   {item.quote && (
-                    <div className="relative pl-4 border-l-2 border-[#801424] my-4">
-                      <FaQuoteLeft className="text-[#801424]/20 absolute -top-2 left-2 w-6 h-6 -z-1" />
-                      <p className="text-sm text-gray-600 italic leading-relaxed">
+                    <div className="pl-4 border-l-2 border-[#801424] mt-3">
+                      <p className="text-sm text-[#5C554E] leading-relaxed">
                         {item.quote}
                       </p>
                     </div>
                   )}
-
                 </div>
 
-                {/* Footer Link */}
-                <div className="pt-6 mt-6 border-t border-gray-200/80 flex items-center justify-between text-xs text-gray-500">
-                  <span className="font-medium">{media.archiveLabel}</span>
-                  {item.url ? (
-                    <CmsLink href={item.url} className="text-[#801424] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                      {media.linkLabel} <FaExternalLinkAlt className="w-2.5 h-2.5 ml-1" />
+                {item.url && (
+                  <div className="pt-4 mt-5 border-t border-[#1A1715]/10 flex items-center justify-end text-xs">
+                    <CmsLink href={item.url} className="text-[#801424] font-semibold inline-flex items-center gap-1.5 hover:underline">
+                      <span>{media.linkLabel}</span>
+                      <FaExternalLinkAlt className="w-2.5 h-2.5" />
                     </CmsLink>
-                  ) : (
-                    <span className="text-[#801424] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                      {media.linkLabel} <FaExternalLinkAlt className="w-2.5 h-2.5 ml-1" />
-                    </span>
-                  )}
-                </div>
-
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>
 
           {/* Press Kit Callout Banner */}
           {!media.kitHidden && (
-            <div className="mt-12 p-8 rounded-3xl bg-gradient-to-r from-gray-900 via-[#1a1114] to-gray-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+            <div className="mt-10 p-8 rounded-md bg-[#1E1916] text-[#FAF7F2] border border-[#A6844E]/25 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-2 text-center md:text-left">
-                <span className="text-xs font-bold uppercase tracking-widest text-red-400">{media.kitEyebrow}</span>
-                <h4 className="text-xl sm:text-2xl font-bold font-arizona-flare">{media.kitHeading}</h4>
-                <p className="text-xs sm:text-sm text-gray-300 max-w-xl">
+                <h4 className="text-xl sm:text-2xl font-normal font-arizona-flare">{media.kitHeading}</h4>
+                <p className="text-xs sm:text-sm text-[#FAF7F2]/80 max-w-xl">
                   {media.kitText}
                 </p>
               </div>
@@ -532,118 +564,87 @@ export default function AboutPage() {
       </section>
       )}
 
-      {/* SECTION 4: BOARD MEMBERS & EXECUTIVE LEADERSHIP */}
+      {/* SECTION 5: BOARD MEMBERS & EXECUTIVE LEADERSHIP */}
       {!leadership.hidden && (
-      <section id="leadership" className="py-14 md:py-28 bg-neutral-50/70 border-b border-gray-200/80 relative">
+      <section id="leadership" className="py-14 md:py-24 bg-[#FAF7F2] border-b border-[#1A1715]/10 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-2">
-              <FaUsers className="w-3.5 h-3.5" />
-              {leadership.eyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 font-arizona-flare">
-              {leadership.heading}
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
+              {leadershipHeading}
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-              {leadership.intro}
-            </p>
+            {leadershipIntro && (
+              <p className="mt-4 text-sm sm:text-base text-[#5C554E] leading-relaxed">
+                {leadershipIntro}
+              </p>
+            )}
           </div>
 
           {/* Leadership Cards Grid */}
-          <div className="m-rail m-rail-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="m-rail m-rail-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ ['--rail-pad' as string]: '16px' }}>
             {leadershipTeam.map((member, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className="bg-white rounded-3xl border border-gray-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: Math.min(idx * 0.06, 0.2), ease: [0.22, 1, 0.36, 1] }}
+                className="bg-white rounded-md border border-[#1A1715]/12 overflow-hidden flex flex-col"
               >
-                <div>
-
-                  {/* Photo Frame */}
-                  <div className="relative aspect-[4/4] bg-gray-100 overflow-hidden">
-                    {member.image && (
-                      <img loading="lazy" decoding="async"
-                        src={member.image}
-                        alt={member.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-
-                    {member.role && (
-                      <div className="absolute bottom-3 left-3 right-3">
-                        <span className="inline-block px-2.5 py-1 rounded-md bg-[#801424] text-white text-[10px] font-bold tracking-wider uppercase">
-                          {member.role}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-[#801424] transition-colors font-arizona-flare">
-                      {member.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-[#801424] mt-1 mb-3">
-                      {member.subtitle}
-                    </p>
-                    <p className="text-xs text-gray-600 leading-relaxed">
-                      {member.bio}
-                    </p>
-                  </div>
-
+                <div className="relative aspect-square bg-[#EFE9DF] overflow-hidden border-b border-[#1A1715]/10">
+                  {member.image && (
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  )}
                 </div>
 
-                {/* Badges Footer */}
-                {(member.badges || []).length > 0 && (
-                  <div className="px-6 pb-6 pt-2">
-                    <div className="flex flex-wrap gap-1.5 border-t border-gray-100 pt-3">
-                      {(member.badges || []).map((badge, bIdx) => (
-                        <span
-                          key={bIdx}
-                          className="text-[10px] font-medium bg-gray-100 text-gray-700 px-2 py-0.5 rounded-md"
-                        >
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
+                <div className="p-5 flex-1 flex flex-col">
+                  {member.role && (
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#801424] mb-1">
+                      {member.role}
+                    </span>
+                  )}
+                  <h3 className="text-xl font-normal text-[#1A1715] font-arizona-flare">
+                    {member.name}
+                  </h3>
+                  {member.subtitle && (
+                    <p className="text-xs font-medium text-[#5C554E] mt-0.5 mb-3">
+                      {member.subtitle}
+                    </p>
+                  )}
+                  <p className="text-xs text-[#5C554E] leading-relaxed">
+                    {member.bio}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
 
           {/* Message from Managing Director */}
           {!leadership.messageHidden && (
-            <div className="mt-16 bg-white p-8 sm:p-12 rounded-3xl border border-gray-200 shadow-md relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-red-50 rounded-full blur-3xl -z-1" />
-
+            <div className="mt-12 bg-white p-8 sm:p-10 rounded-md border border-[#1A1715]/12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8 space-y-4">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#801424] uppercase tracking-widest">
-                    <FaQuoteLeft className="w-3.5 h-3.5" />
-                    {leadership.messageEyebrow}
-                  </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 font-arizona-flare">
-                    "{leadership.messageHeading}"
+                  <h3 className="text-2xl sm:text-3xl font-normal text-[#1A1715] font-arizona-flare">
+                    &ldquo;{leadership.messageHeading}&rdquo;
                   </h3>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed italic">
-                    "{leadership.messageText}"
+                  <p className="text-sm sm:text-base text-[#5C554E] leading-relaxed">
+                    &ldquo;{leadership.messageText}&rdquo;
                   </p>
                   <div className="pt-2">
-                    <p className="font-bold text-gray-900 text-sm">{leadership.messageAuthor}</p>
-                    <p className="text-xs text-gray-500">{leadership.messageAuthorTitle}</p>
+                    <p className="font-semibold text-[#1A1715] text-sm">{leadership.messageAuthor}</p>
+                    <p className="text-xs text-[#5C554E]">{leadership.messageAuthorTitle}</p>
                   </div>
                 </div>
 
                 <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                  <div className="p-6 rounded-2xl bg-gray-50 border border-gray-200 text-center w-full max-w-xs">
+                  <div className="p-6 rounded-md bg-[#F1EBE1] border border-[#1A1715]/12 text-center w-full max-w-xs">
                     {leadership.logo && (
                       <img loading="lazy" decoding="async"
                         src={leadership.logo}
@@ -651,7 +652,7 @@ export default function AboutPage() {
                         className="w-36 h-auto mx-auto mb-3"
                       />
                     )}
-                    <p className="text-xs text-gray-500 font-medium">
+                    <p className="text-xs text-[#5C554E] font-medium">
                       {leadership.logoCaption}
                     </p>
                   </div>
@@ -664,78 +665,67 @@ export default function AboutPage() {
       </section>
       )}
 
-      {/* SECTION 5: ARCHITECTURAL FEATURES & COMMUNITY IMPACT */}
+      {/* SECTION 6: ARCHITECTURAL FEATURES & COMMUNITY IMPACT */}
       {!features.hidden && (
-      <section id="features" className="py-14 md:py-28 bg-white border-b border-gray-200/80">
+      <section id="features" className="py-14 md:py-24 bg-[#F1EBE1] border-b border-[#1A1715]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-2">
-              <FaAward className="w-3.5 h-3.5" />
-              {features.eyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 font-arizona-flare">
-              {features.heading}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#1A1715]/12">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
+              {featuresHeading}
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed">
-              {features.intro}
-            </p>
+            {featuresIntro && (
+              <p className="text-sm sm:text-base text-[#5C554E] max-w-md leading-relaxed">
+                {featuresIntro}
+              </p>
+            )}
           </div>
 
-          <div className="m-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1A1715]/12 border border-[#1A1715]/12 rounded-md overflow-hidden">
             {mallFeatures.map((feat, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="p-8 rounded-3xl bg-neutral-50/80 border border-gray-200 hover:border-red-300 hover:bg-white hover:shadow-lg transition-all duration-300 group"
+                className="p-6 sm:p-7 bg-[#FAF7F2] space-y-2.5"
               >
-                <div className="w-14 h-14 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-[#801424] group-hover:bg-[#801424] group-hover:text-white transition-colors duration-300 mb-6 shadow-xs">
-                  <CmsIcon name={feat.icon} className="w-6 h-6" />
+                <div className="flex items-center gap-3">
+                  <CmsIcon name={feat.icon} className="w-4 h-4 text-[#801424] flex-shrink-0" />
+                  <h3 className="text-lg font-normal text-[#1A1715] font-arizona-flare">
+                    {feat.title}
+                  </h3>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2.5 font-arizona-flare group-hover:text-[#801424] transition-colors">
-                  {feat.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
                   {feat.desc}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Community & Sustainability Showcase */}
           {!features.communityHidden && (
-            <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-gray-900 text-white rounded-3xl p-8 sm:p-12 overflow-hidden relative">
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-[#1E1916] text-[#FAF7F2] rounded-md p-8 sm:p-10 border border-[#A6844E]/25">
               <div className="space-y-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-red-400 flex items-center gap-2">
-                  <FaHeart className="text-red-400" />
-                  {features.communityEyebrow}
-                </span>
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-arizona-flare">
+                <h3 className="text-2xl sm:text-3xl font-normal font-arizona-flare">
                   {features.communityHeading}
                 </h3>
-                <p className="text-sm text-gray-300 leading-relaxed">
+                <p className="text-sm text-[#FAF7F2]/80 leading-relaxed">
                   {features.communityText}
                 </p>
                 {(features.communityChips || []).length > 0 && (
-                  <div className="flex flex-wrap gap-3 pt-2 text-xs">
+                  <div className="flex flex-wrap gap-2 pt-2 text-xs">
                     {(features.communityChips || []).map((chip, idx) => (
-                      <span key={idx} className="px-3 py-1.5 rounded-lg bg-white/10 text-gray-200">{chip}</span>
+                      <span key={idx} className="px-3 py-1 rounded-sm bg-white/10 text-[#FAF7F2]/90">{chip}</span>
                     ))}
                   </div>
                 )}
               </div>
 
               {features.communityImage && (
-                <div className="relative rounded-2xl overflow-hidden aspect-[16/10] border border-white/10 shadow-2xl">
+                <div className="relative rounded-md overflow-hidden aspect-[16/10] border border-white/10">
                   <img loading="lazy" decoding="async"
                     src={features.communityImage}
                     alt={features.communityImageAlt}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-black/30" />
                 </div>
               )}
             </div>
@@ -745,44 +735,43 @@ export default function AboutPage() {
       </section>
       )}
 
-      {/* SECTION 6: VISITOR FAQ ACCORDION */}
+      {/* SECTION 7: VISITOR FAQ ACCORDION */}
       {!faq.hidden && faqs.length > 0 && (
-      <section id="faq" className="py-14 md:py-28 bg-neutral-50/70 border-b border-gray-200/80">
+      <section id="faq" className="py-14 md:py-24 bg-[#FAF7F2] border-b border-[#1A1715]/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 text-[#801424] text-xs font-bold tracking-widest uppercase mb-2">
-              <FaLightbulb className="w-3.5 h-3.5" />
-              {faq.eyebrow}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 font-arizona-flare">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] text-[#1A1715] font-arizona-flare">
               {faq.heading}
             </h2>
-            <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-              {faq.intro}
-            </p>
+            {faq.intro && (
+              <p className="mt-3 text-sm text-[#5C554E] leading-relaxed">
+                {faq.intro}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {faqs.map((item, index) => {
               const isOpen = activeFaq === index;
               return (
                 <div
                   key={index}
-                  className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isOpen ? 'bg-white border-[#801424]/40 shadow-md' : 'bg-white border-gray-200 hover:border-gray-300'
+                  className={`rounded-md border transition-colors overflow-hidden ${
+                    isOpen ? 'bg-white border-[#801424]/40' : 'bg-white border-[#1A1715]/12 hover:border-[#1A1715]/25'
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setActiveFaq(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 cursor-pointer"
+                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <span className="font-bold text-gray-900 text-sm sm:text-base font-arizona-flare">
+                    <span className="font-normal text-[#1A1715] text-base sm:text-lg font-arizona-flare">
                       {item.q}
                     </span>
                     <FaChevronDown
-                      className={`w-4 h-4 text-[#801424] flex-shrink-0 transition-transform duration-300 ${
+                      className={`w-3.5 h-3.5 text-[#801424] flex-shrink-0 transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -794,9 +783,9 @@ export default function AboutPage() {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.25 }}
                       >
-                        <div className="px-6 pb-6 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4 whitespace-pre-line">
+                        <div className="px-6 pb-5 text-sm text-[#5C554E] leading-relaxed border-t border-[#1A1715]/10 pt-3.5 whitespace-pre-line">
                           {item.a}
                         </div>
                       </motion.div>
@@ -811,43 +800,31 @@ export default function AboutPage() {
       </section>
       )}
 
-      {/* SECTION 7: INTERACTIVE CALL TO ACTION */}
+      {/* SECTION 8: INTERACTIVE CALL TO ACTION */}
       {!cta.hidden && (
-      <section className="py-14 md:py-20 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#F1EBE1] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-gradient-to-br from-[#801424] via-[#660e1c] to-[#400911] text-white p-8 sm:p-14 md:p-16 shadow-2xl relative overflow-hidden">
-
-            {/* Background Glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 max-w-3xl space-y-6">
-              {cta.eyebrow && (
-                <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-widest text-red-100">
-                  {cta.eyebrow}
-                </span>
-              )}
-
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-arizona-flare leading-tight">
+          <div className="rounded-md bg-[#540D18] text-[#FAF7F2] p-8 sm:p-14 md:p-16 border border-[#A6844E]/25">
+            <div className="max-w-3xl space-y-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] font-arizona-flare leading-tight">
                 {cta.heading}
               </h2>
 
-              <p className="text-sm sm:text-base text-red-100 leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-[#FAF7F2]/80 leading-relaxed max-w-2xl">
                 {cta.text}
               </p>
 
               {(cta.buttons || []).length > 0 && (
                 <div className="flex flex-wrap items-center gap-4 pt-4">
                   {(cta.buttons || []).map((btn, idx) => (
-                    <CmsLink key={idx} href={btn.href} className={btn.style || 'btn-dark'}>
+                    <CmsLink key={idx} href={btn.href} className={btn.style || 'btn-white'}>
                       <CmsIcon name={btn.icon} className="w-4 h-4" />
                       <span>{btn.label}</span>
                     </CmsLink>
                   ))}
                 </div>
               )}
-
             </div>
-
           </div>
         </div>
       </section>

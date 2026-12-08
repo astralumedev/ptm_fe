@@ -5,7 +5,7 @@ import { liveOnly } from '@/content/visibility';
 import { homeQfxBlock, type Movie } from '@/content/blocks/home';
 import { fetchQfxMoviesWithCache, getCachedQfxMovies } from '@/services/qfxService';
 import { motion } from 'framer-motion';
-import { FaArrowRight, FaTicketAlt, FaChevronLeft, FaChevronRight, FaFilm } from 'react-icons/fa';
+import { FaArrowRight, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 export default function QFXSection() {
   const bundle = useBundle();
@@ -13,8 +13,7 @@ export default function QFXSection() {
   const qfxStore = bundle?.stores?.find((s) => s.slug === 'qfx-cinemas' || s.name.toLowerCase().includes('qfx'));
   const logoUrl = content.logoUrl || qfxStore?.logo?.data?.full_url || '/stores/qfx/qfx.png';
   const blockMovies = useMemo(() => liveOnly(content.movies), [content.movies]);
-  
-  // Initialize synchronously from daily cache if available
+
   const [liveMovies, setLiveMovies] = useState<Movie[]>(() => {
     const cached = getCachedQfxMovies();
     if (cached && cached.length > 0) {
@@ -36,7 +35,6 @@ export default function QFXSection() {
   const [loading, setLoading] = useState<boolean>(() => liveMovies.length === 0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Fetch live running movies directly from QFX public API with 1-day caching
   useEffect(() => {
     let cancelled = false;
     const loadMovies = async () => {
@@ -72,13 +70,14 @@ export default function QFXSection() {
 
     loadMovies();
     return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const movies = liveMovies.length > 0 ? liveMovies : (loading ? [] : blockMovies);
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = direction === 'left' ? -360 : 360;
+      const scrollAmount = direction === 'left' ? -320 : 320;
       scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
@@ -86,70 +85,62 @@ export default function QFXSection() {
   if (content.show === false) return null;
 
   return (
-    <section className="w-full py-12 md:py-20 bg-gray-900 text-white relative overflow-hidden border-t border-gray-800">
-      {/* Background Subtle Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-[#4a020d]/40 pointer-events-none" />
-
-      <div className="container mx-auto px-3 sm:px-6 relative z-10">
-        
-        {/* Heading Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-12 gap-6 text-center md:text-left">
-          {/* Title & Description */}
-          <div className="max-w-3xl text-center md:text-left mx-auto md:mx-0">
-            {logoUrl && (
-              <div className="flex items-center justify-center md:justify-start mb-3">
-                <img loading="lazy" decoding="async"
+    <section className="w-full py-16 md:py-24 bg-[#121010] text-[#FAF7F2] relative overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 relative z-10">
+        {/* Heading Section (Safe wrapping on 360px phones; scroll arrows desktop-only) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-10 border-b border-white/12 gap-5">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3.5">
+              <h2
+                className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#FAF7F2] tracking-[-0.02em] leading-[1.08]"
+                style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+              >
+                {content.title}
+              </h2>
+              {logoUrl && (
+                <img
+                  loading="lazy"
+                  decoding="async"
                   src={logoUrl}
                   alt="QFX Cinemas Logo"
-                  className="h-6 w-auto object-contain brightness-0 invert opacity-90"
+                  className="h-5 w-auto object-contain brightness-0 invert opacity-80"
                 />
-              </div>
-            )}
-
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-medium text-white tracking-wider mb-2 uppercase"
-              style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-            >
-              {content.title}
-            </h2>
-            <div className="flex items-center justify-center md:justify-start gap-2 my-3">
-              <div className="w-8 h-0.5 bg-[#801424] rounded-full" />
-              <div className="w-2 h-2 rotate-45 bg-[#801424] rounded-xs" />
-              <div className="w-8 h-0.5 bg-[#801424] rounded-full" />
+              )}
             </div>
 
             <p
-              className="text-gray-300 text-sm md:text-base leading-relaxed"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+              className="text-[#FAF7F2]/70 text-sm md:text-base leading-relaxed mt-3 max-w-xl"
+              style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
             >
               {content.intro}
             </p>
           </div>
 
-          {/* Right Aligned Controls: Book Tickets Link & Scroll Buttons */}
-          <div className="flex items-center justify-center md:justify-end gap-4 flex-shrink-0 self-center md:self-end pb-1">
+          <div className="flex flex-wrap items-center gap-4 flex-shrink-0">
             <CmsLink
               href={content.bookUrl}
-              className="inline-flex items-center gap-2 text-base md:text-lg font-medium text-white hover:text-rose-300 transition-colors group whitespace-nowrap !no-underline hover:!no-underline focus:!no-underline mr-2"
-              style={{ fontFamily: "'Montserrat', sans-serif", textDecoration: 'none' }}
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF7F2] hover:text-[#D4AF72] transition-colors no-underline py-2"
+              style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
             >
               <span>{content.bookLabel}</span>
-              <FaArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5 duration-300 text-rose-400" />
+              <FaArrowRight className="w-3 h-3" />
             </CmsLink>
 
-            {/* Scroll Navigation Buttons */}
-            <div className="flex items-center gap-2">
+            {/* Desktop Scroll Controls (phones swipe naturally via snap rail) */}
+            <div className="hidden md:flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => handleScroll('left')}
-                aria-label="Scroll left"
-                className="w-10 h-10 rounded-full border border-gray-700 bg-gray-800/80 flex items-center justify-center text-gray-300 hover:bg-white hover:text-gray-900 hover:border-white transition-all duration-300 cursor-pointer shadow-xs"
+                aria-label="Scroll movies left"
+                className="w-10 h-10 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-[#FAF7F2] hover:bg-[#FAF7F2] hover:text-[#121010] transition-colors cursor-pointer"
               >
                 <FaChevronLeft className="w-3.5 h-3.5" />
               </button>
               <button
+                type="button"
                 onClick={() => handleScroll('right')}
-                aria-label="Scroll right"
-                className="w-10 h-10 rounded-full border border-gray-700 bg-gray-800/80 flex items-center justify-center text-gray-300 hover:bg-white hover:text-gray-900 hover:border-white transition-all duration-300 cursor-pointer shadow-xs"
+                aria-label="Scroll movies right"
+                className="w-10 h-10 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-[#FAF7F2] hover:bg-[#FAF7F2] hover:text-[#121010] transition-colors cursor-pointer"
               >
                 <FaChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -157,30 +148,21 @@ export default function QFXSection() {
           </div>
         </div>
 
-        {/* Large Height Horizontally Scrollable Movie Posters Container */}
+        {/* True 2:3 Cinema Poster Rail (artwork unobstructed; metadata cleanly below) */}
         {loading && movies.length === 0 ? (
-          <div className="flex gap-6 overflow-x-auto pb-6 pt-2 select-none" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="flex-shrink-0 w-64 sm:w-72 md:w-80 lg:w-[320px] h-[420px] sm:h-[460px] md:h-[500px] rounded-2xl bg-gray-950 border border-gray-800 animate-pulse flex flex-col justify-between p-6 relative overflow-hidden shadow-lg"
-              >
-                <div className="flex justify-between items-center z-10">
-                  <div className="w-24 h-6 bg-gray-800/80 rounded-full" />
-                  <div className="w-20 h-6 bg-gray-800/80 rounded-full" />
-                </div>
-                <div className="space-y-3 z-10">
-                  <div className="w-28 h-3.5 bg-rose-900/30 rounded-full" />
-                  <div className="w-48 h-6 bg-gray-800/80 rounded-md" />
-                  <div className="w-full h-10 bg-gray-800/50 rounded-xl mt-4" />
-                </div>
+          <div className="flex gap-5 overflow-x-auto pb-4 select-none" style={{ scrollbarWidth: 'none' }}>
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="flex-shrink-0 w-[64vw] sm:w-[220px] md:w-[240px] space-y-3 animate-pulse">
+                <div className="w-full aspect-[2/3] rounded-md bg-white/5 border border-white/10" />
+                <div className="w-24 h-3 bg-white/10 rounded" />
+                <div className="w-40 h-5 bg-white/10 rounded" />
               </div>
             ))}
           </div>
         ) : (
           <div
             ref={scrollContainerRef}
-            className="flex gap-6 overflow-x-auto pb-6 pt-2 select-none"
+            className="flex gap-5 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 select-none"
             style={{
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
@@ -189,68 +171,55 @@ export default function QFXSection() {
             {movies.map((movie, index) => (
               <motion.div
                 key={`${movie.title}-${index}`}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="flex-shrink-0 w-64 sm:w-72 md:w-80 lg:w-[320px]"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.15 }}
+                className="flex-shrink-0 w-[64vw] sm:w-[220px] md:w-[245px] snap-start"
               >
                 <CmsLink
                   href={movie.href || content.bookUrl}
-                  className="group relative block w-full overflow-hidden rounded-2xl shadow-md hover:shadow-2xl transition-all duration-500 cursor-pointer !no-underline border border-gray-700/60 hover:border-rose-500/40"
+                  className="group block w-full cursor-pointer !no-underline"
                   style={{ textDecoration: 'none' }}
                 >
-                  {/* Large Height Poster Aspect Box */}
-                  <div className="relative w-full h-[420px] sm:h-[460px] md:h-[500px] overflow-hidden bg-gray-950">
-                    {/* Poster Image */}
-                    <img loading="lazy" decoding="async"
+                  {/* Uncluttered 2:3 Poster Frame */}
+                  <div className="relative w-full aspect-[2/3] rounded-md overflow-hidden bg-[#1B1817] border border-white/10">
+                    <img
+                      loading="lazy"
+                      decoding="async"
                       src={movie.posterUrl}
                       alt={movie.title}
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 group-hover:opacity-100"
+                      className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     />
-
-                    {/* Gradient Overlay for Cinematic Text Readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10 transition-opacity duration-500 group-hover:from-black group-hover:via-black/50" />
-
-                    {/* Format Badge (Glassmorphism dark badge with gold text & film icon) */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="inline-flex items-center text-[10px] font-bold text-amber-300 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-amber-400/30 uppercase tracking-widest shadow-xs">
-                        <FaFilm className="w-2.5 h-2.5 mr-1.5 text-amber-400" />
+                    {movie.format && (
+                      <span
+                        className="absolute top-2.5 left-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FAF7F2] bg-[#121010]/85 backdrop-blur-xs px-2 py-0.5 rounded-sm border border-white/15"
+                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                      >
                         {movie.format}
                       </span>
+                    )}
+                  </div>
+
+                  {/* Clean Metadata & Title Below Poster */}
+                  <div
+                    className="pt-3.5 text-left space-y-1.5"
+                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                  >
+                    <div className="text-[11px] uppercase tracking-[0.12em] text-[#D4AF72] font-medium truncate">
+                      {[movie.genre, movie.duration].filter(Boolean).join(' · ')}
                     </div>
 
-                    {/* Age Rating & Duration Badge (Top Right) */}
-                    <div className="absolute top-4 right-4 z-10">
-                      <span className="inline-flex items-center text-[10px] font-semibold text-white/90 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-                        {movie.rating} • {movie.duration}
-                      </span>
-                    </div>
+                    <h3
+                      className="text-lg sm:text-xl font-normal text-[#FAF7F2] group-hover:text-white leading-snug line-clamp-2"
+                      style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                    >
+                      {movie.title}
+                    </h3>
 
-                    {/* Movie Info Overlay (Bottom Z-axis) */}
-                    <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end z-10 text-left">
-                      <span
-                        className="text-xs uppercase tracking-widest text-rose-300 font-bold mb-1.5 drop-shadow-xs !no-underline"
-                        style={{ fontFamily: "'Montserrat', sans-serif", textDecoration: 'none' }}
-                      >
-                        {movie.genre}
-                      </span>
-
-                      <h3
-                        className="text-xl md:text-2xl font-bold text-white uppercase tracking-wider leading-snug group-hover:text-rose-200 transition-colors drop-shadow-md !no-underline hover:!no-underline"
-                        style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif", textDecoration: 'none' }}
-                      >
-                        {movie.title}
-                      </h3>
-
-                      {/* Reserve Seats Action Footer */}
-                      <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs font-bold text-amber-300 group-hover:text-amber-200 transition-colors">
-                        <span className="flex items-center gap-1.5">
-                          <FaTicketAlt className="w-3.5 h-3.5" />
-                          <span>{content.reserveLabel}</span>
-                        </span>
-                        <FaArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                      </div>
+                    <div className="pt-0.5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FAF7F2]/75 group-hover:text-[#D4AF72] transition-colors">
+                      <span>{content.reserveLabel}</span>
+                      <span className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                     </div>
                   </div>
                 </CmsLink>
@@ -258,7 +227,6 @@ export default function QFXSection() {
             ))}
           </div>
         )}
-
       </div>
     </section>
   );

@@ -299,7 +299,7 @@ export const MallMapPage: React.FC = () => {
 
   return (
     <div className="flex flex-col h-[100dvh] overflow-hidden bg-[#070914] text-white selection:bg-[#801424] selection:text-white">
-      <div className="flex-shrink-0 z-40"><NavigationBar /></div>
+      <div className="flex-shrink-0 z-40"><NavigationBar variant="dark" /></div>
 
       <main className="flex-1 min-h-0 w-full relative flex flex-col overflow-hidden">
         <div className={styles.container}>

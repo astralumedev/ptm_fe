@@ -52,7 +52,7 @@ const ContactPage: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen font-montserrat bg-neutral-50/50 text-gray-900">
+    <main className="min-h-screen font-sans-ui bg-[#FAF7F2] text-[#1A1715]">
       <NavigationBar />
 
       <PageHeader
@@ -68,46 +68,46 @@ const ContactPage: React.FC = () => {
 
         {/* Top Info Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 mb-8 md:mb-16">
-          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-2xl md:rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-lg transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#801424] flex items-center justify-center text-xl shrink-0 md:mb-4">
+          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-md border border-[#1A1715]/12">
+            <div className="w-11 h-11 rounded-md bg-[#F1EBE1] text-[#801424] flex items-center justify-center text-lg shrink-0 md:mb-4">
               <FaPhoneAlt />
             </div>
             <div className="min-w-0">
-            <h3 className="text-lg font-bold text-gray-900 mb-1 font-arizona-flare">{c.phoneTitle}</h3>
-            <p className="text-xs text-gray-500 mb-2 md:mb-4">{c.phoneText}</p>
+            <h3 className="text-lg font-normal text-[#1A1715] mb-1 font-arizona-flare">{c.phoneTitle}</h3>
+            <p className="text-xs text-[#5C554E] mb-2 md:mb-4">{c.phoneText}</p>
             {phone && <a
               href={telHref(phone)}
-              className="text-sm font-bold text-[#801424] hover:text-[#600f1b] transition-colors block"
+              className="text-sm font-bold text-[#801424] hover:text-[#540D18] transition-colors block"
             >
               {phone}
             </a>}
             </div>
           </div>
 
-          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-2xl md:rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-lg transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#801424] flex items-center justify-center text-xl shrink-0 md:mb-4">
+          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-md border border-[#1A1715]/12">
+            <div className="w-11 h-11 rounded-md bg-[#F1EBE1] text-[#801424] flex items-center justify-center text-lg shrink-0 md:mb-4">
               <FaEnvelope />
             </div>
             <div className="min-w-0">
-            <h3 className="text-lg font-bold text-gray-900 mb-1 font-arizona-flare">{c.emailTitle}</h3>
-            <p className="text-xs text-gray-500 mb-2 md:mb-4">{c.emailText}</p>
+            <h3 className="text-lg font-normal text-[#1A1715] mb-1 font-arizona-flare">{c.emailTitle}</h3>
+            <p className="text-xs text-[#5C554E] mb-2 md:mb-4">{c.emailText}</p>
             {email && <a
               href={`mailto:${email}`}
-              className="text-sm font-bold text-[#801424] hover:text-[#600f1b] transition-colors block"
+              className="text-sm font-bold text-[#801424] hover:text-[#540D18] transition-colors block"
             >
               {email}
             </a>}
             </div>
           </div>
 
-          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-2xl md:rounded-3xl border border-gray-200/80 shadow-xs hover:shadow-lg transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#801424] flex items-center justify-center text-xl shrink-0 md:mb-4">
+          <div className="flex md:block gap-4 bg-white p-5 md:p-8 rounded-md border border-[#1A1715]/12">
+            <div className="w-11 h-11 rounded-md bg-[#F1EBE1] text-[#801424] flex items-center justify-center text-lg shrink-0 md:mb-4">
               <FaClock />
             </div>
             <div className="min-w-0">
-            <h3 className="text-lg font-bold text-gray-900 mb-1 font-arizona-flare">{c.hoursTitle}</h3>
+            <h3 className="text-lg font-normal text-[#1A1715] mb-1 font-arizona-flare">{c.hoursTitle}</h3>
             {hours.rows.map((row, idx, all) => (
-              <p key={idx} className={`text-xs text-gray-500${idx < all.length - 1 ? ' mb-1' : ''}`}>{row.label}: {row.hours}</p>
+              <p key={idx} className={`text-xs text-[#5C554E]${idx < all.length - 1 ? ' mb-1' : ''}`}>{row.label}: {row.hours}</p>
             ))}
             </div>
           </div>
@@ -117,13 +117,12 @@ const ContactPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
 
           {/* Inquiry Form */}
-          <div className="lg:col-span-6 bg-white p-5 sm:p-10 rounded-2xl sm:rounded-3xl border border-gray-200/80 shadow-sm">
+          <div className="lg:col-span-6 bg-white p-5 sm:p-10 rounded-md border border-[#1A1715]/12">
             <div className="mb-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#801424]">{c.formEyebrow}</span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 font-arizona-flare mt-1">
+              <h2 className="text-2xl sm:text-3xl font-normal text-[#1A1715] font-arizona-flare">
                 {c.formHeading}
               </h2>
-              <p className="text-xs sm:text-sm text-gray-500 mt-2">
+              <p className="text-xs sm:text-sm text-[#5C554E] mt-2">
                 {c.formIntro}
               </p>
             </div>
@@ -260,21 +259,21 @@ const ContactPage: React.FC = () => {
 
           {/* Location Details & Map */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-white p-8 rounded-3xl border border-gray-200/80 shadow-sm space-y-4">
+            <div className="bg-white p-8 rounded-md border border-[#1A1715]/12 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-red-50 text-[#801424] flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-md bg-[#F1EBE1] text-[#801424] flex items-center justify-center flex-shrink-0">
                   <FaMapMarkerAlt />
                 </div>
                 <div>
-                  <h3 className="font-bold text-gray-900 font-arizona-flare">{c.locationTitle}</h3>
-                  <p className="text-xs text-gray-500">{address}</p>
+                  <h3 className="font-normal text-[#1A1715] font-arizona-flare">{c.locationTitle}</h3>
+                  <p className="text-xs text-[#5C554E]">{address}</p>
                   {settings?.location_info && settings.location_info !== address && (
-                    <p className="text-xs text-gray-500">{settings.location_info}</p>
+                    <p className="text-xs text-[#5C554E]">{settings.location_info}</p>
                   )}
                 </div>
               </div>
               {c.locationText && (
-                <p className="text-xs text-gray-600 leading-relaxed">
+                <p className="text-xs text-[#5C554E] leading-relaxed">
                   {c.locationText}
                 </p>
               )}
@@ -282,7 +281,7 @@ const ContactPage: React.FC = () => {
 
             {/* Embedded Google Map */}
             {c.mapEmbedUrl && (
-              <div className="h-[380px] rounded-3xl overflow-hidden shadow-lg border border-gray-200">
+              <div className="h-[380px] rounded-md overflow-hidden border border-[#1A1715]/12">
                 <iframe
                   src={c.mapEmbedUrl}
                   width="100%"

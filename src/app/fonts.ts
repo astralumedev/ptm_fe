@@ -9,12 +9,16 @@ export const arizonaFlare = {
   }
 };
 
+export const sans = {
+  className: 'font-sans-ui',
+  style: {
+    fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif"
+  }
+};
+
 // Additional font utilities
 export const fonts = {
   arizonaFlare: 'font-arizona-flare',
-  poppins: 'font-poppins',
+  sansUi: 'font-sans-ui',
   montserrat: 'font-montserrat',
-  playfair: 'font-playfair',
-  audiowide: 'font-audiowide',
-  lora: 'font-lora'
 }; 

@@ -8,9 +8,6 @@ import {
   FaPhoneAlt,
   FaSearch,
   FaExternalLinkAlt,
-  FaTv,
-  FaVolumeUp,
-  FaCouch,
   FaArrowRight,
   FaSpinner,
 } from 'react-icons/fa';
@@ -99,55 +96,25 @@ export default function QfxPage() {
   }, [movies, activeTab, selectedLanguage, searchQuery, runningMovies, upcomingMovies]);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col selection:bg-rose-500 selection:text-white" style={{ fontFamily: "'Montserrat', sans-serif" }}>
-      {/* Navigation */}
-      <NavigationBar />
+    <div className="min-h-screen bg-[#121010] text-[#FAF7F2] flex flex-col selection:bg-[#801424] selection:text-white" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
+      {/* Navigation (dark theme for seamless cinema experience) */}
+      <NavigationBar variant="dark" />
 
       {/* Hero Header */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#191114] via-gray-950 to-gray-950 border-b border-gray-800/80 pt-8 pb-12 md:pt-14 md:pb-16">
-        {/* Subtle Ambient Red Light Effect */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-[#801424]/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/4 right-10 w-72 h-72 bg-amber-500/10 rounded-full blur-[90px] pointer-events-none" />
-
+      <div className="relative overflow-hidden bg-[#161312] border-b border-white/10 pt-8 pb-10 md:pt-14 md:pb-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Page Title */}
           <h1
-            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-wider uppercase text-white mb-3"
+            className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.02em] text-[#FAF7F2] mb-4"
             style={serif}
           >
-            {content.title || 'QFX CINEMAS'}
+            {content.title || 'QFX Cinemas'}
           </h1>
 
-          <div className="flex items-center justify-center gap-2 my-4">
-            <div className="w-12 h-0.5 bg-[#801424] rounded-full" />
-            <div className="w-2.5 h-2.5 rotate-45 bg-[#801424] rounded-xs" />
-            <div className="w-12 h-0.5 bg-[#801424] rounded-full" />
-          </div>
-
           {/* Subtitle */}
-          <p className="max-w-3xl mx-auto text-gray-300 text-sm sm:text-base md:text-lg font-light leading-relaxed mb-8">
+          <p className="max-w-2xl mx-auto text-[#FAF7F2]/75 text-sm sm:text-base md:text-lg leading-relaxed">
             {content.subtitle}
           </p>
-
-          {/* Quick Multiplex Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-gray-300">
-            <div className="flex items-center gap-2 bg-gray-900/80 border border-gray-800 px-3.5 py-2 rounded-xl backdrop-blur-md">
-              <FaTv className="text-rose-400 w-4 h-4" />
-              <span>4K RGB Laser Projection</span>
-            </div>
-            <div className="flex items-center gap-2 bg-gray-900/80 border border-gray-800 px-3.5 py-2 rounded-xl backdrop-blur-md">
-              <FaVolumeUp className="text-amber-400 w-4 h-4" />
-              <span>Dolby Atmos 64-Ch 3D Sound</span>
-            </div>
-            <div className="flex items-center gap-2 bg-gray-900/80 border border-gray-800 px-3.5 py-2 rounded-xl backdrop-blur-md">
-              <FaCouch className="text-rose-400 w-4 h-4" />
-              <span>VIP Recliner Seating</span>
-            </div>
-            <div className="flex items-center gap-2 bg-gray-900/80 border border-gray-800 px-3.5 py-2 rounded-xl backdrop-blur-md">
-              <FaMapMarkerAlt className="text-amber-400 w-4 h-4" />
-              <span>Pokhara Trade Mall, Chipledhunga</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -155,51 +122,54 @@ export default function QfxPage() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14 space-y-12">
         
         {/* Filter / Search Bar & Tabs */}
-        <div className="bg-gray-900/90 border border-gray-800 p-4 sm:p-6 rounded-2xl sm:rounded-3xl shadow-xl backdrop-blur-md space-y-4">
+        <div className="bg-[#1B1817] border border-white/10 p-4 sm:p-6 rounded-md space-y-4">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
             
             {/* Tab Buttons */}
-            <div className="flex items-center bg-gray-950 p-1.5 rounded-xl border border-gray-800 overflow-x-auto">
+            <div className="flex items-center bg-[#121010] p-1 rounded-md border border-white/10 overflow-x-auto">
               <button
+                type="button"
                 onClick={() => setActiveTab('all')}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                   activeTab === 'all'
-                    ? 'bg-[#801424] text-white shadow-md'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                    ? 'bg-[#801424] text-[#FAF7F2]'
+                    : 'text-[#FAF7F2]/65 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <span>All Movies</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/40 text-gray-200 font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-sm bg-black/40 text-[#FAF7F2] font-bold">
                   {movies.length}
                 </span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveTab('running')}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                   activeTab === 'running'
-                    ? 'bg-[#801424] text-white shadow-md'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                    ? 'bg-[#801424] text-[#FAF7F2]'
+                    : 'text-[#FAF7F2]/65 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
                 <span>Now Showing</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/40 text-gray-200 font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-sm bg-black/40 text-[#FAF7F2] font-bold">
                   {runningMovies.length}
                 </span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveTab('upcoming')}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center gap-2 ${
+                className={`px-4 py-2 rounded-sm text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                   activeTab === 'upcoming'
-                    ? 'bg-[#801424] text-white shadow-md'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                    ? 'bg-[#801424] text-[#FAF7F2]'
+                    : 'text-[#FAF7F2]/65 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <FaCalendarAlt className="w-3 h-3 text-amber-400" />
-                <span>Upcoming & Next Change</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/40 text-gray-200 font-bold">
+                <FaCalendarAlt className="w-3 h-3 text-[#D4AF72]" />
+                <span>Upcoming</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-sm bg-black/40 text-[#FAF7F2] font-bold">
                   {upcomingMovies.length}
                 </span>
               </button>
@@ -207,18 +177,19 @@ export default function QfxPage() {
 
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-3.5 h-3.5" />
+              <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/45 w-3.5 h-3.5" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search movies by title, genre, language..."
-                className="w-full pl-10 pr-4 py-2.5 bg-gray-950 border border-gray-800 rounded-xl text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#801424] focus:ring-1 focus:ring-[#801424] transition-all"
+                className="w-full pl-10 pr-14 py-2.5 bg-[#121010] border border-white/12 rounded-md text-xs sm:text-sm text-[#FAF7F2] placeholder-white/40 focus:outline-none focus:border-[#D4AF72] focus:ring-1 focus:ring-[#D4AF72] transition-all"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-white"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-white/60 hover:text-white px-2 py-1 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -228,14 +199,15 @@ export default function QfxPage() {
 
           {/* Language filter pills */}
           {languages.length > 0 && (
-            <div className="flex items-center gap-2 pt-2 border-t border-gray-800/80 overflow-x-auto text-xs pb-1">
-              <span className="text-gray-400 font-medium whitespace-nowrap mr-1">Language:</span>
+            <div className="flex items-center gap-2 pt-3 border-t border-white/10 overflow-x-auto text-xs pb-1">
+              <span className="text-white/55 font-medium whitespace-nowrap mr-1">Language:</span>
               <button
+                type="button"
                 onClick={() => setSelectedLanguage('all')}
-                className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                   selectedLanguage === 'all'
-                    ? 'bg-white text-gray-950 font-bold'
-                    : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                    ? 'bg-[#FAF7F2] text-[#121010] font-bold'
+                    : 'bg-white/8 text-white/80 hover:bg-white/15'
                 }`}
               >
                 All Languages
@@ -243,11 +215,12 @@ export default function QfxPage() {
               {languages.map((lang) => (
                 <button
                   key={lang}
+                  type="button"
                   onClick={() => setSelectedLanguage(lang)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                     selectedLanguage.toLowerCase() === lang.toLowerCase()
-                      ? 'bg-white text-gray-950 font-bold'
-                      : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                      ? 'bg-[#FAF7F2] text-[#121010] font-bold'
+                      : 'bg-white/8 text-white/80 hover:bg-white/15'
                   }`}
                 >
                   {lang}
@@ -258,16 +231,16 @@ export default function QfxPage() {
         </div>
 
         {/* Section Heading Banner */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-gray-800">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white" style={serif}>
+            <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#FAF7F2]" style={serif}>
               {activeTab === 'running'
                 ? content.nowShowingHeading || 'Now Showing in Pokhara'
                 : activeTab === 'upcoming'
                 ? content.upcomingHeading || 'Upcoming & Next Change'
                 : 'All QFX Theatrical Releases'}
             </h2>
-            <p className="text-xs sm:text-sm text-gray-400 mt-1">
+            <p className="text-xs sm:text-sm text-white/65 mt-1">
               {activeTab === 'running'
                 ? content.nowShowingSub || 'Currently running at Pokhara Trade Mall. Select any movie to book directly on QFX.'
                 : activeTab === 'upcoming'
@@ -276,8 +249,8 @@ export default function QfxPage() {
             </p>
           </div>
 
-          <div className="text-xs font-semibold text-gray-400 bg-gray-900 border border-gray-800 px-3.5 py-1.5 rounded-full flex items-center gap-2">
-            {loading && <FaSpinner className="w-3 h-3 animate-spin text-rose-400" />}
+          <div className="text-xs font-semibold text-white/75 bg-[#1B1817] border border-white/10 px-3.5 py-1.5 rounded-md flex items-center gap-2">
+            {loading && <FaSpinner className="w-3 h-3 animate-spin text-[#D4AF72]" />}
             <span>Showing <strong className="text-white font-bold">{displayedMovies.length}</strong> movies</span>
           </div>
         </div>
@@ -288,49 +261,35 @@ export default function QfxPage() {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="bg-gray-900/60 border border-gray-800 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl animate-pulse grid grid-cols-1 md:grid-cols-12 min-h-[380px]"
+                className="bg-[#1B1817] border border-white/10 rounded-md overflow-hidden animate-pulse grid grid-cols-1 md:grid-cols-12 min-h-[360px]"
               >
-                <div className="md:col-span-4 lg:col-span-3 bg-gray-950 p-6 flex flex-col justify-between min-h-[320px]">
-                  <div className="flex justify-between">
-                    <div className="w-24 h-6 bg-gray-800 rounded-full" />
-                    <div className="w-20 h-6 bg-gray-800 rounded-full" />
-                  </div>
-                  <div className="w-28 h-6 bg-gray-800 rounded-full" />
-                </div>
+                <div className="md:col-span-4 lg:col-span-3 bg-[#121010] min-h-[320px]" />
                 <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    <div className="flex gap-2">
-                      <div className="w-20 h-5 bg-rose-900/30 rounded-full" />
-                      <div className="w-24 h-5 bg-gray-800 rounded-full" />
-                    </div>
-                    <div className="w-3/4 h-8 bg-gray-800 rounded-lg" />
-                    <div className="w-full h-16 bg-gray-800/60 rounded-lg" />
+                    <div className="w-24 h-5 bg-white/10 rounded-sm" />
+                    <div className="w-3/4 h-8 bg-white/10 rounded-sm" />
+                    <div className="w-full h-16 bg-white/5 rounded-sm" />
                   </div>
-                  <div className="pt-4 border-t border-gray-800/80 flex items-center justify-between">
-                    <div className="flex gap-3">
-                      <div className="w-36 h-11 bg-rose-900/40 rounded-xl" />
-                      <div className="w-28 h-11 bg-gray-800 rounded-xl" />
-                    </div>
-                    <div className="w-32 h-5 bg-gray-800 rounded" />
-                  </div>
+                  <div className="w-40 h-11 bg-white/10 rounded-md" />
                 </div>
               </div>
             ))}
           </div>
         ) : displayedMovies.length === 0 ? (
-          <div className="bg-gray-900/60 border border-gray-800 rounded-3xl p-12 text-center space-y-4">
-            <FaFilm className="w-12 h-12 text-gray-600 mx-auto" />
-            <h3 className="text-xl font-bold text-white">No movies found</h3>
-            <p className="text-sm text-gray-400 max-w-md mx-auto">
-              We couldn’t find any movies matching your current search or filter criteria. Try adjusting the search query or selecting "All Movies".
+          <div className="bg-[#1B1817] border border-white/10 rounded-md p-12 text-center space-y-4">
+            <FaFilm className="w-10 h-10 text-white/40 mx-auto" />
+            <h3 className="text-xl font-normal text-white" style={serif}>No movies found</h3>
+            <p className="text-sm text-white/65 max-w-md mx-auto">
+              We couldn’t find any movies matching your current search or filter criteria. Try adjusting the search query or selecting &ldquo;All Movies&rdquo;.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setActiveTab('all');
                 setSearchQuery('');
                 setSelectedLanguage('all');
               }}
-              className="mt-2 px-6 py-2.5 bg-[#801424] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#9c182c] transition-colors cursor-pointer"
+              className="btn-primary mt-2"
             >
               Reset Filters
             </button>
@@ -340,65 +299,54 @@ export default function QfxPage() {
             {displayedMovies.map((movie, index) => (
               <motion.article
                 key={`${movie.id}-${index}`}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
                 viewport={{ once: true }}
-                className="bg-gray-900/80 border border-gray-800 hover:border-rose-900/60 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl transition-all duration-300 hover:shadow-2xl hover:shadow-rose-950/20 group grid grid-cols-1 md:grid-cols-12"
+                className="bg-[#1B1817] border border-white/10 hover:border-[#D4AF72]/40 rounded-md overflow-hidden transition-colors group grid grid-cols-1 md:grid-cols-12"
               >
-                {/* Movie Poster (Left Column) */}
-                <div className="md:col-span-4 lg:col-span-3 relative bg-gray-950 overflow-hidden flex-shrink-0 min-h-[360px] md:min-h-full">
-                  <img loading="lazy" decoding="async"
+                {/* Movie Poster (Left Column, natural aspect without cluttered badges) */}
+                <div className="md:col-span-4 lg:col-span-3 relative bg-[#121010] overflow-hidden flex-shrink-0 aspect-[2/3] md:aspect-auto md:min-h-[340px]">
+                  <img
+                    loading="lazy"
+                    decoding="async"
                     src={movie.posterUrl}
                     alt={movie.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-transparent to-black/50 md:hidden" />
-
-                  {/* Status Badge (Top Left) */}
-                  <div className="absolute top-3 left-3 z-10">
-                    {!movie.isUpcoming ? (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-emerald-600/90 backdrop-blur-md px-3 py-1 rounded-full uppercase tracking-wider shadow-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                        Now Showing
+                  {movie.format && (
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="inline-flex items-center text-[10px] font-semibold text-[#FAF7F2] bg-[#121010]/85 backdrop-blur-xs px-2.5 py-1 rounded-sm border border-white/15 uppercase tracking-[0.12em]">
+                        {movie.format}
                       </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-200 bg-amber-900/80 backdrop-blur-md px-3 py-1 rounded-full uppercase tracking-wider border border-amber-600/40 shadow-md">
-                        <FaCalendarAlt className="w-2.5 h-2.5" />
-                        Coming Soon
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Rating & Duration Badge (Top Right) */}
-                  <div className="absolute top-3 right-3 z-10">
-                    <span className="inline-flex items-center text-[11px] font-semibold text-white/90 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-                      {movie.rating} • {movie.duration}
-                    </span>
-                  </div>
-
-                  {/* Format Pill (Bottom Left on Poster) */}
-                  <div className="absolute bottom-3 left-3 z-10">
-                    <span className="inline-flex items-center text-[10px] font-bold text-amber-300 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full border border-amber-400/40 uppercase tracking-widest shadow-md">
-                      <FaFilm className="w-2.5 h-2.5 mr-1.5 text-amber-400" />
-                      {movie.format}
-                    </span>
-                  </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Movie Details (Right Column) */}
                 <div className="md:col-span-8 lg:col-span-9 p-6 sm:p-8 flex flex-col justify-between space-y-6">
                   <div className="space-y-4">
-                    {/* Meta Row: Language & Genre */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-bold uppercase tracking-widest text-[#801424] bg-[#801424]/15 border border-[#801424]/30 px-3 py-0.5 rounded-full">
+                    {/* Meta Row: Status, Language, Genre & Rating */}
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {!movie.isUpcoming ? (
+                        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-300 bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          Now Showing
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[#D4AF72] bg-[#D4AF72]/15 border border-[#D4AF72]/35 px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
+                          <FaCalendarAlt className="w-2.5 h-2.5" />
+                          Coming Soon
+                        </span>
+                      )}
+                      <span className="text-xs font-semibold uppercase tracking-widest text-[#F6C4CC] bg-[#801424]/45 border border-[#D66A7B]/40 px-2.5 py-0.5 rounded-sm">
                         {movie.language}
                       </span>
-                      <span className="text-xs font-medium text-rose-300/80 uppercase tracking-wider">
-                        {movie.genre}
+                      <span className="text-xs font-medium text-white/70 uppercase tracking-wider">
+                        {movie.genre} · {movie.rating} · {movie.duration}
                       </span>
                       {movie.releaseDate && (
-                        <span className="text-xs text-gray-500 font-light ml-auto hidden sm:inline-block">
+                        <span className="text-xs text-white/50 ml-auto hidden sm:inline-block">
                           Release: {movie.releaseDate}
                         </span>
                       )}
@@ -406,7 +354,7 @@ export default function QfxPage() {
 
                     {/* Movie Title */}
                     <h3
-                      className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-wide leading-tight group-hover:text-rose-200 transition-colors"
+                      className="text-2xl sm:text-3xl md:text-4xl font-normal text-[#FAF7F2] tracking-[-0.015em] leading-tight group-hover:text-white transition-colors"
                       style={serif}
                     >
                       {movie.title}
@@ -414,50 +362,50 @@ export default function QfxPage() {
 
                     {/* Synopsis / Plot */}
                     {movie.synopsis && (
-                      <p className="text-sm sm:text-base text-gray-300 font-light leading-relaxed">
+                      <p className="text-sm sm:text-base text-white/75 leading-relaxed">
                         {movie.synopsis}
                       </p>
                     )}
 
                     {/* Cast & Director (if available) */}
                     {(movie.director || movie.cast) && (
-                      <div className="text-xs text-gray-400 space-y-1 pt-1">
-                        {movie.director && <div><span className="text-gray-500 font-medium">Director:</span> {movie.director}</div>}
-                        {movie.cast && <div><span className="text-gray-500 font-medium">Cast:</span> {movie.cast}</div>}
+                      <div className="text-xs text-white/65 space-y-1 pt-1">
+                        {movie.director && <div><span className="text-white/45 font-medium">Director:</span> {movie.director}</div>}
+                        {movie.cast && <div><span className="text-white/45 font-medium">Cast:</span> {movie.cast}</div>}
                       </div>
                     )}
                   </div>
 
                   {/* Bottom Action CTAs */}
-                  <div className="pt-4 border-t border-gray-800/80 flex flex-wrap items-center gap-4 justify-between">
+                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-4 justify-between">
                     <div className="flex flex-wrap items-center gap-3">
                       {/* Direct Movie Booking Link */}
                       <a
                         href={movie.bookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#801424] hover:bg-[#9c182c] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg hover:shadow-rose-950/50 transition-all duration-300 group/btn"
+                        className="btn-primary group/btn"
                       >
-                        <FaTicketAlt className="w-3.5 h-3.5 text-rose-200" />
+                        <FaTicketAlt className="w-3.5 h-3.5" />
                         <span>{content.reserveLabel || 'Reserve Seats'}</span>
-                        <FaExternalLinkAlt className="w-3 h-3 text-rose-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                        <FaExternalLinkAlt className="w-3 h-3 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                       </a>
 
                       {/* Direct QFX Portal / Mall Map */}
                       <CmsLink
                         href="/mall-map"
-                        className="inline-flex items-center gap-2 px-4 py-3 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs sm:text-sm font-semibold rounded-xl border border-gray-700 transition-colors"
+                        className="btn-dark"
                       >
-                        <FaMapMarkerAlt className="w-3 h-3 text-rose-400" />
+                        <FaMapMarkerAlt className="w-3 h-3 text-[#D4AF72]" />
                         <span>Mall Map</span>
                       </CmsLink>
                     </div>
 
                     {/* Phone inquiries */}
-                    <div className="text-xs text-gray-400 flex items-center gap-2">
-                      <FaPhoneAlt className="w-3 h-3 text-rose-400" />
+                    <div className="text-xs text-white/65 flex items-center gap-2">
+                      <FaPhoneAlt className="w-3 h-3 text-[#D4AF72]" />
                       <span>Box Office: </span>
-                      <a href="tel:+97761525500" className="text-white hover:text-rose-300 font-bold">
+                      <a href="tel:+97761525500" className="text-[#FAF7F2] hover:text-[#D4AF72] font-semibold">
                         +977 61-525500
                       </a>
                     </div>
@@ -469,32 +417,31 @@ export default function QfxPage() {
         )}
 
         {/* CINEPLEX VIP EXPERIENCE HIGHLIGHTS */}
-        <section className="bg-gray-900/60 border border-gray-800 rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs uppercase tracking-widest text-[#801424] font-bold">
-              PREMIUM CINEMA STANDARDS
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase text-white" style={serif}>
-              {content.vipHeading || 'The QFX Multiplex Experience'}
+        <section className="bg-[#1B1817] border border-white/10 rounded-md p-6 sm:p-10 md:p-12 space-y-8">
+          <div className="max-w-2xl space-y-2 border-b border-white/10 pb-5">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal text-[#FAF7F2] tracking-[-0.015em]" style={serif}>
+              {content.vipHeading || 'Inside QFX'}
             </h2>
-            <p className="text-xs sm:text-sm text-gray-400 font-light">
-              {content.vipSub || "Pokhara's most advanced cinema destination featuring world-class audiovisual technology."}
-            </p>
+            {content.vipSub && (
+              <p className="text-xs sm:text-sm text-white/70">
+                {content.vipSub}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {(content.vipFeatures || []).map((feat, idx) => (
               <div
                 key={idx}
-                className="bg-gray-950/80 border border-gray-800 p-6 rounded-2xl space-y-3 hover:border-rose-900/50 transition-colors"
+                className="bg-[#121010] border border-white/10 p-6 rounded-md space-y-3 hover:border-[#D4AF72]/40 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#801424]/20 border border-[#801424]/40 flex items-center justify-center text-rose-400">
+                <div className="w-10 h-10 rounded-md bg-[#801424]/25 border border-[#801424]/50 flex items-center justify-center text-[#F6C4CC]">
                   <CmsIcon name={feat.icon} fallback="tv" className="w-5 h-5" />
                 </div>
-                <h3 className="text-base font-bold text-white" style={serif}>
+                <h3 className="text-base font-normal text-[#FAF7F2]" style={serif}>
                   {feat.title}
                 </h3>
-                <p className="text-xs text-gray-400 font-light leading-relaxed">
+                <p className="text-xs text-white/65 leading-relaxed">
                   {feat.text}
                 </p>
               </div>
@@ -504,25 +451,19 @@ export default function QfxPage() {
 
         {/* PRIVATE SCREENINGS & CORPORATE SHOWCASES */}
         {!content.privateBookingHidden && (
-          <section className="relative overflow-hidden bg-gradient-to-r from-gray-900 via-[#191114] to-gray-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl border border-gray-800">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#801424]/20 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 max-w-3xl space-y-4">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold tracking-widest text-rose-400 uppercase">
-                <FaCalendarAlt className="w-3.5 h-3.5" />
-                <span>Private Auditoriums & Events</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide leading-tight" style={serif}>
+          <section className="relative overflow-hidden bg-[#1E1916] text-[#FAF7F2] rounded-md p-6 sm:p-10 md:p-12 border border-[#A6844E]/25">
+            <div className="max-w-3xl space-y-4">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-normal tracking-[-0.015em] leading-tight" style={serif}>
                 {content.privateBookingHeading}
               </h2>
-              <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-light">
+              <p className="text-sm sm:text-base text-white/75 leading-relaxed">
                 {content.privateBookingText}
               </p>
 
               <div className="pt-4 flex flex-wrap items-center gap-4">
                 <CmsLink
                   href={content.privateBookingHref || '/contact'}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#801424] hover:bg-[#9c182c] text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-xl shadow-lg transition-colors"
+                  className="btn-primary"
                 >
                   <span>{content.privateBookingLabel}</span>
                   <FaArrowRight className="w-3.5 h-3.5" />
@@ -530,9 +471,9 @@ export default function QfxPage() {
 
                 <a
                   href={`tel:${(content.privateBookingPhone || '+97761525500').replace(/[^\d+]/g, '')}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs sm:text-sm font-semibold rounded-xl border border-gray-700 transition-colors"
+                  className="btn-dark"
                 >
-                  <FaPhoneAlt className="w-3.5 h-3.5 text-rose-400" />
+                  <FaPhoneAlt className="w-3.5 h-3.5 text-[#D4AF72]" />
                   <span>Call Box Office ({content.privateBookingPhone || '+977 61-525500'})</span>
                 </a>
               </div>
