@@ -583,7 +583,7 @@ export default function AboutPage() {
           </div>
 
           {/* Leadership Cards Grid */}
-          <div className="m-rail m-rail-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" style={{ ['--rail-pad' as string]: '16px' }}>
+          <div className="m-rail m-rail-sm grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5" style={{ ['--rail-pad' as string]: '16px' }}>
             {leadershipTeam.map((member, idx) => (
               <motion.div
                 key={idx}
@@ -605,13 +605,13 @@ export default function AboutPage() {
                   )}
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col">
+                <div className="p-4 flex-1 flex flex-col">
                   {member.role && (
                     <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#801424] mb-1">
                       {member.role}
                     </span>
                   )}
-                  <h3 className="text-xl font-normal text-[#1A1715] font-arizona-flare">
+                  <h3 className="text-lg font-normal text-[#1A1715] font-arizona-flare">
                     {member.name}
                   </h3>
                   {member.subtitle && (
