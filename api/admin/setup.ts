@@ -49,13 +49,15 @@ export default route(async (req, res) => {
   const data = seed as unknown as Record<string, SeedItem[]>;
   const counts = (await db`SELECT collection, count(*)::int AS n FROM content GROUP BY 1`) as { collection: string; n: number }[];
   const has = new Map(counts.map((c) => [c.collection, c.n]));
+  const alreadySeeded = has.size > 0;
   let seeded = 0;
 
   for (const collection of COLLECTIONS) {
     const items = data[collection] || [];
-    // Blocks are topped up individually; other collections only seed when empty,
-    // so content staff deleted on purpose never comes back.
-    if (collection !== 'blocks' && has.get(collection)) continue;
+    // Blocks are topped up individually so newly added site sections appear in the CMS.
+    // Other collections only seed on initial setup (when the content table is empty),
+    // so collections staff intentionally cleared (like events or offers) never come back.
+    if (collection !== 'blocks' && (alreadySeeded || has.get(collection))) continue;
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       const slug = collection === 'settings' ? 'site' : String(item.slug || item.id);

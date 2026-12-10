@@ -24,6 +24,21 @@ const DUMMY_TITLES = new Set([
   'Four Floors in Chipledhunga',
 ]);
 
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const HeaderSection = () => {
   const hours = useMallHours();
   const bundle = useBundle();
@@ -67,12 +82,22 @@ const HeaderSection = () => {
     }
 
     if (apiSlides.length < 4 && bundle?.blogs && bundle.blogs.length > 0) {
-      bundle.blogs.slice(0, 2).forEach((b) => {
-        const textSummary = (b.content || '').replace(/<[^>]*>/g, '').trim().slice(0, 125);
+      const sortedBlogs = [...bundle.blogs].sort(
+        (a, b) => new Date(b.created_on || 0).getTime() - new Date(a.created_on || 0).getTime()
+      );
+      sortedBlogs.slice(0, Math.max(0, 4 - apiSlides.length)).forEach((b) => {
+        const plain = stripHtml(b.content || '');
+        const textSummary = plain.slice(0, 140);
+        const parsedDate = b.created_on ? new Date(b.created_on) : null;
+        const formattedDate =
+          parsedDate && !Number.isNaN(parsedDate.getTime())
+            ? parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            : undefined;
         apiSlides.push({
           title: b.title,
-          category: 'JOURNAL',
-          summary: textSummary ? `${textSummary}…` : 'Stories from Pokhara Trade Mall.',
+          category: apiSlides.length === 0 ? 'FEATURED STORY' : 'JOURNAL',
+          date: formattedDate,
+          summary: textSummary ? (plain.length > 140 ? `${textSummary}…` : textSummary) : 'Stories from Pokhara Trade Mall.',
           imageUrl: b.cover_image?.data?.full_url || '/mall_images/IMG_1360.webp',
           href: `/blogs/${b.slug}`,
         });
@@ -95,7 +120,9 @@ const HeaderSection = () => {
   }, [slides.length, intervalMs, isPaused]);
 
   const scrim = HERO_SCRIMS[hero.tone || 'maroon'] || HERO_SCRIMS.maroon;
-  const activeStory = slides.length ? slides[activeStoryIndex % slides.length] : null;
+  const activeIndex = slides.length ? activeStoryIndex % slides.length : 0;
+  const activeStory = slides.length ? slides[activeIndex] : null;
+  const visibleCards = slides.slice(0, 4);
 
   const stepSlide = (delta: number) => {
     if (!slides.length) return;
@@ -275,7 +302,7 @@ const HeaderSection = () => {
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeStoryIndex % slides.length}
+                key={activeIndex}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
@@ -339,7 +366,7 @@ const HeaderSection = () => {
                     {slides.length > 1 && (
                       <div className="flex items-center" role="tablist" aria-label="Spotlight slides">
                         {slides.map((item, idx) => {
-                          const isActive = activeStoryIndex % slides.length === idx;
+                          const isActive = activeIndex === idx;
                           return (
                             <button
                               key={idx}
@@ -366,6 +393,61 @@ const HeaderSection = () => {
                 </div>
               </motion.div>
             </AnimatePresence>
+
+            {visibleCards.length > 1 && (
+              <div
+                className={`mt-8 pt-6 border-t border-[#1A1715]/10 grid grid-cols-1 sm:grid-cols-2 ${
+                  visibleCards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+                } gap-4 sm:gap-5`}
+              >
+                {visibleCards.map((item, idx) => {
+                  const isActive = activeIndex === idx;
+                  return (
+                    <CmsLink
+                      key={item.href + idx}
+                      href={item.href}
+                      onMouseEnter={() => setActiveStoryIndex(idx)}
+                      onFocus={() => setActiveStoryIndex(idx)}
+                      className={`group flex flex-col rounded-md overflow-hidden bg-white border transition-colors no-underline ${
+                        isActive
+                          ? 'border-[#801424]/50 shadow-xs'
+                          : 'border-[#1A1715]/12 hover:border-[#801424]/40'
+                      }`}
+                    >
+                      <div className="relative aspect-[16/10] bg-[#E6DDD0] overflow-hidden">
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src={item.imageUrl || '/mall_images/IMG_1360.webp'}
+                          alt={item.title}
+                          className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-4 flex-1 flex flex-col gap-1.5">
+                        <div
+                          className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C554E]"
+                          style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                        >
+                          <span className="text-[#801424]">{item.category}</span>
+                          {item.date && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="truncate">{item.date}</span>
+                            </>
+                          )}
+                        </div>
+                        <h3
+                          className="text-base font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-2"
+                          style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                        >
+                          {item.title}
+                        </h3>
+                      </div>
+                    </CmsLink>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

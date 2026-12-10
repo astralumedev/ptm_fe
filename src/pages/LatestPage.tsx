@@ -7,7 +7,6 @@ import {
   FaBookOpen,
   FaClock,
   FaMapMarkerAlt,
-  FaCopy,
   FaCheck,
   FaArrowRight
 } from 'react-icons/fa';
@@ -22,6 +21,21 @@ import { latestPageBlock } from '../content/blocks/latest';
 import { submitForm } from '../content/forms';
 
 const emptyRsvp = { name: '', email: '', phone: '', guests: '1', note: '', website: '' };
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&ldquo;/gi, '“')
+    .replace(/&rdquo;/gi, '”')
+    .replace(/&lsquo;/gi, '‘')
+    .replace(/&rsquo;/gi, '’')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 const EmptyState: React.FC<{ text: string }> = ({ text }) => (
   <div className="py-14 px-6 text-center bg-white rounded-2xl border border-dashed border-gray-300 text-sm text-gray-500">
@@ -42,7 +56,6 @@ export const LatestPage: React.FC = () => {
   }, []);
   const [loadingBlogs, setLoadingBlogs] = useState(true);
   const [activeTab, setActiveTab] = useState<'all' | 'blogs' | 'events' | 'offers'>('all');
-  const [copiedCode, setCopiedCode] = useState<string | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<MallEvent | null>(null);
   const [rsvpDone, setRsvpDone] = useState<Set<string>>(() => new Set());
   const [rsvpOpen, setRsvpOpen] = useState(false);
@@ -78,12 +91,6 @@ export const LatestPage: React.FC = () => {
 
     fetchBlogs();
   }, []);
-
-  const handleCopyCode = (code: string) => {
-    navigator.clipboard?.writeText(code).catch(() => undefined);
-    setCopiedCode(code);
-    setTimeout(() => setCopiedCode(null), 2500);
-  };
 
   const openEvent = (event: MallEvent, withRsvp: boolean) => {
     setSelectedEvent(event);
@@ -250,7 +257,7 @@ export const LatestPage: React.FC = () => {
                         </Link>
 
                         <div className="text-gray-600 text-sm leading-relaxed line-clamp-4">
-                          {featuredBlog.content.replace(/<[^>]*>/g, '')}
+                          {stripHtml(featuredBlog.content)}
                         </div>
                       </div>
 
@@ -307,7 +314,7 @@ export const LatestPage: React.FC = () => {
                           </Link>
 
                           <p className="text-gray-600 text-xs sm:text-sm line-clamp-2 leading-relaxed">
-                            {blog.content.replace(/<[^>]*>/g, '')}
+                            {stripHtml(blog.content)}
                           </p>
                         </div>
                       </div>
@@ -491,87 +498,63 @@ export const LatestPage: React.FC = () => {
             {/* Offer Cards Grid */}
             {offers.length === 0 && <EmptyState text={c.offersEmpty} />}
             <div className="m-rail grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {offers.map((offer, index) => {
-                const isCopied = copiedCode === offer.promoCode;
-                return (
-                  <motion.div
-                    key={offer.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1, duration: 0.4 }}
-                    className="relative bg-white rounded-md overflow-hidden border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col justify-between"
-                  >
-                    {/* Top Image + Discount Badge */}
-                    <div className="relative aspect-16/9 bg-gray-900 overflow-hidden">
-                      <img loading="lazy" decoding="async"
-                        src={offer.imageUrl}
-                        alt={offer.title}
-                        className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+              {offers.map((offer, index) => (
+                <motion.div
+                  key={offer.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1, duration: 0.4 }}
+                  className="relative bg-white rounded-md overflow-hidden border border-[#1A1715]/12 hover:border-[#801424]/40 transition-colors flex flex-col justify-between"
+                >
+                  {/* Top Image + Discount Badge */}
+                  <div className="relative aspect-16/9 bg-gray-900 overflow-hidden">
+                    <img loading="lazy" decoding="async"
+                      src={offer.imageUrl}
+                      alt={offer.title}
+                      className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-                      {/* Prominent Discount Stamp */}
+                    {/* Prominent Discount Stamp */}
+                    {offer.discount && (
                       <div className="absolute top-4 left-4 bg-gradient-to-r from-red-600 to-[#801424] text-white text-xs font-extrabold px-3 py-1.5 rounded-xl shadow-lg uppercase tracking-wider">
                         {offer.discount}
                       </div>
+                    )}
 
-                      {/* Store Category */}
-                      <div className="absolute bottom-3 left-4 text-white text-xs font-medium">
-                        <span className="text-gray-300">{offer.storeCategory}</span>
-                        <div className="text-sm font-bold text-white">{offer.storeName}</div>
-                      </div>
+                    {/* Store Category */}
+                    <div className="absolute bottom-3 left-4 text-white text-xs font-medium">
+                      <span className="text-gray-300">{offer.storeCategory}</span>
+                      <div className="text-sm font-bold text-white">{offer.storeName}</div>
+                    </div>
+                  </div>
+
+                  {/* Offer Body */}
+                  <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <h3
+                        className="text-base sm:text-lg font-bold text-gray-900 leading-snug"
+                        style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                      >
+                        {offer.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
+                        {offer.description}
+                      </p>
                     </div>
 
-                    {/* Offer Body */}
-                    <div className="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <h3
-                          className="text-base sm:text-lg font-bold text-gray-900 leading-snug"
-                          style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-                        >
-                          {offer.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-gray-600 line-clamp-2 leading-relaxed">
-                          {offer.description}
+                    {/* Informational Details */}
+                    <div className="space-y-3 pt-3 border-t border-gray-100">
+                      {offer.terms && (
+                        <p className="text-[11px] text-[#5C554E] leading-relaxed">
+                          {offer.terms}
                         </p>
-                      </div>
+                      )}
 
-                      {/* Promo Code Box */}
-                      <div className="space-y-3 pt-3 border-t border-gray-100">
-                        {offer.promoCode && (
-                          <div className="flex items-center justify-between bg-gray-50 border border-dashed border-gray-300 rounded-xl p-2.5">
-                            <div className="flex flex-col">
-                              <span className="text-[10px] uppercase tracking-widest text-gray-500 font-semibold">
-                                {c.offersPromoLabel}
-                              </span>
-                              <span className="font-mono text-xs sm:text-sm font-bold text-gray-900 tracking-wider">
-                                {offer.promoCode}
-                              </span>
-                            </div>
-
-                            <button
-                              onClick={() => handleCopyCode(offer.promoCode!)}
-                              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${isCopied
-                                  ? 'bg-emerald-600 text-white'
-                                  : 'bg-white hover:bg-gray-100 text-gray-800 border border-gray-300 shadow-2xs'
-                                }`}
-                            >
-                              {isCopied ? (
-                                <>
-                                  <FaCheck className="w-3 h-3" /> {c.offersCopied}
-                                </>
-                              ) : (
-                                <>
-                                  <FaCopy className="w-3 h-3 text-gray-500" /> {c.offersCopy}
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        )}
-
-                        <div className="flex items-center justify-between text-[11px] text-gray-500">
-                          <span className="text-rose-700 font-semibold">{offer.validUntil}</span>
+                      <div className="flex items-center justify-between text-[11px] text-gray-500">
+                        <span className="text-rose-700 font-semibold">{offer.validUntil}</span>
+                        {offer.storeLink && (
                           <Link
                             to={offer.storeLink}
                             className="py-2.5 -my-2.5 font-bold text-gray-800 hover:text-[#801424] flex items-center gap-1 transition-colors"
@@ -579,12 +562,12 @@ export const LatestPage: React.FC = () => {
                             {c.offersStoreLink}
                             <FaArrowRight className="w-2.5 h-2.5" />
                           </Link>
-                        </div>
+                        )}
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </section>
         )}

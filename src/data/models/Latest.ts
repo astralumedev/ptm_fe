@@ -27,7 +27,6 @@ export interface MallOffer extends Schedulable {
   title: string;
   discount: string;
   discountType: 'percentage' | 'bogo' | 'voucher' | 'combo';
-  promoCode?: string;
   description: string;
   validUntil: string;
   terms: string;

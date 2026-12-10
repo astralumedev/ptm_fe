@@ -217,7 +217,7 @@ export const COLLECTIONS: CollectionDef[] = [
     imageKey: 'imageUrl',
     slugKey: 'id',
     publicUrl: () => '/latest#offers',
-    blank: () => ({ storeName: '', storeCategory: '', storeLogo: '', title: '', discount: '', discountType: 'percentage', promoCode: '', description: '', validUntil: '', terms: '', imageUrl: '', storeLink: '', featured: false, badge: '' }),
+    blank: () => ({ storeName: '', storeCategory: '', storeLogo: '', title: '', discount: '', discountType: 'percentage', description: '', validUntil: '', terms: '', imageUrl: '', storeLink: '', featured: false, badge: '' }),
     sections: [
       {
         title: 'Offer',
@@ -233,7 +233,6 @@ export const COLLECTIONS: CollectionDef[] = [
               { value: 'combo', label: 'Combo' },
             ],
           },
-          { key: 'promoCode', label: 'Promo code', type: 'text', half: true },
           { key: 'badge', label: 'Badge', type: 'text', half: true, placeholder: 'e.g. Limited time' },
           { key: 'validUntil', label: 'Valid until', type: 'text', half: true, placeholder: 'e.g. Sep 30, 2026' },
           { key: 'featured', label: 'Feature this offer', type: 'toggle', half: true },
