@@ -312,7 +312,7 @@ export function useStoreCards(items: StoreCardItem[] | undefined, defaultType?: 
 
     // If no valid items (or fewer than target count), auto-populate from real API stores
     if (stores && stores.length > 0) {
-      if (defaultType === 'retail' && itemsToProcess.length < 6) {
+      if (defaultType === 'retail' && itemsToProcess.length < 10) {
         const featuredRetail = stores.filter(
           (s) => (s.type === 'retail' || s.types?.includes('retail')) && !itemsToProcess.some((it) => it.store === s.slug)
         );
@@ -322,7 +322,7 @@ export function useStoreCards(items: StoreCardItem[] | undefined, defaultType?: 
           if (Boolean(b.cover?.data?.full_url) !== Boolean(a.cover?.data?.full_url)) return b.cover?.data?.full_url ? 1 : -1;
           return 0;
         });
-        const needed = 6 - itemsToProcess.length;
+        const needed = 10 - itemsToProcess.length;
         featuredRetail.slice(0, needed).forEach((s) => {
           itemsToProcess.push({ store: s.slug });
         });

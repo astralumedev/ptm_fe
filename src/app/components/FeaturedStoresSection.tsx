@@ -10,13 +10,13 @@ export default function FeaturedStoresSection() {
   const cards = useStoreCards(content.items, 'retail');
   if (content.show === false || cards.length === 0) return null;
 
-  const displayCards = cards.slice(0, 6);
+  const displayCards = cards.slice(0, 10);
 
   return (
-    <section className="w-full py-16 md:py-24 bg-[#FAF7F2]">
+    <section className="w-full py-14 md:py-20 bg-[#FAF7F2]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10">
         {/* Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 mb-10 md:mb-12 border-b border-[#1A1715]/12 gap-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-5 mb-8 md:mb-10 border-b border-[#1A1715]/12 gap-5">
           <div className="max-w-2xl">
             <h2
               className="text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A1715] tracking-[-0.02em] leading-[1.08]"
@@ -42,9 +42,9 @@ export default function FeaturedStoresSection() {
           </div>
         </div>
 
-        {/* Uniform 3-Column Lookbook (horizontal rail on mobile, balanced 3-col on desktop) */}
+        {/* Uniform 5-Column Lookbook (compact rail on mobile, balanced 5-col on desktop) */}
         <div
-          className="m-rail grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12"
+          className="m-rail m-rail-sm grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-7 md:gap-x-5 md:gap-y-8"
           style={{ ['--rail-pad' as string]: '16px' }}
         >
           {displayCards.map((store, index) => (
@@ -72,14 +72,14 @@ export default function FeaturedStoresSection() {
                 </div>
 
                 {/* Unboxed Editorial Caption */}
-                <div className="pt-3.5 text-left" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
-                  <div className="text-[11px] uppercase tracking-[0.14em] text-[#5C554E] font-medium flex flex-wrap items-center gap-x-2">
+                <div className="pt-2.5 text-left" style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}>
+                  <div className="text-[10px] uppercase tracking-[0.13em] text-[#5C554E] font-medium flex flex-wrap items-center gap-x-1.5">
                     {store.floor && <span className="text-[#801424] font-semibold">{store.floor}</span>}
                     {store.floor && store.category && <span aria-hidden="true">·</span>}
                     {store.category && <span>{store.category}</span>}
                   </div>
                   <h3
-                    className="mt-1 text-xl md:text-[22px] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug"
+                    className="mt-1 text-base md:text-[17px] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-1"
                     style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                   >
                     <span className="group-hover:underline decoration-[#801424]/40 underline-offset-4">
