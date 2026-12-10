@@ -100,23 +100,6 @@
   }
 }
 
-/* Restrained Dhaka-inspired geometric hairline accent (3-4px architectural trim) */
-.ptm-dhaka-trim {
-  height: 3px;
-  width: 100%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    #801424 0px,
-    #801424 14px,
-    #A6844E 14px,
-    #A6844E 18px,
-    #1E2268 18px,
-    #1E2268 28px,
-    #FAF7F2 28px,
-    #FAF7F2 30px
-  );
-}
-
 /* ==========================================================================
    UNIFIED BUTTON & ACTION COMPONENT SCHEMES
    ========================================================================== */

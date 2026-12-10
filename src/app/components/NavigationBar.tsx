@@ -58,8 +58,6 @@ const NavigationBar: React.FC<NavigationBarProps> = ({ variant = 'light' }) => {
       className="sticky top-0 w-full z-50"
       style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
     >
-      {!isDark && <div className="ptm-dhaka-trim" aria-hidden="true" />}
-
       <nav
         className={`w-full backdrop-blur-md border-b transition-colors ${
           isDark

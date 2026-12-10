@@ -439,7 +439,7 @@ export default function AboutPage() {
                   )}
                 </div>
 
-                {/* Title, Concise Summary & Inline Facts */}
+                {/* Title & Concise Summary */}
                 <div className="md:col-span-5 space-y-2.5">
                   <h3 className="text-xl sm:text-2xl font-normal text-[#1A1715] font-arizona-flare leading-snug">
                     {event.title}
@@ -447,11 +447,6 @@ export default function AboutPage() {
                   <p className="text-sm text-[#5C554E] leading-relaxed">
                     {event.description}
                   </p>
-                  {(event.highlights || []).length > 0 && (
-                    <p className="text-xs text-[#1A1715]/75 pt-3 mt-3 border-t border-[#1A1715]/10 font-medium">
-                      {(event.highlights || []).join(' · ')}
-                    </p>
-                  )}
                 </div>
               </motion.div>
             ))}
@@ -516,7 +511,13 @@ export default function AboutPage() {
                   </div>
 
                   <h3 className="text-lg sm:text-xl font-normal text-[#1A1715] mb-3 group-hover:text-[#801424] transition-colors leading-snug font-arizona-flare">
-                    &ldquo;{item.headline}&rdquo;
+                    {item.url ? (
+                      <CmsLink href={item.url} className="hover:underline">
+                        &ldquo;{item.headline}&rdquo;
+                      </CmsLink>
+                    ) : (
+                      <>&ldquo;{item.headline}&rdquo;</>
+                    )}
                   </h3>
 
                   {item.quote && (

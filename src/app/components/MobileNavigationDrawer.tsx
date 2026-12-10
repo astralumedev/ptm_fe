@@ -78,8 +78,6 @@ const MobileNavigationDrawer: React.FC<MobileNavigationDrawerProps> = ({ isOpen,
             className="relative w-[86vw] max-w-sm sm:max-w-md h-full h-[100dvh] bg-[#FAF7F2] text-[#1A1715] shadow-2xl flex flex-col z-10 overflow-hidden"
             style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
           >
-            <div className="ptm-dhaka-trim flex-shrink-0" aria-hidden="true" />
-
             {/* Drawer Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1A1715]/10 bg-[#F1EBE1] flex-shrink-0">
               <Link to="/" onClick={onClose} className="flex items-center no-underline">

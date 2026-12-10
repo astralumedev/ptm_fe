@@ -43,7 +43,6 @@ const Footer: React.FC = () => {
         className="ptm-footer relative bg-[#F1EBE1] text-[#1A1715] border-t border-[#1A1715]/12"
         style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
       >
-        <div className="ptm-dhaka-trim" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-6 py-14">
           <div className="flex flex-col items-start">
             <img
@@ -65,8 +64,6 @@ const Footer: React.FC = () => {
       className="ptm-footer relative bg-[#F1EBE1] text-[#1A1715] border-t border-[#1A1715]/12"
       style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
     >
-      <div className="ptm-dhaka-trim" aria-hidden="true" />
-
       <div className="pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] md:py-16 px-5 md:px-12 lg:px-16">
         <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10 md:gap-12 lg:gap-14">
           {/* Column 1: Logo & Overview */}
