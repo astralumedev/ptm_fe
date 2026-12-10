@@ -1,5 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useMemo } from 'react';
 import { useMallHours } from '@/content/blocks/site';
 import { CmsLink } from '@/content/CmsLink';
 import { useBlock, useBundle } from '@/content/block';
@@ -107,27 +106,9 @@ const HeaderSection = () => {
     return apiSlides.length > 0 ? apiSlides : configured;
   }, [hero.slides, bundle?.events, bundle?.offers, bundle?.blogs]);
 
-  const [activeStoryIndex, setActiveStoryIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const intervalMs = Math.max(2, Number(hero.intervalSeconds) || 5) * 1000;
-
-  useEffect(() => {
-    if (slides.length <= 1 || isPaused) return;
-    const timer = setInterval(() => {
-      setActiveStoryIndex((prev) => (prev + 1) % slides.length);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [slides.length, intervalMs, isPaused]);
-
   const scrim = HERO_SCRIMS[hero.tone || 'maroon'] || HERO_SCRIMS.maroon;
-  const activeIndex = slides.length ? activeStoryIndex % slides.length : 0;
-  const activeStory = slides.length ? slides[activeIndex] : null;
-  const visibleCards = slides.slice(0, 4);
-
-  const stepSlide = (delta: number) => {
-    if (!slides.length) return;
-    setActiveStoryIndex((prev) => (prev + delta + slides.length) % slides.length);
-  };
+  const featuredStory = slides[0] || null;
+  const secondaryStories = slides.slice(1, 4);
 
   return (
     <section className="relative w-full bg-[#FAF7F2]">
@@ -251,17 +232,11 @@ const HeaderSection = () => {
         </div>
       </div>
 
-      {/* Editorial "What's On" Spotlight Band (Outside the Hero, Warm Alabaster Canvas) */}
-      {activeStory && (
-        <div
-          className="w-full bg-[#FAF7F2] border-b border-[#1A1715]/10 py-10 sm:py-14"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-        >
+      {/* Editorial "What's On" Spread (Outside the Hero, Warm Alabaster Canvas) */}
+      {featuredStory && (
+        <div className="w-full bg-[#FAF7F2] border-b border-[#1A1715]/10 py-10 sm:py-12">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-[#1A1715]/10">
+            <div className="flex items-baseline justify-between gap-4 pb-4 mb-6 border-b border-[#1A1715]/12">
               <h2
                 className="text-2xl sm:text-3xl font-normal text-[#1A1715] tracking-[-0.015em]"
                 style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
@@ -269,152 +244,68 @@ const HeaderSection = () => {
                 {hero.showcaseTitle || "What's On"}
               </h2>
 
-              <div className="flex items-center gap-2">
-                <CmsLink href="/latest" className="btn-link mr-2">
-                  All Updates →
-                </CmsLink>
-                {slides.length > 1 && (
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => stepSlide(-1)}
-                      aria-label="Previous spotlight"
-                      className="w-11 h-11 rounded-md border border-[#1A1715]/15 bg-[#FAF7F2] text-[#1A1715] hover:border-[#801424] hover:text-[#801424] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => stepSlide(1)}
-                      aria-label="Next spotlight"
-                      className="w-11 h-11 rounded-md border border-[#1A1715]/15 bg-[#FAF7F2] text-[#1A1715] hover:border-[#801424] hover:text-[#801424] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  </div>
-                )}
-              </div>
+              <CmsLink href="/latest" className="btn-link">
+                All Updates →
+              </CmsLink>
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center"
-              >
-                <div className="md:col-span-6 lg:col-span-5">
-                  <CmsLink
-                    href={activeStory.href}
-                    className="block relative aspect-[16/10] rounded-md overflow-hidden bg-[#E6DDD0] group no-underline"
-                  >
-                    <img
-                      decoding="async"
-                      src={activeStory.imageUrl || '/mall_images/IMG_1360.webp'}
-                      alt={activeStory.title}
-                      className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700"
-                    />
+            {secondaryStories.length > 0 ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                {/* Lead Featured Story */}
+                <div className="lg:col-span-7">
+                  <CmsLink href={featuredStory.href} className="group block no-underline">
+                    <div className="relative aspect-[16/9] rounded-sm overflow-hidden bg-[#E6DDD0]">
+                      <img
+                        decoding="async"
+                        src={featuredStory.imageUrl || '/mall_images/IMG_1360.webp'}
+                        alt={featuredStory.title}
+                        className="object-cover w-full h-full group-hover:scale-[1.02] transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="mt-4 space-y-2">
+                      <div
+                        className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#5C554E]"
+                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                      >
+                        <span className="text-[#801424]">{featuredStory.category}</span>
+                        {featuredStory.date && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{featuredStory.date}</span>
+                          </>
+                        )}
+                      </div>
+                      <h3
+                        className="text-2xl sm:text-[1.75rem] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug tracking-[-0.015em]"
+                        style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                      >
+                        {featuredStory.title}
+                      </h3>
+                      <p
+                        className="text-sm text-[#5C554E] leading-relaxed line-clamp-2 max-w-2xl"
+                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                      >
+                        {featuredStory.summary}
+                      </p>
+                      <span
+                        className="pt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#801424]"
+                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                      >
+                        Read Story →
+                      </span>
+                    </div>
                   </CmsLink>
                 </div>
 
-                <div className="md:col-span-6 lg:col-span-7 flex flex-col justify-between space-y-4">
-                  <div
-                    className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C554E]"
-                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                  >
-                    <span className="text-[#801424]">{activeStory.category}</span>
-                    {activeStory.date && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{activeStory.date}</span>
-                      </>
-                    )}
-                  </div>
-
-                  <h2
-                    className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#1A1715] leading-snug tracking-[-0.015em]"
-                    style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
-                  >
-                    <CmsLink
-                      href={activeStory.href}
-                      className="hover:text-[#801424] transition-colors no-underline"
-                    >
-                      {activeStory.title}
-                    </CmsLink>
-                  </h2>
-
-                  <p
-                    className="text-sm sm:text-base text-[#5C554E] leading-relaxed max-w-2xl line-clamp-3"
-                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                  >
-                    {activeStory.summary}
-                  </p>
-
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                    <CmsLink href={activeStory.href} className="btn-secondary">
-                      <span>Read Details</span>
-                      <span aria-hidden="true">→</span>
-                    </CmsLink>
-
-                    {/* 44x44px Accessible Slide Indicators */}
-                    {slides.length > 1 && (
-                      <div className="flex items-center" role="tablist" aria-label="Spotlight slides">
-                        {slides.map((item, idx) => {
-                          const isActive = activeIndex === idx;
-                          return (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => setActiveStoryIndex(idx)}
-                              aria-label={`Slide ${idx + 1}: ${item.title}`}
-                              aria-selected={isActive}
-                              role="tab"
-                              className="grid place-items-center w-11 h-11 cursor-pointer group/dot"
-                            >
-                              <span
-                                className={`block h-1.5 rounded-full transition-all duration-300 ${
-                                  isActive
-                                    ? 'w-7 bg-[#801424]'
-                                    : 'w-2 bg-[#1A1715]/25 group-hover/dot:bg-[#1A1715]/55'
-                                }`}
-                              />
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {visibleCards.length > 1 && (
-              <div
-                className={`mt-8 pt-6 border-t border-[#1A1715]/10 grid grid-cols-1 sm:grid-cols-2 ${
-                  visibleCards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
-                } gap-4 sm:gap-5`}
-              >
-                {visibleCards.map((item, idx) => {
-                  const isActive = activeIndex === idx;
-                  return (
+                {/* Secondary Editorial Index */}
+                <div className="lg:col-span-5 lg:border-l lg:border-[#1A1715]/12 lg:pl-8 divide-y divide-[#1A1715]/10 border-t border-[#1A1715]/10 pt-6 lg:border-t-0 lg:pt-0">
+                  {secondaryStories.map((item, idx) => (
                     <CmsLink
                       key={item.href + idx}
                       href={item.href}
-                      onMouseEnter={() => setActiveStoryIndex(idx)}
-                      onFocus={() => setActiveStoryIndex(idx)}
-                      className={`group flex flex-col rounded-md overflow-hidden bg-white border transition-colors no-underline ${
-                        isActive
-                          ? 'border-[#801424]/50 shadow-xs'
-                          : 'border-[#1A1715]/12 hover:border-[#801424]/40'
-                      }`}
+                      className="group flex items-start gap-4 py-4 first:pt-0 last:pb-0 no-underline"
                     >
-                      <div className="relative aspect-[16/10] bg-[#E6DDD0] overflow-hidden">
+                      <div className="w-24 sm:w-28 aspect-[4/3] rounded-sm overflow-hidden bg-[#E6DDD0] shrink-0">
                         <img
                           loading="lazy"
                           decoding="async"
@@ -423,9 +314,9 @@ const HeaderSection = () => {
                           className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-500"
                         />
                       </div>
-                      <div className="p-4 flex-1 flex flex-col gap-1.5">
+                      <div className="min-w-0 flex-1 space-y-1">
                         <div
-                          className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5C554E]"
+                          className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5C554E]"
                           style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
                         >
                           <span className="text-[#801424]">{item.category}</span>
@@ -437,15 +328,76 @@ const HeaderSection = () => {
                           )}
                         </div>
                         <h3
-                          className="text-base font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-2"
+                          className="text-base sm:text-[1.05rem] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-2"
                           style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                         >
                           {item.title}
                         </h3>
+                        {item.summary && (
+                          <p
+                            className="hidden sm:block text-xs text-[#5C554E] line-clamp-1 leading-relaxed"
+                            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                          >
+                            {item.summary}
+                          </p>
+                        )}
                       </div>
                     </CmsLink>
-                  );
-                })}
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
+                <div className="md:col-span-5">
+                  <CmsLink
+                    href={featuredStory.href}
+                    className="block relative aspect-[16/10] rounded-sm overflow-hidden bg-[#E6DDD0] group no-underline"
+                  >
+                    <img
+                      decoding="async"
+                      src={featuredStory.imageUrl || '/mall_images/IMG_1360.webp'}
+                      alt={featuredStory.title}
+                      className="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-700"
+                    />
+                  </CmsLink>
+                </div>
+                <div className="md:col-span-7 space-y-3">
+                  <div
+                    className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#5C554E]"
+                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                  >
+                    <span className="text-[#801424]">{featuredStory.category}</span>
+                    {featuredStory.date && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{featuredStory.date}</span>
+                      </>
+                    )}
+                  </div>
+                  <h3
+                    className="text-2xl sm:text-3xl font-normal text-[#1A1715] leading-snug tracking-[-0.015em]"
+                    style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
+                  >
+                    <CmsLink
+                      href={featuredStory.href}
+                      className="hover:text-[#801424] transition-colors no-underline"
+                    >
+                      {featuredStory.title}
+                    </CmsLink>
+                  </h3>
+                  <p
+                    className="text-sm sm:text-base text-[#5C554E] leading-relaxed max-w-2xl line-clamp-3"
+                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
+                  >
+                    {featuredStory.summary}
+                  </p>
+                  <div className="pt-1">
+                    <CmsLink href={featuredStory.href} className="btn-secondary">
+                      <span>Read Details</span>
+                      <span aria-hidden="true">→</span>
+                    </CmsLink>
+                  </div>
+                </div>
               </div>
             )}
           </div>
