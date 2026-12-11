@@ -23,21 +23,6 @@ const DUMMY_TITLES = new Set([
   'Four Floors in Chipledhunga',
 ]);
 
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&ldquo;/gi, '“')
-    .replace(/&rdquo;/gi, '”')
-    .replace(/&lsquo;/gi, '‘')
-    .replace(/&rsquo;/gi, '’')
-    .replace(/&lt;/gi, '<')
-    .replace(/&gt;/gi, '>')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 const HeaderSection = () => {
   const hours = useMallHours();
   const bundle = useBundle();
@@ -85,8 +70,6 @@ const HeaderSection = () => {
         (a, b) => new Date(b.created_on || 0).getTime() - new Date(a.created_on || 0).getTime()
       );
       sortedBlogs.slice(0, Math.max(0, 4 - apiSlides.length)).forEach((b) => {
-        const plain = stripHtml(b.content || '');
-        const textSummary = plain.slice(0, 140);
         const parsedDate = b.created_on ? new Date(b.created_on) : null;
         const formattedDate =
           parsedDate && !Number.isNaN(parsedDate.getTime())
@@ -96,7 +79,7 @@ const HeaderSection = () => {
           title: b.title,
           category: apiSlides.length === 0 ? 'FEATURED STORY' : 'JOURNAL',
           date: formattedDate,
-          summary: textSummary ? (plain.length > 140 ? `${textSummary}…` : textSummary) : 'Stories from Pokhara Trade Mall.',
+          summary: '',
           imageUrl: b.cover_image?.data?.full_url || '/mall_images/IMG_1360.webp',
           href: `/blogs/${b.slug}`,
         });
@@ -281,12 +264,6 @@ const HeaderSection = () => {
                       >
                         {featuredStory.title}
                       </h3>
-                      <p
-                        className="text-sm text-[#5C554E] leading-relaxed line-clamp-2 max-w-2xl"
-                        style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                      >
-                        {featuredStory.summary}
-                      </p>
                       <span
                         className="pt-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#801424]"
                         style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
@@ -303,7 +280,7 @@ const HeaderSection = () => {
                     <CmsLink
                       key={item.href + idx}
                       href={item.href}
-                      className="group flex items-start gap-4 py-4 first:pt-0 last:pb-0 no-underline"
+                      className="group flex items-center gap-4 py-4 first:pt-0 last:pb-0 no-underline"
                     >
                       <div className="w-24 sm:w-28 aspect-[4/3] rounded-sm overflow-hidden bg-[#E6DDD0] shrink-0">
                         <img
@@ -328,19 +305,11 @@ const HeaderSection = () => {
                           )}
                         </div>
                         <h3
-                          className="text-base sm:text-[1.05rem] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-2"
+                          className="text-base sm:text-[1.05rem] font-normal text-[#1A1715] group-hover:text-[#801424] transition-colors leading-snug line-clamp-3"
                           style={{ fontFamily: "'Arizona Flare', 'Times New Roman', serif" }}
                         >
                           {item.title}
                         </h3>
-                        {item.summary && (
-                          <p
-                            className="hidden sm:block text-xs text-[#5C554E] line-clamp-1 leading-relaxed"
-                            style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                          >
-                            {item.summary}
-                          </p>
-                        )}
                       </div>
                     </CmsLink>
                   ))}
@@ -385,12 +354,6 @@ const HeaderSection = () => {
                       {featuredStory.title}
                     </CmsLink>
                   </h3>
-                  <p
-                    className="text-sm sm:text-base text-[#5C554E] leading-relaxed max-w-2xl line-clamp-3"
-                    style={{ fontFamily: "'Plus Jakarta Sans', 'Montserrat', sans-serif" }}
-                  >
-                    {featuredStory.summary}
-                  </p>
                   <div className="pt-1">
                     <CmsLink href={featuredStory.href} className="btn-secondary">
                       <span>Read Details</span>
